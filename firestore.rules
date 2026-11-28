@@ -33,6 +33,7 @@ service cloud.firestore {
 
     match /sessions/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if isAdmin();   // ใช้นับจำนวนสมาชิกในหลังบ้าน
       allow create, update: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['code', 'createdAt'])
         && request.resource.data.code is string

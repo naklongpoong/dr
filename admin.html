@@ -265,6 +265,8 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px
     <section class="card" id="p-code" hidden>
       <h2>รหัสสมาชิกประจำเดือน</h2>
       <div class="stat" id="cStat">กำลังโหลด...</div>
+      <div class="stat" id="cCount">กำลังนับสมาชิก...</div>
+      <p class="help">นับเป็นเครื่องที่ใส่รหัส ไม่ใช่จำนวนคน คนเดียวใช้มือถือกับคอมจะนับเป็น 2 และคนที่ล้างข้อมูลเบราว์เซอร์แล้วใส่รหัสใหม่จะถูกนับซ้ำ <button class="linkbtn" type="button" id="cRecount">นับใหม่</button></p>
       <div>รหัสปัจจุบัน: <span class="code" id="cCur">••••</span> <button class="linkbtn" id="cShow" type="button">แสดง</button></div>
       <label for="cNew">ตั้งรหัสใหม่ (ตัวอักษรหรือตัวเลข อย่างน้อย 8 ตัว ยิ่งยาวยิ่งปลอดภัย)</label>
       <input id="cNew" type="text" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.08em">
@@ -1033,6 +1035,20 @@ $("pSave").onclick = async () => {
 
 // ---------- รหัสสมาชิก ----------
 let curCode = "", showCode = false;
+// นับจากเอกสาร sessions (หนึ่งเครื่องหนึ่งเอกสาร) ใช้ count ฝั่งเซิร์ฟเวอร์ ไม่ดึงเอกสารมาทั้งหมด
+async function countMembers() {
+  const el = $("cCount"); el.className = "stat"; el.textContent = "กำลังนับสมาชิก...";
+  try {
+    const col = N.F.collection(N.db, "sessions");
+    const num = async q => (await N.F.getCountFromServer(q)).data().count;
+    const [now, all] = await Promise.all([curCode ? num(N.F.query(col, N.F.where("code", "==", curCode))) : 0, num(col)]);
+    el.textContent = `ใส่รหัสปัจจุบันแล้ว ${now.toLocaleString("th-TH")} เครื่อง · เคยใส่รหัสและยังมีบันทึกอยู่ทั้งหมด ${all.toLocaleString("th-TH")} เครื่อง`;
+  } catch (e) {
+    el.className = "stat warn";
+    el.textContent = e && e.code === "permission-denied" ? "ยังนับไม่ได้ ต้องเพิ่มบรรทัด allow list: if isAdmin(); ใต้ match /sessions/{uid} ใน Firebase Console แล้วกด Publish" : "นับไม่สำเร็จ: " + ((e && (e.code || e.message)) || e);
+  }
+}
+$("cRecount").onclick = countMembers;
 function drawCur() { $("cCur").textContent = curCode ? (showCode ? fmtCode(curCode) : "••••-••••-••••") : "ยังไม่ได้ตั้ง"; $("cShow").textContent = showCode ? "ซ่อน" : "แสดง"; $("cShow").hidden = !curCode; }
 async function loadCode() {
   try {
@@ -1047,6 +1063,7 @@ async function loadCode() {
       st.textContent = days === null ? "ตั้งรหัสไว้แล้ว" : (days >= 30 ? `เปลี่ยนรหัสล่าสุดเมื่อ ${days} วันที่แล้ว ถึงเวลาเปลี่ยนรหัสประจำเดือนแล้ว` : `เปลี่ยนรหัสล่าสุดเมื่อ ${days} วันที่แล้ว (${t.toLocaleDateString("th-TH", { dateStyle: "medium" })})`);
     }
     drawCur();
+    countMembers();
   } catch (e) { fail("cMsg", e); }
 }
 $("cShow").onclick = () => { showCode = !showCode; drawCur(); };
