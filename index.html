@@ -202,6 +202,16 @@ a.card:hover .go { text-decoration: underline; }
 .th-tg .kt-tag { color: #fff; background: linear-gradient(90deg,#b8441a,#e8832a); box-shadow: 0 0 16px rgba(232,131,42,.5); }
 @keyframes ktfall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .95; } 100% { transform: translateY(340px) translateX(30px) rotate(300deg); opacity: 0; } }
 @keyframes ktblink { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
+.grp { display: none; }
+/* มือถือ: แบ่งการ์ดเป็นกลุ่ม 2 ใบต่อแถว เหลือไอคอนกับชื่อ (ลำดับกลุ่มกำหนดที่ GROUPS) บนคอมใช้แบบเดิม */
+@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grp { display: block; grid-column: 1 / -1; order: var(--m); margin: 8px 0 -2px; font-size: 1.05rem; border-left: 4px solid var(--gold); padding-left: 10px; }
+  .card { order: var(--m, 999); padding: 14px 8px; align-items: center; text-align: center; justify-content: center; gap: 8px; min-width: 0; }
+  .card p, a.card .go, .card.off .go { display: none; }
+  .card h2 { font-size: .98rem; }
+  .soon { position: static; }
+}
 </style>
 </head>
 <body>
@@ -328,6 +338,19 @@ document.getElementById("cards").innerHTML = PAGES.filter(function (p) { return 
     (p.on ? '<span class="go">' + p.go + '</span>' + (p.badge ? '<span class="soon">' + p.badge + '</span>' : '') : '<span class="go">ยังไม่เปิดให้เข้า</span><span class="soon">Coming Soon</span>');
   return p.on ? '<a class="card" data-key="' + p.key + '" href="' + p.href + '">' + inner + '</a>' : '<div class="card off" data-key="' + p.key + '" aria-disabled="true">' + inner + '</div>';
 }).join("");
+
+// หัวข้อกลุ่มบนมือถือ
+(function () {
+  var GROUPS = [["ติดตามตลาด", ["news", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "fundflow", "stars"]],
+                ["เครื่องคำนวณ", ["calc", "rr", "drprem"]], ["รายชื่อ", ["dr", "etf", "ipo"]]];
+  var box = document.getElementById("cards"), n = 0;
+  GROUPS.forEach(function (g) {
+    var cards = g[1].map(function (k) { return box.querySelector('.card[data-key="' + k + '"]'); }).filter(Boolean);
+    if (!cards.length) return;
+    var h = document.createElement("h3"); h.className = "grp"; h.textContent = g[0]; h.style.setProperty("--m", ++n); box.appendChild(h);
+    cards.forEach(function (c) { c.style.setProperty("--m", ++n); });
+  });
+})();
 
 // ป้าย NEW บนการ์ด: ดูโพสต์ล่าสุดของแต่ละหมวด (อ่านหมวดละ 1 รายการ)
 if (window.NLP && NLP.ready) NLP.ready.then(function (N) {
