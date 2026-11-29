@@ -984,3 +984,49 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", place); window.addEventListener("load", place);
   if (window.ResizeObserver) new ResizeObserver(place).observe(top);
 });
+
+// ---------- สีพื้นหลังที่แต่ละคนเลือกเอง (จำไว้ในเครื่องนั้น ไม่ได้เก็บขึ้นเซิร์ฟเวอร์) ----------
+// สีอ่อนบังคับธีมสว่าง ตัวหนังสือจะได้อ่านออกแม้เครื่องตั้งโหมดมืดไว้ "อัตโนมัติ" = ตามเครื่องเหมือนเดิม
+(function () {
+  if (window.NLP_NO_GATE) return;
+  var C = [["", "อัตโนมัติ", "linear-gradient(135deg,#f2f5fb 50%,#0a1126 50%)"], ["white", "ขาว", "#ffffff"], ["cream", "ครีม", "#fbf3df"], ["green", "เขียวอ่อน", "#e6f4e8"],
+    ["blue", "ฟ้าอ่อน", "#deeefb"], ["pink", "ชมพูอ่อน", "#fce9ef"], ["dark", "มืด", "#0a1126"]];
+  var KEY = "nlp_bg", root = document.documentElement, cur = "", had = root.getAttribute("data-theme");
+  try { cur = localStorage.getItem(KEY) || ""; } catch (e) {}
+  function apply(id) {
+    var c = C.filter(function (x) { return x[0] === id; })[0] || C[0]; cur = c[0];
+    root.style.removeProperty("--bg"); root.removeAttribute("data-bg");
+    if (!cur) { if (had) root.setAttribute("data-theme", had); else root.removeAttribute("data-theme"); }
+    else {
+      root.setAttribute("data-theme", cur === "dark" ? "dark" : "light"); root.setAttribute("data-bg", cur);
+      if (cur !== "dark") root.style.setProperty("--bg", c[2]);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".bgpick button"), function (b) { b.setAttribute("aria-pressed", b.dataset.bg === cur ? "true" : "false"); });
+  }
+  var css = document.createElement("style");
+  css.textContent = "html[data-bg] body{background:var(--bg)!important}" +
+    ".bgpick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:28px 0 0;font-size:.82rem;color:var(--muted,#5b6982)}" +
+    ".bgpick button{width:28px;height:28px;padding:0;border-radius:50%;border:2px solid var(--line,#cdd4e4);cursor:pointer}" +
+    ".bgpick button[aria-pressed=true]{border-color:#f5b301;box-shadow:0 0 0 3px #f5b301}" +
+    ".bgpick.top{display:none}" +
+    "@media (min-width:1000px){.bgpick.top{display:flex;flex-wrap:nowrap;margin:0 0 0 auto;gap:6px}.bgpick.top button{width:22px;height:22px}.bgpick.foot{display:none}}";
+  document.head.appendChild(css);
+  apply(cur);   // ใส่สีตั้งแต่ก่อนวาดหน้า จะได้ไม่กะพริบ
+  function picker(cls) {
+    var d = document.createElement("div"); d.className = "bgpick " + cls; d.setAttribute("role", "group"); d.setAttribute("aria-label", "เลือกสีพื้นหลัง");
+    d.innerHTML = "<span>สีพื้นหลัง</span>" + C.map(function (c) {
+      return '<button type="button" data-bg="' + c[0] + '" title="' + c[1] + '" aria-label="' + c[1] + '" style="background:' + c[2] + '"></button>';
+    }).join("");
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      apply(b.dataset.bg); try { localStorage.setItem(KEY, cur); } catch (x) {}
+    });
+    return d;
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var w = document.querySelector("main.wrap"); if (!w) return;
+    var bar = document.querySelector(".shx-top, main.wrap > .topbar"); if (bar) bar.appendChild(picker("top"));
+    w.insertBefore(picker("foot"), w.querySelector(":scope > .site-copy"));
+    apply(cur);
+  });
+})();
