@@ -317,14 +317,15 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
   <section class="cc" aria-label="ข้อมูลหุ้น">
     <h2>ข้อมูลหุ้นที่ใช้ร่วมกัน</h2>
     <p class="note">หยิบตัวเลขจากงบล่าสุดของบริษัท ช่องเงินและจำนวนหุ้นใส่หน่วย "ล้าน" เหมือนกันทุกช่อง</p>
-    <div class="fgrid"><div class="fld"><label for="price">ราคาหุ้นตอนนี้</label><div class="in"><input id="price" type="number" inputmode="decimal" step="any" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="sh">จำนวนหุ้น (Diluted shares)</label><div class="in"><input id="sh" type="number" inputmode="decimal" step="any" value=""><span class="u">ล้านหุ้น</span></div></div><div class="fld"><label for="debt">หนี้ที่มีดอกเบี้ยทั้งหมด</label><div class="in"><input id="debt" type="number" inputmode="decimal" step="any" value=""><span class="u">ล้าน</span></div></div><div class="fld"><label for="cash">เงินสดและเงินลงทุนระยะสั้น</label><div class="in"><input id="cash" type="number" inputmode="decimal" step="any" value=""><span class="u">ล้าน</span></div></div></div>
-    <div class="vbtn"><button type="button" class="linkbtn" id="demo">ลองใส่ตัวเลขสมมติ</button><button type="button" class="linkbtn" id="clear">ล้างทุกช่อง</button></div>
+    <div class="fgrid"><div class="fld"><label for="price">ราคาหุ้นตอนนี้</label><div class="in"><input id="price" type="number" inputmode="decimal" step="any" placeholder="358.54" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="sh">จำนวนหุ้น (Diluted shares)</label><div class="in"><input id="sh" type="number" inputmode="decimal" step="any" placeholder="14720.3" value=""><span class="u">ล้านหุ้น</span></div></div><div class="fld"><label for="debt">หนี้ที่มีดอกเบี้ยทั้งหมด</label><div class="in"><input id="debt" type="number" inputmode="decimal" step="any" placeholder="80111" value=""><span class="u">ล้าน</span></div></div><div class="fld"><label for="cash">เงินสดและเงินลงทุนในหลักทรัพย์</label><div class="in"><input id="cash" type="number" inputmode="decimal" step="any" placeholder="136935" value=""><span class="u">ล้าน</span></div></div></div>
+    <p class="note">ตัวเลขจางๆ ในช่องคือตัวอย่างของ Apple (AAPL): งบปีสิ้นสุด 26 ก.ย. 2026 และราคาปิด 27 พ.ย. 2026 หน่วยดอลลาร์ ช่องเงินสดรวมหลักทรัพย์ทั้งระยะสั้นและระยะยาว ส่วนอัตราโต อัตราคิดลด และตัวคูณ เป็นสมมติฐานตัวอย่าง ยังไม่คำนวณจนกว่าจะกรอกเองหรือกดปุ่มข้างล่าง</p>
+    <div class="vbtn"><button type="button" class="linkbtn" id="demo">ใส่ตัวเลขตัวอย่าง Apple</button><button type="button" class="linkbtn" id="clear">ล้างทุกช่อง</button></div>
   </section>
 
   <section class="cc" aria-label="1. DCF (คิดลดกระแสเงินสด)">
     <h2>1. DCF (คิดลดกระแสเงินสด)</h2>
     <p class="note">ประมาณเงินสดอิสระ (Free Cash Flow) ในอนาคต แล้วทอนกลับมาเป็นค่าเงินวันนี้ เหมาะกับบริษัทที่เงินสดอิสระเป็นบวกและพอคาดเดาได้</p>
-    <div class="fgrid"><div class="fld"><label for="fcf">Free Cash Flow ปีล่าสุด</label><div class="in"><input id="fcf" type="number" inputmode="decimal" step="any" value=""><span class="u">ล้าน</span></div><small>คิดจากเงินสดจากการดำเนินงาน ลบ Capex</small></div><div class="fld"><label for="g">FCF โตปีละ</label><div class="in"><input id="g" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div></div><div class="fld"><label for="n">โตในอัตรานี้กี่ปี</label><div class="in"><input id="n" type="number" inputmode="decimal" step="any" value="5"><span class="u">ปี</span></div><small>1 ถึง 15 ปี</small></div><div class="fld"><label for="r">อัตราคิดลด (Discount rate)</label><div class="in"><input id="r" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div><small>ผลตอบแทนต่อปีที่คุณต้องการ</small></div><div class="fld"><label for="tg">หลังจากนั้นโตไปเรื่อยๆ ปีละ</label><div class="in"><input id="tg" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div><small>Terminal growth ต้องต่ำกว่าอัตราคิดลด</small></div><div class="fld"><label for="mos">เผื่อความผิดพลาด (Margin of safety)</label><div class="in"><input id="mos" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div><small>ไม่บังคับ</small></div></div>
+    <div class="fgrid"><div class="fld"><label for="fcf">Free Cash Flow ปีล่าสุด</label><div class="in"><input id="fcf" type="number" inputmode="decimal" step="any" placeholder="136056" value=""><span class="u">ล้าน</span></div><small>คิดจากเงินสดจากการดำเนินงาน ลบ Capex</small></div><div class="fld"><label for="g">FCF โตปีละ</label><div class="in"><input id="g" type="number" inputmode="decimal" step="any" placeholder="8" value=""><span class="u">%</span></div></div><div class="fld"><label for="n">โตในอัตรานี้กี่ปี</label><div class="in"><input id="n" type="number" inputmode="decimal" step="any" value="5"><span class="u">ปี</span></div><small>1 ถึง 15 ปี</small></div><div class="fld"><label for="r">อัตราคิดลด (Discount rate)</label><div class="in"><input id="r" type="number" inputmode="decimal" step="any" placeholder="9" value=""><span class="u">%</span></div><small>ผลตอบแทนต่อปีที่คุณต้องการ</small></div><div class="fld"><label for="tg">หลังจากนั้นโตไปเรื่อยๆ ปีละ</label><div class="in"><input id="tg" type="number" inputmode="decimal" step="any" placeholder="3" value=""><span class="u">%</span></div><small>Terminal growth ต้องต่ำกว่าอัตราคิดลด</small></div><div class="fld"><label for="mos">เผื่อความผิดพลาด (Margin of safety)</label><div class="in"><input id="mos" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div><small>ไม่บังคับ</small></div></div>
     <div id="rDcf" class="vres wait" aria-live="polite"></div>
   </section>
   <section class="cc" aria-label="2. Reverse DCF (ราคาตอนนี้คาดให้โตเท่าไร)">
@@ -336,19 +337,19 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
   <section class="cc" aria-label="3. P/E">
     <h2>3. P/E</h2>
     <p class="note">กำไรต่อหุ้นคูณค่า P/E ที่คิดว่าเหมาะ เช่น ดูจาก P/E ย้อนหลังของบริษัทเองหรือของคู่แข่ง</p>
-    <div class="fgrid"><div class="fld"><label for="eps">กำไรต่อหุ้น (EPS) ที่คาด</label><div class="in"><input id="eps" type="number" inputmode="decimal" step="any" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="pe">P/E ที่คิดว่าเหมาะ</label><div class="in"><input id="pe" type="number" inputmode="decimal" step="any" value=""><span class="u">เท่า</span></div></div></div>
+    <div class="fgrid"><div class="fld"><label for="eps">กำไรต่อหุ้น (EPS) ที่คาด</label><div class="in"><input id="eps" type="number" inputmode="decimal" step="any" placeholder="8.98" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="pe">P/E ที่คิดว่าเหมาะ</label><div class="in"><input id="pe" type="number" inputmode="decimal" step="any" placeholder="30" value=""><span class="u">เท่า</span></div></div></div>
     <div id="rPe" class="vres wait" aria-live="polite"></div>
   </section>
   <section class="cc" aria-label="4. EV/EBITDA">
     <h2>4. EV/EBITDA</h2>
     <p class="note">เหมาะกับการเทียบบริษัทที่มีหนี้ต่างกัน ใช้จำนวนหุ้น หนี้ และเงินสดจากกล่องบนสุด</p>
-    <div class="fgrid"><div class="fld"><label for="ebitda">EBITDA</label><div class="in"><input id="ebitda" type="number" inputmode="decimal" step="any" value=""><span class="u">ล้าน</span></div></div><div class="fld"><label for="mult">EV/EBITDA ที่คิดว่าเหมาะ</label><div class="in"><input id="mult" type="number" inputmode="decimal" step="any" value=""><span class="u">เท่า</span></div></div></div>
+    <div class="fgrid"><div class="fld"><label for="ebitda">EBITDA</label><div class="in"><input id="ebitda" type="number" inputmode="decimal" step="any" placeholder="171486" value=""><span class="u">ล้าน</span></div></div><div class="fld"><label for="mult">EV/EBITDA ที่คิดว่าเหมาะ</label><div class="in"><input id="mult" type="number" inputmode="decimal" step="any" placeholder="22" value=""><span class="u">เท่า</span></div></div></div>
     <div id="rEv" class="vres wait" aria-live="polite"></div>
   </section>
   <section class="cc" aria-label="5. DDM (คิดลดเงินปันผล)">
     <h2>5. DDM (คิดลดเงินปันผล)</h2>
     <p class="note">สูตร Gordon Growth ใช้ได้กับบริษัทที่จ่ายปันผลสม่ำเสมอและโตช้าๆ</p>
-    <div class="fgrid"><div class="fld"><label for="div">เงินปันผลรวมปีล่าสุด</label><div class="in"><input id="div" type="number" inputmode="decimal" step="any" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="dg">ปันผลโตปีละ</label><div class="in"><input id="dg" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div></div><div class="fld"><label for="dr">ผลตอบแทนที่ต้องการ</label><div class="in"><input id="dr" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div></div></div>
+    <div class="fgrid"><div class="fld"><label for="div">เงินปันผลรวมปีล่าสุด</label><div class="in"><input id="div" type="number" inputmode="decimal" step="any" placeholder="1.06" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="dg">ปันผลโตปีละ</label><div class="in"><input id="dg" type="number" inputmode="decimal" step="any" placeholder="4" value=""><span class="u">%</span></div></div><div class="fld"><label for="dr">ผลตอบแทนที่ต้องการ</label><div class="in"><input id="dr" type="number" inputmode="decimal" step="any" placeholder="9" value=""><span class="u">%</span></div></div></div>
     <div id="rDdm" class="vres wait" aria-live="polite"></div>
   </section>
   <section class="cc" aria-label="สรุป">
@@ -453,9 +454,8 @@ function calc() {
     list.map(x => { const d = (x[1] / price - 1) * 100; return `<tr><td>${x[0]}</td><td>${fmt(x[1])}</td>${hasP ? `<td>${d >= 0 ? "+" : ""}${fmt(d, 1)}%</td>` : ""}</tr>`; }).join("") + "</tbody></table></div>");
 }
 
-$("demo").onclick = () => {   // ตัวเลขสมมติ ไม่ใช่ของบริษัทใด
-  const D = { price: 50, sh: 100, debt: 800, cash: 500, fcf: 250, g: 8, n: 5, r: 10, tg: 3, mos: 20, eps: 3, pe: 18, ebitda: 450, mult: 12, div: 1.2, dg: 4, dr: 9 };
-  INPUTS.forEach(i => { $(i).value = D[i]; }); calc();
+$("demo").onclick = () => {   // ใช้ตัวเลขเงาในช่อง (ตัวอย่าง Apple)
+  INPUTS.forEach(i => { $(i).value = i === "n" ? 5 : $(i).placeholder; }); calc();
 };
 $("clear").onclick = () => { INPUTS.forEach(i => { $(i).value = i === "n" ? 5 : ""; }); calc(); };
 INPUTS.forEach(i => $(i).addEventListener("input", calc));
