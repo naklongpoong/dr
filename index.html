@@ -220,7 +220,7 @@ a.card:hover .go { text-decoration: underline; }
 .fclock span { display: block; min-width: 54px; padding: 2px 4px; border-radius: 8px; background: rgba(255,255,255,.12); font-size: .66rem; color: #c9d5f2; line-height: 1.4; }
 .fclock b { display: block; font-size: 1.1rem; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .fbar a { background: var(--gold); color: #14213d; font-weight: 700; border-radius: 8px; padding: 5px 14px; text-decoration: none; }
-@media (max-width: 999px) { .fbar a { display: none; } }
+@media (max-width: 999px) { .fbar { position: static; } .fbar a { display: none; } }   /* จอเล็ก: เลื่อนหายไปตามหน้า */
 @media (max-width: 560px) { .fbar { margin: -16px -14px 14px; } }
 @media (min-width: 1000px) {
   body { background: var(--surface); }
