@@ -212,7 +212,7 @@ a.card:hover .go { text-decoration: underline; }
   .card h2 { font-size: .98rem; }
   .soon { position: static; }
 }
-/* ---------- แถบนับถอยหลัง FOMC (ทุกจอ) + หน้าแรกแบบคอม (จอ 1000px ขึ้นไป) ---------- */
+/* ---------- แถบนับถอยหลัง FOMC (จอคอม) + หน้าแรกแบบคอม (จอ 1000px ขึ้นไป) ---------- */
 .topbar, .side, .feed { display: none; }
 .fbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; padding: 8px 12px; margin: -24px -20px 16px; color: #fff; background: linear-gradient(90deg, #0f1e46, #1b2f66); border-bottom: 3px solid var(--gold); font-size: .85rem; text-align: center; }
 .fbar em { font-style: normal; color: #ffd45e; font-weight: 600; }
@@ -220,8 +220,7 @@ a.card:hover .go { text-decoration: underline; }
 .fclock span { display: block; min-width: 54px; padding: 2px 4px; border-radius: 8px; background: rgba(255,255,255,.12); font-size: .66rem; color: #c9d5f2; line-height: 1.4; }
 .fclock b { display: block; font-size: 1.1rem; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .fbar a { background: var(--gold); color: #14213d; font-weight: 700; border-radius: 8px; padding: 5px 14px; text-decoration: none; }
-@media (max-width: 999px) { .fbar { position: static; } .fbar a { display: none; } }   /* จอเล็ก: เลื่อนหายไปตามหน้า */
-@media (max-width: 560px) { .fbar { margin: -16px -14px 14px; } }
+@media (max-width: 999px) { .fbar { display: none; } }   /* จอเล็กมีการ์ด FOMC อยู่แล้ว ไม่โชว์แถบซ้ำ */
 @media (min-width: 1000px) {
   body { background: var(--surface); }
   .wrap { max-width: none; padding: 0 0 48px; display: grid; grid-template-columns: 230px minmax(0, 1fr); grid-template-areas: "top top" "bar bar" "side body"; align-content: start; }
@@ -627,7 +626,7 @@ inflCard(window.PCE_LATEST, "q", "pce");
   var defs = [["fomc", "FOMC"], ["elec", "เลือกตั้ง"], ["cpi", "CPI"], ["ppi", "PPI"], ["pce", "PCE"]].filter(function (d) { var el = document.getElementById(d[0]); return el && el.dataset.ready === "1"; });
   if (!defs.length) return;
   var keep = ""; try { keep = localStorage.getItem("macroTab") || ""; } catch (e) {}
-  var first = defs.filter(function (d) { return d[0] !== "fomc"; })[0] || defs[0];   // FOMC มีแถบบนแล้ว
+  var first = (window.matchMedia("(min-width: 1000px)").matches && defs.filter(function (d) { return d[0] !== "fomc"; })[0]) || defs[0];   // จอคอมมี FOMC บนแถบแล้ว
   var cur = defs.some(function (d) { return d[0] === keep; }) ? keep : first[0];
   function show(id) {
     cur = id;
