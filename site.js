@@ -884,3 +884,103 @@ document.addEventListener("click", function (e) {
   function start() { addButtons(); try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {} }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
+
+// ---------- โครงหน้าบนจอคอม (1000px ขึ้นไป): แถบบน + นับถอยหลัง FOMC + เมนูซ้าย ----------
+// หน้าแรกมีแถบของตัวเอง ใช้ร่วมแค่เมนูซ้าย (nlpSide) หน้าด้านในสร้างทั้งชุดให้อัตโนมัติ จอเล็กไม่เปลี่ยนอะไร
+window.nlpSide = function (el, current) {
+  var S = window.SITE || {};
+  function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
+  var I = {
+    index: '<path d="M3 11l9-8 9 8v10H3z"/>', feed: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+    news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
+    basics: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>', invest: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    map: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M14 14l3 3"/>', fundflow: '<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
+    stars: '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>', econ: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    course: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>', legend: '<path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c1-5 15-5 16 0"/>',
+    calc: '<path d="M4 20h16M6 16v-4M11 16V9M16 16V6"/>', rr: '<path d="M4 5h16M4 19h16M12 5v14"/>', drprem: '<path d="M4 8h13M14 4l4 4-4 4M20 16H7"/>',
+    dr: '<path d="M6 20v-7M12 20V6M18 20v-11M3 20h18"/>', etf: '<path d="M21 12A9 9 0 1 1 12 3v9z"/>', ipo: '<path d="M12 3v18M3 12h18"/>'
+  };
+  var G = [
+    ["", [["index", "index.html", "หน้าแรก", 1], ["feed", "feed.html", "ฟีดของฉัน", 1]]],
+    ["ติดตามตลาด", [["news", "news.html", "ข่าว", S.news], ["earnings", "earnings.html", "พรีวิวงบ & งบ", S.earnings], ["articles", "articles.html", "บทความ & บทวิเคราะห์", S.articles]]],
+    ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map],
+      ["fundflow", "fundflow.html", "เงินไหลไปไหน", S.fundflow], ["stars", "stars.html", "7 นางฟ้า", S.stars], ["econ", "econ.html", "ตัวเลขเศรษฐกิจ", S.econ],
+      ["course", "course.html", "นักลงพุงลุยวอลล์สตรีท", S.course], ["legend", "articles.html?type=legend", "Legends", S.articles]]],
+    ["เครื่องคำนวณ", [["calc", "calc.html", "ดอกเบี้ยทบต้น", S.calc], ["rr", "rr.html", "ความคุ้มเสี่ยง", S.rr], ["drprem", "drprem.html", "Premium DR", S.drprem]]],
+    ["รายชื่อ", [["dr", "dr.html", "รวม DR", 1], ["etf", "etf.html", "ETF", S.etf], ["ipo", "ipo.html", "หุ้น IPO ใหม่", S.ipo]]]
+  ];
+  el.innerHTML = G.map(function (g) {
+    var rows = g[1].filter(function (x) { return x[3]; }).map(function (x) {
+      return '<a data-key="' + x[0] + '" href="' + x[1] + '"' + (x[0] === current ? ' class="on" aria-current="page"' : "") + ">" + ico(I[x[0]]) + "<span>" + x[2] + "</span></a>";
+    }).join("");
+    return rows && g[0] ? "<h4>" + g[0] + "</h4>" + rows : rows;
+  }).join("");
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+  var hero = document.querySelector("main.wrap > header.hero");
+  if (window.NLP_NO_GATE || !hero || !hero.querySelector("#nav") || document.querySelector(".shx")) return;
+  var css = document.createElement("style");
+  css.textContent = ".shx{display:none}" +
+    "@media (min-width:1000px){" +
+    "html.locked .shx{display:none!important}" +
+    "body{position:relative;padding-left:230px;min-height:1000px}" +
+    ".shx-top{display:flex;align-items:center;gap:28px;margin-left:-230px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--line)}" +
+    ".shx-brand{display:flex;align-items:center;gap:10px;width:200px;flex:none;font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none}" +
+    ".shx-brand img{height:52px;width:auto}" +
+    ".shx-search{flex:1;max-width:600px;text-align:left;font:inherit;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 20px;cursor:pointer}" +
+    ".shx-search:hover{border-color:var(--gold)}" +
+    ".shx-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;margin-left:-230px;padding:10px 16px;color:#fff;background:linear-gradient(90deg,#0f1e46,#1b2f66);border-bottom:3px solid var(--gold);font-size:.95rem}" +
+    ".shx-bar[hidden]{display:none}" +
+    ".shx-bar em{font-style:normal;color:#ffd45e;font-weight:600}" +
+    ".shx-clock{display:flex;gap:6px}" +
+    ".shx-clock span{display:block;min-width:54px;padding:2px 4px;border-radius:8px;background:rgba(255,255,255,.12);font-size:.66rem;color:#c9d5f2;line-height:1.4;text-align:center}" +
+    ".shx-clock b{display:block;font-size:1.1rem;color:#fff;font-variant-numeric:tabular-nums;line-height:1.25}" +
+    ".shx-bar a{background:var(--gold);color:#14213d;font-weight:700;border-radius:8px;padding:5px 14px;text-decoration:none}" +
+    ".shx-side{display:block;position:absolute;left:0;width:230px;padding:14px 12px 24px;background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}" +
+    ".shx-side h4{margin:14px 10px 4px;font-size:.75rem;font-weight:600;color:var(--muted)}" +
+    ".shx-side a{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.93rem;line-height:1.4}" +
+    ".shx-side a:hover{background:var(--bg)}" +
+    ".shx-side a.on{background:var(--accent-soft);font-weight:700}" +
+    ".shx-side svg{width:19px;height:19px;flex:none;color:var(--accent)}" +
+    /* หัวสีกรมท่าเดิมเหลือแค่ชื่อหน้ากับช่องใช้งาน โลโก้กับปุ่มเมนูย้ายไปอยู่แถบบนและเมนูซ้ายแล้ว */
+    "main.wrap>header.hero .brand img,main.wrap>header.hero #nav>a,main.wrap>header.hero #nav>.nav-more,main.wrap>header.hero #nav>.nav-search{display:none}" +
+    "main.wrap>header.hero #nav{margin-bottom:0;justify-content:flex-end}" +
+    "}";
+  document.head.appendChild(css);
+
+  var img = hero.querySelector(".brand img"), page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
+  if (page === "articles" && /[?&]type=legend/.test(location.search)) page = "legend";
+  var top = document.createElement("div"); top.className = "shx shx-top";
+  top.innerHTML = '<a class="shx-brand" href="index.html"><img alt="">นักลงพุง</a><button type="button" class="shx-search" data-search>ค้นหาข่าว งบ บทความ และ DR</button>';
+  if (img) top.querySelector("img").src = img.src;
+  var bar = document.createElement("div"); bar.className = "shx shx-bar"; bar.hidden = true;
+  var side = document.createElement("nav"); side.className = "shx shx-side"; side.setAttribute("aria-label", "เมนูหลัก");
+  window.nlpSide(side, page);
+  document.body.insertBefore(side, document.body.firstChild);
+  document.body.insertBefore(bar, side);
+  document.body.insertBefore(top, bar);
+  function place() {
+    side.style.top = (bar.hidden ? top : bar).offsetTop + (bar.hidden ? top : bar).offsetHeight + "px";
+    document.body.style.minHeight = window.innerWidth >= 1000 ? side.offsetTop + side.offsetHeight + "px" : "";
+  }
+
+  var next = (window.FOMC || []).filter(function (f) { return Date.parse(f.at) > Date.now(); })[0];
+  if (next) {
+    var t = Date.parse(next.at);
+    var at = new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(t));
+    bar.innerHTML = "<span>ประชุมเฟดรอบหน้า <em>" + next.d + "</em> · ประกาศผล " + at + ' น. (เวลาไทย)</span><div class="shx-clock" role="timer"><span><b></b>วัน</span><span><b></b>ชม.</span><span><b></b>นาที</span><span><b></b>วินาที</span></div>' +
+      (window.SITE && SITE.econLive ? '<a href="econ.html#calendar">ดูปฏิทินตัวเลข</a>' : "");
+    var cells = bar.querySelectorAll("b"), iv;
+    var two = function (n) { return n < 10 ? "0" + n : String(n); };
+    var tick = function () {
+      var s = Math.max(0, Math.floor((t - Date.now()) / 1000));
+      [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60].forEach(function (v, i) { cells[i].textContent = two(v); });
+      if (s === 0) clearInterval(iv);
+    };
+    iv = setInterval(tick, 1000); tick(); bar.hidden = false;
+  }
+  place();
+  window.addEventListener("resize", place); window.addEventListener("load", place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(top);
+});

@@ -25,9 +25,9 @@
   if (["q", "theme", "sector", "country", "issuer"].some(function (k) { return sp.has(k); })) location.replace("dr.html" + location.search);
 })();
 </script>
-<script src="site.js?v=202611262149"></script>
-<script src="terms.js?v=202611262149"></script>
-<script src="gate.js?v=202611262149"></script>
+<script src="site.js?v=202611291717"></script>
+<script src="terms.js?v=202611291717"></script>
+<script src="gate.js?v=202611291717"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -423,26 +423,9 @@ document.getElementById("cards").innerHTML = PAGES.filter(function (p) { return 
   });
 })();
 
-// เมนูซ้าย (จอคอม) ใช้รายการเดียวกับการ์ด หน้าที่ปิดอยู่ไม่โชว์
-(function () {
-  var logo = document.querySelector(".logo"); if (logo) document.getElementById("tbLogo").src = logo.src;
-  var G = [["ติดตามตลาด", [["news", "ข่าว"], ["earnings", "พรีวิวงบ & งบ"], ["articles", "บทความ & บทวิเคราะห์"]]],
-    ["เรียนรู้", [["basics", "ความรู้พื้นฐาน"], ["invest", "แนวทางการลงทุน"], ["map", "Mind Map การลงทุน"], ["fundflow", "เงินไหลไปไหน"], ["stars", "7 นางฟ้า"], ["econ", "ตัวเลขเศรษฐกิจ"]]],
-    ["เครื่องคำนวณ", [["calc", "ดอกเบี้ยทบต้น"], ["rr", "ความคุ้มเสี่ยง"], ["drprem", "Premium DR"]]],
-    ["รายชื่อ", [["dr", "รวม DR"], ["etf", "ETF"], ["ipo", "หุ้น IPO ใหม่"]]]];
-  var home = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>';
-  var html = '<a class="on" href="index.html" aria-current="page">' + home + "<span>หน้าแรก</span></a>";
-  G.forEach(function (g) {
-    var rows = g[1].map(function (x) {
-      var k = x[0], p = PAGES.filter(function (q) { return q.key === k; })[0];
-      if (k === "econ") p = window.SITE && SITE.econ ? { href: "econ.html", on: true } : null;
-      if (!p || p.hidden || !p.on) return "";
-      return '<a data-key="' + k + '" href="' + p.href + '">' + (ICON[k] || ICON.calc) + "<span>" + x[1] + "</span></a>";
-    }).join("");
-    if (rows) html += "<h4>" + g[0] + "</h4>" + rows;
-  });
-  document.getElementById("side").innerHTML = html;
-})();
+// เมนูซ้าย (จอคอม) ใช้ชุดเดียวกับหน้าด้านใน อยู่ใน site.js
+window.nlpSide(document.getElementById("side"), "index");
+(function () { var logo = document.querySelector(".logo"); if (logo) document.getElementById("tbLogo").src = logo.src; })();
 
 // แถบนับถอยหลัง FOMC ด้านบน
 (function () {
