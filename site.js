@@ -8,6 +8,7 @@ window.SITE = {
   invest: true,    // แท็บ แนวทางการลงทุน (เกมตอบคำถามดูสไตล์นักลงทุน) false = ซ่อนทั้งเมนูและการ์ด
   course: false,   // แท็บ นักลงพุงลุยวอลล์สตรีท (คอร์สหุ้นเมกา 100 บท) (บทอยู่ที่ course.html ตัวแปร CH ใส่บทแล้วตั้ง live: true) false = ซ่อนเมนูและสมาชิกยังอ่านไม่ได้ ดูร่างที่ course.html?preview=1 ตรวจแล้วค่อยตั้ง true
   calc: true,      // แท็บ คำนวณดอกเบี้ยทบต้น (เงินต้น/เงินออม/ผลตอบแทน/ปันผล Re-invest หรือไม่ Re-invest) false = ซ่อนทั้งเมนูและการ์ด
+  value: true,     // หน้าคำนวณมูลค่าหุ้นที่เหมาะสม (valuation.html): DCF, Reverse DCF, P/E, EV/EBITDA, DDM
   rr: true,        // แท็บ คำนวณความคุ้มเสี่ยง Risk:Reward (เครื่องมือสายเทรด ใส่ราคาซื้อ/ตัดขาดทุน/เป้าหมาย) false = ซ่อนทั้งเมนูและการ์ด
   drprem: true,    // แท็บ คำนวณ Premium DR (ใส่ราคา DR/อัตราส่วน/ราคาหุ้นต้นทาง/อัตราแลกเปลี่ยน ดูว่า DR แพงหรือถูกกว่ากี่ %) false = ซ่อนทั้งเมนูและการ์ด
   ipo: true,        // แท็บ หุ้น IPO ใหม่ (หุ้นสหรัฐที่เข้าตลาดใน 1-5 ปี ลิงก์ไปทำการบ้านต่อในหน้า dashboard) false = ซ่อนทั้งเมนูและการ์ด
@@ -110,6 +111,7 @@ window.buildNav = function (current) {
   if (SITE.course) extra.push(["course", "course.html", "นักลงพุงลุยวอลล์สตรีท", "เรียนรู้"]);
   if (SITE.articles) extra.push(["legend", "articles.html?type=legend", "Legends", "เรียนรู้"]);
   if (SITE.calc) extra.push(["calc", "calc.html", "คำนวณดอกเบี้ยทบต้น", "เครื่องมือคำนวณ"]);
+  if (SITE.value) extra.push(["value", "valuation.html", "คำนวณมูลค่าหุ้น", "เครื่องมือคำนวณ"]);
   if (SITE.rr) extra.push(["rr", "rr.html", "คำนวณความคุ้มเสี่ยง", "เครื่องมือคำนวณ"]);
   if (SITE.drprem) extra.push(["drprem", "drprem.html", "คำนวณ Premium DR", "เครื่องมือคำนวณ"]);
   if (SITE.ipo) extra.push(["ipo", "ipo.html", "หุ้น IPO ใหม่", "รายชื่อ"]);
@@ -897,7 +899,7 @@ window.nlpSide = function (el, current) {
     map: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M14 14l3 3"/>', fundflow: '<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
     stars: '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>', econ: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
     course: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>', legend: '<path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c1-5 15-5 16 0"/>',
-    calc: '<path d="M4 20h16M6 16v-4M11 16V9M16 16V6"/>', rr: '<path d="M4 5h16M4 19h16M12 5v14"/>', drprem: '<path d="M4 8h13M14 4l4 4-4 4M20 16H7"/>',
+    calc: '<path d="M4 20h16M6 16v-4M11 16V9M16 16V6"/>', value: '<path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/>', rr: '<path d="M4 5h16M4 19h16M12 5v14"/>', drprem: '<path d="M4 8h13M14 4l4 4-4 4M20 16H7"/>',
     dr: '<path d="M6 20v-7M12 20V6M18 20v-11M3 20h18"/>', etf: '<path d="M21 12A9 9 0 1 1 12 3v9z"/>', ipo: '<path d="M12 3v18M3 12h18"/>'
   };
   var G = [
@@ -906,7 +908,7 @@ window.nlpSide = function (el, current) {
     ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map],
       ["fundflow", "fundflow.html", "เงินไหลไปไหน", S.fundflow], ["stars", "stars.html", "7 นางฟ้า", S.stars], ["econ", "econ.html", "ตัวเลขเศรษฐกิจ", S.econ],
       ["course", "course.html", "นักลงพุงลุยวอลล์สตรีท", S.course], ["legend", "articles.html?type=legend", "Legends", S.articles]]],
-    ["เครื่องคำนวณ", [["calc", "calc.html", "ดอกเบี้ยทบต้น", S.calc], ["rr", "rr.html", "ความคุ้มเสี่ยง", S.rr], ["drprem", "drprem.html", "Premium DR", S.drprem]]],
+    ["เครื่องคำนวณ", [["value", "valuation.html", "มูลค่าหุ้น (DCF)", S.value], ["calc", "calc.html", "ดอกเบี้ยทบต้น", S.calc], ["rr", "rr.html", "ความคุ้มเสี่ยง", S.rr], ["drprem", "drprem.html", "Premium DR", S.drprem]]],
     ["รายชื่อ", [["dr", "dr.html", "รวม DR", 1], ["etf", "etf.html", "ETF", S.etf], ["ipo", "ipo.html", "หุ้น IPO ใหม่", S.ipo]]]
   ];
   el.innerHTML = G.map(function (g) {
