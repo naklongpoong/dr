@@ -298,6 +298,7 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
 .vtb th:first-child, .vtb td:first-child { text-align: left; }
 .vtb td.me { background: var(--gold); color: var(--gold-ink); font-weight: 700; }
 @media (max-width: 480px) { .vres { padding: 10px 8px; } .vtb table { font-size: .72rem; } .vtb th, .vtb td { padding: 5px 3px; } .vtb th { white-space: normal; } }
+.extag { margin: 0 0 8px; font-size: .78rem; font-weight: 700; }
 .vbtn { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
 </style>
 </head>
@@ -316,10 +317,11 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
 
   <section class="cc" aria-label="ข้อมูลหุ้น">
     <h2>ข้อมูลหุ้นที่ใช้ร่วมกัน</h2>
+    <p class="note"><strong>หน้านี้ช่วยตอบว่า ราคาหุ้นตอนนี้ต้องเชื่อเรื่องอะไรถึงจะคุ้ม</strong> กรอกเลขจากงบกับสมมติฐานของคุณ แล้วดูคำตอบที่กล่องสรุปท้ายหน้า</p>
     <p class="note">หยิบตัวเลขจากงบล่าสุดของบริษัท ช่องเงินและจำนวนหุ้นใส่หน่วย "ล้าน" เหมือนกันทุกช่อง</p>
     <div class="fgrid"><div class="fld"><label for="price">ราคาหุ้นตอนนี้</label><div class="in"><input id="price" type="number" inputmode="decimal" step="any" placeholder="358.54" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="sh">จำนวนหุ้น (Diluted shares)</label><div class="in"><input id="sh" type="number" inputmode="decimal" step="any" placeholder="14720.3" value=""><span class="u">ล้านหุ้น</span></div></div><div class="fld"><label for="debt">หนี้ที่มีดอกเบี้ยทั้งหมด</label><div class="in"><input id="debt" type="number" inputmode="decimal" step="any" placeholder="80111" value=""><span class="u">ล้าน</span></div></div><div class="fld"><label for="cash">เงินสดและเงินลงทุนในหลักทรัพย์</label><div class="in"><input id="cash" type="number" inputmode="decimal" step="any" placeholder="136935" value=""><span class="u">ล้าน</span></div></div></div>
-    <p class="note">ตัวเลขจางๆ ในช่องคือตัวอย่างของ Apple (AAPL): งบปีสิ้นสุด 26 ก.ย. 2026 และราคาปิด 27 พ.ย. 2026 หน่วยดอลลาร์ ช่องเงินสดรวมหลักทรัพย์ทั้งระยะสั้นและระยะยาว ส่วนอัตราโต อัตราคิดลด และตัวคูณ เป็นสมมติฐานตัวอย่าง ยังไม่คำนวณจนกว่าจะกรอกเองหรือกดปุ่มข้างล่าง</p>
-    <div class="vbtn"><button type="button" class="linkbtn" id="demo">ใส่ตัวเลขตัวอย่าง Apple</button><button type="button" class="linkbtn" id="clear">ล้างทุกช่อง</button></div>
+    <p class="note">ตัวเลขจางๆ ในช่องคือตัวอย่างของ Apple (AAPL): งบปีสิ้นสุด 26 ก.ย. 2026 และราคาปิด 27 พ.ย. 2026 หน่วยดอลลาร์ ช่องเงินสดรวมหลักทรัพย์ทั้งระยะสั้นและระยะยาว ส่วนอัตราโต อัตราคิดลด และตัวคูณ เป็นสมมติฐานตัวอย่าง ผลที่โชว์ตอนเปิดหน้ามาจากตัวเลขชุดนี้ พอเริ่มกรอก ผลจะคิดจากเลขของคุณอย่างเดียว</p>
+    <div class="vbtn"><button type="button" class="linkbtn" id="demo">เอาตัวอย่าง Apple มาแก้เล่น</button><button type="button" class="linkbtn" id="clear">ล้างทุกช่อง</button></div>
   </section>
 
   <section class="cc" aria-label="1. DCF (คิดลดกระแสเงินสด)">
@@ -349,7 +351,7 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
   <section class="cc" aria-label="5. DDM (คิดลดเงินปันผล)">
     <h2>5. DDM (คิดลดเงินปันผล)</h2>
     <p class="note">สูตร Gordon Growth ใช้ได้กับบริษัทที่จ่ายปันผลสม่ำเสมอและโตช้าๆ</p>
-    <div class="fgrid"><div class="fld"><label for="div">เงินปันผลรวมปีล่าสุด</label><div class="in"><input id="div" type="number" inputmode="decimal" step="any" placeholder="1.06" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="dg">ปันผลโตปีละ</label><div class="in"><input id="dg" type="number" inputmode="decimal" step="any" placeholder="4" value=""><span class="u">%</span></div></div><div class="fld"><label for="dr">ผลตอบแทนที่ต้องการ</label><div class="in"><input id="dr" type="number" inputmode="decimal" step="any" placeholder="9" value=""><span class="u">%</span></div></div></div>
+    <div class="fgrid"><div class="fld"><label for="div">เงินปันผลรวมปีล่าสุด</label><div class="in"><input id="div" type="number" inputmode="decimal" step="any" value=""><span class="u">ต่อหุ้น</span></div></div><div class="fld"><label for="dg">ปันผลโตปีละ</label><div class="in"><input id="dg" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div></div><div class="fld"><label for="dr">ผลตอบแทนที่ต้องการ</label><div class="in"><input id="dr" type="number" inputmode="decimal" step="any" value=""><span class="u">%</span></div></div></div>
     <div id="rDdm" class="vres wait" aria-live="polite"></div>
   </section>
   <section class="cc" aria-label="สรุป">
@@ -363,7 +365,8 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
 if (window.buildNav) buildNav("value");
 const fav = document.createElement("link"); fav.rel = "icon"; fav.href = document.querySelector(".brand img").src; document.head.appendChild(fav);
 const $ = id => document.getElementById(id);
-const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
+let EX = false;   // ยังไม่กรอกอะไร = โชว์ผลจากตัวเลขเงา (ตัวอย่าง Apple)
+const num = id => { const v = parseFloat(EX && id !== "n" ? $(id).placeholder : $(id).value); return isFinite(v) ? v : NaN; };
 const fmt = (n, d = 2) => (n < 0 ? "−" : "") + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 const ok = (...a) => a.every(v => isFinite(v));
 const INPUTS = ["price","sh","debt","cash","fcf","g","n","r","tg","mos","eps","pe","ebitda","mult","div","dg","dr"];
@@ -383,7 +386,7 @@ function implied(o, price) {   // หาอัตราโตที่ทำใ�
   return (lo + hi) / 2;
 }
 
-function show(id, html) { const e = $(id); e.className = "vres"; e.innerHTML = html; }
+function show(id, html) { const e = $(id); e.className = "vres"; e.innerHTML = (EX ? '<p class="extag">ผลตัวอย่างของ Apple กรอกเลขของคุณแล้วจะเปลี่ยนเอง</p>' : "") + html; }
 function wait(id, msg) { const e = $(id); e.className = "vres wait"; e.textContent = msg; }
 function versus(v) {
   const p = num("price"); if (!(p > 0)) return "<p>ใส่ราคาหุ้นตอนนี้ในกล่องบนสุดเพื่อเทียบ</p>";
@@ -398,6 +401,8 @@ function value(id, name, v, extra, list) {
 }
 
 function calc() {
+  EX = INPUTS.every(i => i === "n" || $(i).value === "") && $("n").value === "5";
+  let need = NaN;   // อัตราโตที่ราคาตอนนี้คาดไว้ (จาก Reverse DCF)
   const list = [], sh = num("sh"), debt = num("debt"), cash = num("cash"), price = num("price");
   const net = ok(debt, cash) ? debt - cash : NaN;
 
@@ -424,6 +429,7 @@ function calc() {
   if (why || !base || !(price > 0)) wait("rRev", why || "กรอกราคาหุ้น และช่องของข้อ 1 (ช่อง FCF โตปีละ ไม่ต้องก็ได้)");
   else {
     const g = implied(o, price);
+    need = g;
     if (!isFinite(g)) show("rRev", "<p>ราคานี้อยู่นอกช่วงที่คำนวณ (FCF โตระหว่าง −50% ถึง 100% ต่อปี)</p>");
     else show("rRev", `<span>ราคา ${fmt(price)} เท่ากับคาดว่า FCF จะโตปีละ</span><b class="v">${fmt(g * 100, 1)}%</b><p>ต่อเนื่อง ${o.n} ปี แล้วลองถามตัวเองว่าบริษัททำได้จริงไหม</p>`);
   }
@@ -442,14 +448,19 @@ function calc() {
 
   // 5 DDM
   const dv = num("div"), dg = num("dg") / 100, dr = num("dr") / 100;
-  if (!ok(dv, dg, dr)) wait("rDdm", "กรอกปันผล อัตราโต และผลตอบแทนที่ต้องการ (หุ้นไม่จ่ายปันผลข้ามข้อนี้)");
+  if (!ok(dv, dg, dr)) wait("rDdm", EX ? "ตัวอย่าง Apple ไม่คิดข้อนี้ เพราะ Apple คืนเงินผู้ถือหุ้นด้วยการซื้อหุ้นคืนเป็นหลัก" : "กรอกปันผล อัตราโต และผลตอบแทนที่ต้องการ (หุ้นไม่จ่ายปันผลข้ามข้อนี้)");
   else if (!(dv > 0 && dr > dg && dg > -1)) wait("rDdm", "ปันผลต้องมากกว่า 0 และผลตอบแทนที่ต้องการต้องสูงกว่าอัตราโตของปันผล");
   else value("rDdm", "DDM", dv * (1 + dg) / (dr - dg), "", list);
 
   // สรุป
   if (!list.length) return wait("sum", "กรอกอย่างน้อยหนึ่งวิธี แล้วผลจะมารวมตรงนี้");
   const vals = list.map(x => x[1]), lo = Math.min(...vals), hi = Math.max(...vals), hasP = price > 0;
-  show("sum", (list.length > 1 ? `<span>ช่วงมูลค่าจาก ${list.length} วิธี</span><b class="v">${fmt(lo)} ถึง ${fmt(hi)}</b>` : "") +
+  let say = "";
+  if (hasP) say = price > hi ? `ราคาตอนนี้ ${fmt(price)} สูงกว่า${list.length > 1 ? "ทุกวิธี" : "มูลค่าที่ได้"} แปลว่าตลาดคาดหวังมากกว่าสมมติฐานที่ใส่ไว้`
+    : price < lo ? `ราคาตอนนี้ ${fmt(price)} ต่ำกว่า${list.length > 1 ? "ทุกวิธี" : "มูลค่าที่ได้"} แปลว่าตลาดคาดหวังน้อยกว่าสมมติฐานที่ใส่ไว้`
+    : `ราคาตอนนี้ ${fmt(price)} อยู่ระหว่างผลของแต่ละวิธี ยังบอกไม่ได้ว่าถูกหรือแพง`;
+  if (say && isFinite(need)) say += ` ถ้าจะคุ้มราคานี้ FCF ต้องโตปีละ ${fmt(need * 100, 1)}% นาน ${num("n")} ปี`;
+  show("sum", (say ? `<p><strong>${say}</strong></p>` : "") + (list.length > 1 ? `<span>ช่วงมูลค่าจาก ${list.length} วิธี</span><b class="v">${fmt(lo)} ถึง ${fmt(hi)}</b>` : "") +
     `<div class="vtb"><table><thead><tr><th>วิธี</th><th>มูลค่าต่อหุ้น</th>${hasP ? "<th>เทียบราคาตอนนี้</th>" : ""}</tr></thead><tbody>` +
     list.map(x => { const d = (x[1] / price - 1) * 100; return `<tr><td>${x[0]}</td><td>${fmt(x[1])}</td>${hasP ? `<td>${d >= 0 ? "+" : ""}${fmt(d, 1)}%</td>` : ""}</tr>`; }).join("") + "</tbody></table></div>");
 }
