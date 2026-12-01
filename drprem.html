@@ -285,6 +285,7 @@ th { color: var(--muted); font-weight: 600; font-size: .8rem; }
 #lg { background: var(--live); }
 .stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 tr.me td { background: var(--accent-soft); font-weight: 600; }
+.sim td small { display: block; font-weight: 400; font-size: .74rem; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -340,6 +341,22 @@ tr.me td { background: var(--accent-soft); font-weight: 600; }
     <p class="note">ตัวอย่างตัวเลขสมมติ: หุ้นต้นทาง 100 ดอลลาร์ แลกเปลี่ยน 30 บาท และ 10 DR เท่ากับ 1 หุ้น ราคาที่ตรงกับหุ้นต้นทางคือ 100 × 30 ÷ 10 = 300 บาทต่อ 1 DR ถ้า DR ซื้อขายที่ 306 บาท จะเป็น Premium 2%</p>
     <div class="late">ก่อนเอาตัวเลขไปใช้: ราคา DR กับราคาหุ้นต้นทางควรเป็นช่วงเวลาใกล้กัน บางตลาดอย่างสหรัฐยังไม่เปิดตอนที่ตลาดไทยเปิด ถ้าใช้ราคาปิดที่เก่า ส่วนต่างที่ได้จะคลาดได้ และผลเปลี่ยนไปตามอัตราแลกเปลี่ยนที่คุณเลือก หน้านี้คิดเลขจากตัวเลขที่กรอก ไม่ใช่คำแนะนำซื้อขาย</div>
   </section>
+
+  <section class="cc" id="sim" hidden aria-label="จำลองราคา">
+    <h2>ลองจำลองราคา</h2>
+    <p class="note">ราคา DR ที่ตรงกับหุ้นต้นทาง (ต่อ 1 DR หน่วยบาท) ถ้าราคาหุ้นหรือค่าเงินเปลี่ยนจากที่กรอกไว้ ตัวเลขเล็กคือต่างจากราคา DR ที่กรอกกี่ %</p>
+    <div class="fgrid">
+      <div class="fld"><label for="sfx">ให้บาทแข็งหรืออ่อน</label><div class="in"><input id="sfx" type="number" inputmode="decimal" min="0" max="50" step="any" value="5"><span class="u">%</span></div></div>
+    </div>
+    <div class="tbl-w"><table class="sim"><thead><tr><th>หุ้นต้นทาง</th><th>บาทแข็ง</th><th>ค่าเงินเท่าเดิม</th><th>บาทอ่อน</th></tr></thead><tbody id="sBody"></tbody></table></div>
+
+    <h3>อยากให้ DR ถึงราคาเป้า หุ้นต้นทางต้องอยู่ที่เท่าไร</h3>
+    <div class="fgrid">
+      <div class="fld"><label for="tp">ราคา DR เป้าหมาย</label><div class="in"><input id="tp" type="number" inputmode="decimal" min="0" step="any"><span class="u">บาท</span></div></div>
+    </div>
+    <div class="late" id="tOut" hidden></div>
+    <p class="note">ทุกค่าคิดโดยให้ราคา DR ตรงกับหุ้นต้นทางพอดี (ไม่มี Premium / Discount) ช่องเป้าหมายคิดที่ค่าเงินตามที่กรอกไว้ ราคาซื้อขายจริงอาจต่างจากนี้ และไม่ใช่คำแนะนำซื้อขาย</p>
+  </section>
 </main>
 
 <script>
@@ -392,9 +409,34 @@ function calc() {
     : "ตามตัวเลขที่กรอก ซื้อ DR ให้ได้เท่ากับหุ้นต้นทาง 1 หุ้น ต้องจ่าย " + fmt(dp * n, 2, 2) + " บาท ส่วนหุ้นต้นทาง 1 หุ้นคิดเป็น " + fmt(up * fx, 2, 2) + " บาท DR จึง" + (pr > 0 ? "แพงกว่า " : "ถูกกว่า ") + fmt(pa, 2, 2) + "%";
 }
 
+function sim() {
+  const dp = val("dp"), n = val("dn"), up = val("up"), fx = val("fx");
+  const ok = dp > 0 && n > 0 && up > 0 && fx > 0;
+  $("sim").hidden = !ok;
+  if (!ok) return;
+  const pct = x => sgn(Math.round(x * 100)) + fmt(Math.abs(x), 2, 2) + "%";
+  const m = val("sfx"), mOk = m >= 0 && m <= 50;
+  $("sBody").innerHTML = [-20, -10, -5, 0, 5, 10, 20].map(s => {
+    const cells = [-1, 0, 1].map(k => {
+      if (k && !mOk) return "<td>–</td>";
+      const v = up * (1 + s / 100) * fx * (1 + (k ? k * m / 100 : 0)) / n;
+      return "<td>" + px(v) + "<small>" + pct((v / dp - 1) * 100) + "</small></td>";
+    }).join("");
+    return "<tr" + (s ? "" : ' class="me"') + "><td>" + (s ? sgn(s) + Math.abs(s) + "%" : "เท่าเดิม") + "</td>" + cells + "</tr>";
+  }).join("");
+  const tp = val("tp");
+  $("tOut").hidden = !(tp > 0);
+  if (tp > 0) {
+    const need = tp * n / fx;
+    $("tOut").textContent = "หุ้นต้นทางต้องอยู่ที่ " + px(need) + " " + ($("cur").value || "หน่วย") + " (" + pct((need / up - 1) * 100) + " จากราคาที่กรอก)";
+  }
+}
+IDS.concat("sfx", "tp").forEach(i => $(i).addEventListener("input", sim));
+$("cur").addEventListener("change", sim);
 IDS.forEach(i => $(i).addEventListener("input", calc));
 $("cur").addEventListener("change", calc);
 calc();
+sim();
 </script>
 </body>
 </html>

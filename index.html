@@ -264,6 +264,14 @@ a.card:hover .go { text-decoration: underline; }
 .chip { display: inline-block; margin: 8px 6px 0 0; padding: 1px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 700; text-decoration: none; }
 .fmore { display: inline-block; margin-top: 14px; font-weight: 600; color: var(--accent); }
 .fmsg { color: var(--muted); padding: 20px 0; margin: 0; }
+/* นาฬิกาตลาด */
+.wclock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 16px 0 0; padding: 12px 4px 10px; background: #0f1e46; color: #fff; border-radius: 16px; border-bottom: 4px solid var(--gold); box-shadow: var(--shadow); }
+.wclock > div { text-align: center; line-height: 1.4; min-width: 0; }
+.wclock > div + div { border-left: 1px solid rgba(255,255,255,.14); }
+.wclock span { display: block; font-size: .78rem; font-weight: 600; color: #c9d5f2; }
+.wclock b { display: block; margin: 2px 0; font-size: clamp(1.6rem, 7.6vw, 2rem); font-weight: 600; letter-spacing: .02em; color: #ffd45e; font-variant-numeric: tabular-nums; }
+.wclock small { display: block; font-size: .72rem; color: #9fb0d6; }
+@media (min-width: 1000px) { .wclock { margin: 0 0 16px; } .wclock b { font-size: 1.75rem; } }
 </style>
 </head>
 <body>
@@ -287,6 +295,11 @@ a.card:hover .go { text-decoration: underline; }
 
   <div class="body">
   <div class="rail">
+  <div class="wclock" id="wclock" aria-label="เวลาตอนนี้ของสหรัฐ ไทย เกาหลี และญี่ปุ่น">
+    <div data-tz="America/New_York"><span>สหรัฐ (NY)</span><b>--:--</b><small>&nbsp;</small></div>
+    <div data-tz="Asia/Bangkok"><span>ไทย</span><b>--:--</b><small>&nbsp;</small></div>
+    <div data-tz="Asia/Tokyo"><span>เกาหลี · ญี่ปุ่น</span><b>--:--</b><small>&nbsp;</small></div>
+  </div>
   <section class="macro" id="macro" hidden aria-label="ตัวเลขเศรษฐกิจสหรัฐที่ตลาดจับตา">
   <div class="macro-tabs" id="macroTabs" role="tablist" aria-label="เลือกดู FOMC เลือกตั้ง CPI PPI หรือ PCE"></div>
 
@@ -369,6 +382,19 @@ a.card:hover .go { text-decoration: underline; }
   <section class="cards" id="cards" aria-label="เลือกหน้า"></section>
 
 </main>
+<script>
+// นาฬิกาตลาด: ใช้เวลาของเครื่องผู้ใช้แปลงเป็นแต่ละประเทศ (เวลาออมแสงของสหรัฐปรับให้เอง) เกาหลีกับญี่ปุ่นเวลาตรงกันจึงรวมช่องเดียว
+(function () {
+  var items = Array.prototype.map.call(document.querySelectorAll("#wclock [data-tz]"), function (el) {
+    var tz = el.getAttribute("data-tz");
+    return { b: el.querySelector("b"), d: el.querySelector("small"),
+      t: new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+      day: new Intl.DateTimeFormat("th-TH", { timeZone: tz, weekday: "short", day: "numeric", month: "short" }) };
+  });
+  function tick() { var now = new Date(); items.forEach(function (x) { x.b.textContent = x.t.format(now); x.d.textContent = x.day.format(now); }); }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
 
 <script>
 // ไอคอน (เส้นเรียบๆ)
