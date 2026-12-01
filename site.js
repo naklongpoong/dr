@@ -102,7 +102,7 @@ window.buildNav = function (current) {
   if (!el) return;
   var items = [["index", "index.html", "หน้าแรก"], ["dr", "dr.html", "รวม DR"]];
   if (SITE.articles) items.push(["articles", "articles.html", "บทความ"]);
-  if (SITE.news) items.push(["news", "news.html", "ข่าว"]);
+  if (SITE.news) items.push(["news", "news.html", "ข่าว"], ["scan", "news.html?view=scan", "หุ้นสแกน"]);
   if (SITE.earnings) items.push(["earnings", "earnings.html", "งบ"]);
   items.push(["feed", "feed.html", "ฟีดของฉัน"]);
   var extra = [];   // เมนูรอง อยู่ในแผงของปุ่ม "เพิ่มเติม" [id, href, ชื่อ, กลุ่ม] ให้แถบเมนูสั้นและไม่รก
@@ -898,7 +898,7 @@ window.nlpSide = function (el, current) {
   function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var I = {
     index: '<path d="M3 11l9-8 9 8v10H3z"/>', feed: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
-    news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
+    news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', scan: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
     basics: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>', invest: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M14 14l3 3"/>', fundflow: '<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
     stars: '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>', econ: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
@@ -908,7 +908,7 @@ window.nlpSide = function (el, current) {
   };
   var G = [
     ["", [["index", "index.html", "หน้าแรก", 1], ["feed", "feed.html", "ฟีดของฉัน", 1]]],
-    ["ติดตามตลาด", [["news", "news.html", "ข่าว", S.news], ["earnings", "earnings.html", "พรีวิวงบ & งบ", S.earnings], ["articles", "articles.html", "บทความ & บทวิเคราะห์", S.articles]]],
+    ["ติดตามตลาด", [["news", "news.html", "ข่าว", S.news], ["scan", "news.html?view=scan", "หุ้นสแกน", S.news], ["earnings", "earnings.html", "พรีวิวงบ & งบ", S.earnings], ["articles", "articles.html", "บทความ & บทวิเคราะห์", S.articles]]],
     ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map],
       ["fundflow", "fundflow.html", "เงินไหลไปไหน", S.fundflow], ["stars", "stars.html", "7 นางฟ้า", S.stars], ["econ", "econ.html", "ตัวเลขเศรษฐกิจ", S.econ],
       ["course", "course.html", "นักลงพุงลุยวอลล์สตรีท", S.course], ["legend", "articles.html?type=legend", "Legends", S.articles]]],
@@ -957,6 +957,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var img = hero.querySelector(".brand img"), page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
   if (page === "articles" && /[?&]type=legend/.test(location.search)) page = "legend";
+  if (page === "news" && /[?&]view=scan/.test(location.search)) page = "scan";
   var top = document.createElement("div"); top.className = "shx shx-top";
   top.innerHTML = '<a class="shx-brand" href="index.html"><img alt="">นักลงพุง</a><button type="button" class="shx-search" data-search>ค้นหาข่าว งบ บทความ และ DR</button>';
   if (img) top.querySelector("img").src = img.src;
