@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="site.js?v=202612011800"></script>
-<script src="gate.js?v=202612011800"></script>
+<script src="site.js?v=202612020027"></script>
+<script src="gate.js?v=202612020027"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -772,7 +772,7 @@ function renderTimeline() {
 function renderRest() {
   const s = snap, dr = s.dr || [];
   const nm = dr[0] && dr[0].name, al = GROUP().length > 1 ? "รวมข้อมูล " + GROUP().join(" และ ") : "", nmt = [nm, al].filter(Boolean).join(" · "); $("tkName").hidden = !nmt; $("tkName").textContent = nmt;
-  $("badges").innerHTML = (s.apicks ? `<a class="badge gold" href="news.html">${esc(s.apicks)}</a>` : "") + (s.picks ? `<a class="badge gold" href="news.html">${esc(s.picks)}</a>` : "") + (s.p3picks ? `<a class="badge gold" href="news.html">${esc(s.p3picks)}</a>` : "") + (dr.length ? `<a class="badge" href="dr.html?q=${q(T)}">มี DR</a>` : "");
+  $("badges").innerHTML = (s.apicks ? `<a class="badge gold" href="news.html?view=scan">${esc(s.apicks)}</a>` : "") + (s.picks ? `<a class="badge gold" href="news.html?view=scan">${esc(s.picks)}</a>` : "") + (s.p3picks ? `<a class="badge gold" href="news.html?view=scan">${esc(s.p3picks)}</a>` : "") + (dr.length ? `<a class="badge" href="dr.html?q=${q(T)}">มี DR</a>` : "");
   $("secD").hidden = !dr.length;
   $("listD").innerHTML = dr.map(r => `<div class="drrow"><div class="drname">${esc(r.name)}</div>${r.group ? `<div class="drsec">${esc(r.group)}</div>` : ""}<div class="drcodes">${r.codes.map(c => `<a href="https://www.set.or.th/th/market/product/dr/quote/${q((r.tk || T) + c)}/price" target="_blank" rel="noopener noreferrer" title="ดู ${esc((r.tk || T) + c)} บน SET">${esc((r.tk || T) + c)} ↗</a>`).join("")}</div></div>`).join("");
 }

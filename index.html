@@ -25,9 +25,9 @@
   if (["q", "theme", "sector", "country", "issuer"].some(function (k) { return sp.has(k); })) location.replace("dr.html" + location.search);
 })();
 </script>
-<script src="site.js?v=202612011800"></script>
-<script src="terms.js?v=202612011800"></script>
-<script src="gate.js?v=202612011800"></script>
+<script src="site.js?v=202612020027"></script>
+<script src="terms.js?v=202612020027"></script>
+<script src="gate.js?v=202612020027"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -250,6 +250,9 @@ a.card:hover .go { text-decoration: underline; }
   .rail { grid-row: 1; grid-column: 2; }
 }
 .feed h2 { margin: 0 0 12px; font-size: 1.6rem; }
+.fbody { white-space: pre-line; overflow-wrap: anywhere; margin: 6px 0; line-height: 1.7; }
+.fbody.cut { max-height: 10.2em; overflow: hidden; }
+.fread { background: none; border: 0; padding: 0; margin: 0 0 8px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; display: block; }
 .ftabs { display: flex; gap: 4px; border-bottom: 3px solid var(--navy); }
 .ftabs button { font: inherit; border: 0; background: none; color: var(--accent); padding: 9px 18px; cursor: pointer; }
 .ftabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
@@ -399,6 +402,7 @@ a.card:hover .go { text-decoration: underline; }
 <script>
 // ไอคอน (เส้นเรียบๆ)
 var ICON = {
+  scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>',
   dr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
   articles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
   basics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>',
@@ -418,7 +422,8 @@ var ICON = {
 var PAGES = [
   { key: "dr", href: "dr.html", on: true, title: "รวม DR ในตลาดหุ้นไทย", desc: "ค้นหาและกรอง DR ทุกตัว ตามหุ้น ประเทศ กลุ่มอุตสาหกรรม และผู้ออก กดดูราคาบนเว็บ SET ได้ทันที", go: "เข้าดูรายการ DR ›" },
   { key: "articles", href: "articles.html", on: SITE.articles, title: "บทความ & บทวิเคราะห์", desc: "บทความและบทวิเคราะห์หุ้นต่างประเทศจากนักลงพุง กรองตามประเภทและชื่อหุ้นได้", go: "เข้าอ่านบทความ ›" },
-  { key: "news", href: "news.html", on: SITE.news, hidden: !SITE.news, title: "ข่าว", desc: "ข่าวและหุ้นสแกน กรองตามชื่อหุ้นได้", go: "เข้าดูข่าว ›" },
+  { key: "news", href: "news.html", on: SITE.news, hidden: !SITE.news, title: "ข่าว", desc: "กรองตามชื่อหุ้นได้", go: "เข้าดูข่าว ›" },
+  { key: "scan", href: "news.html?view=scan", on: SITE.news, hidden: !SITE.news, title: "หุ้นสแกน", desc: "รายชื่อหุ้นจากตัวสแกน", go: "เข้าดูหุ้นสแกน ›" },
   { key: "earnings", href: "earnings.html", on: SITE.earnings, hidden: !SITE.earnings, title: "พรีวิวงบ & งบ", desc: "พรีวิวงบและงบหุ้นรายตัว กรองตามชื่อหุ้นได้", go: "เข้าดูงบ ›" },
   { key: "map", href: "map.html", on: SITE.map, hidden: !SITE.map, title: "Mind Map การลงทุน", desc: "แผนที่หุ้น 8 มุมมอง ห่วงโซ่ AI, Cyclical, SaaS, การเงิน, กลาโหม+โดรน, Space economy, สุขภาพ และหุ้นปันผล+ETF ปั้นพอร์ต ดูว่าแต่ละกลุ่มทำเงินยังไง", go: "เปิด Mind Map ›" },
   { key: "fundflow", href: "fundflow.html", on: SITE.fundflow, hidden: !SITE.fundflow, title: "เงินไหลไปไหน (Fund flow)", desc: "ตอนสินทรัพย์ถูกเทขายพร้อมกัน เงินออกจากอะไร หนีไปไหน ทำไม และใครเป็นคนทำ อ้างอิงสถานการณ์ตลาดล่าสุด", go: "เปิดแผนที่เงินไหล ›" },
@@ -440,7 +445,7 @@ document.getElementById("cards").innerHTML = PAGES.filter(function (p) { return 
 
 // หัวข้อกลุ่มบนมือถือ
 (function () {
-  var GROUPS = [["ติดตามตลาด", ["news", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "fundflow", "stars"]],
+  var GROUPS = [["ติดตามตลาด", ["news", "scan", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "fundflow", "stars"]],
                 ["เครื่องคำนวณ", ["value", "calc", "rr", "drprem"]], ["รายชื่อ", ["dr", "etf", "ipo"]]];
   var box = document.getElementById("cards"), n = 0;
   GROUPS.forEach(function (g) {
@@ -483,7 +488,7 @@ window.nlpSide(document.getElementById("side"), "index");
     var lines = String(col === "articles" ? d.summary || "" : d.text || "").split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
     var title = col === "articles" ? d.title || "" : lines.shift() || "";
     var thumb = col === "articles" && /^(data:image\/|https:\/\/)/.test(d.thumb || "") ? d.thumb : "";
-    return { id: id, title: title.slice(0, 220), text: lines.join(" ").slice(0, 260), tk: (d.tickers || []).slice(0, 6), at: d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0, thumb: thumb };
+    return { id: id, title: title.slice(0, 220), text: col === "news" ? lines.join("\n") : lines.join(" ").slice(0, 260), tk: (d.tickers || []).slice(0, 6), at: d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0, thumb: thumb };
   }
   function draw(x) {
     if (x !== cur) return;
@@ -491,10 +496,15 @@ window.nlpSide(document.getElementById("side"), "index");
     list.innerHTML = (rows.length ? rows.map(function (r) {
       var href = x[0] === "articles" ? "articles.html?id=" + encodeURIComponent(r.id) : x[3];
       return '<article class="fitem">' + (r.thumb ? '<img src="' + esc(r.thumb) + '" alt="" loading="lazy">' : "") + "<div>" +
-        (r.at ? "<small>" + fmt.format(new Date(r.at)) + " น.</small>" : "") + '<h3><a href="' + href + '">' + esc(r.title) + "</a></h3>" + (r.text ? "<p>" + esc(r.text) + "</p>" : "") +
+        (r.at ? "<small>" + fmt.format(new Date(r.at)) + " น.</small>" : "") + (x[0] === "news" ? "<h3>" + esc(r.title) + "</h3>" + (r.text ? '<div class="fbody' + (r.text.length > 600 ? " cut" : "") + '">' + esc(r.text) + "</div>" + (r.text.length > 600 ? '<button type="button" class="fread">อ่านต่อ</button>' : "") : "") :
+        '<h3><a href="' + href + '">' + esc(r.title) + "</a></h3>" + (r.text ? "<p>" + esc(r.text) + "</p>" : "")) +
         r.tk.map(function (t) { return '<a class="chip" href="stock.html?t=' + encodeURIComponent(t) + '">' + esc(t) + "</a>"; }).join("") + "</div></article>";
     }).join("") : '<p class="fmsg">ยังไม่มีโพสต์</p>') + '<a class="fmore" href="' + x[3] + '">ดูทั้งหมด ›</a>';
   }
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest(".fread"); if (!b) return;
+    b.textContent = b.previousElementSibling.classList.toggle("cut") ? "อ่านต่อ" : "ย่อ";
+  });
   function show(x) {
     cur = x;
     Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-selected", b.dataset.t === x[0] ? "true" : "false"); });
@@ -502,7 +512,7 @@ window.nlpSide(document.getElementById("side"), "index");
     list.innerHTML = '<p class="fmsg">กำลังโหลด...</p>';
     if (!window.NLP || !NLP.ready) return;
     NLP.ready.then(function (N) {
-      var key = "home_" + x[0], c = window.cacheGet && cacheGet(key, S.cacheMinutes || 0);
+      var key = "home2_" + x[0], c = window.cacheGet && cacheGet(key, S.cacheMinutes || 0);
       if (c && c.rows) return c.rows;
       return N.F.getDocs(N.F.query(N.F.collection(N.db, x[0]), N.F.orderBy("createdAt", "desc"), N.F.limit(8))).then(function (s) {
         var rows = s.docs.map(function (d) { return row(x[0], d.id, d.data()); });
