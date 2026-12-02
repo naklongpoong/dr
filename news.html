@@ -184,6 +184,11 @@ textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); 
 .pchip .pstar { margin-left: 5px; font-size: 0.78rem; color: var(--gold); }
 .pchip.on .pstar { color: var(--gold-ink); }
 .ptabs { margin: 0 0 12px; flex-wrap: wrap; }
+.pd { display: block; font-size: .72rem; font-weight: 500; opacity: .75; }
+@media (max-width: 600px) { #pTitle { white-space: nowrap; } #pUpd { flex-basis: 100%; } .sec-h:has(#pUpd) { flex-wrap: wrap; } }
+.ptabs .tab[aria-pressed="true"] .pd.old { color: #fcd34d; }
+.pd.old, .pold { color: #b45309; opacity: 1; }
+.pold { background: #fef3c7; border-radius: 999px; padding: 2px 8px; font-size: .78rem; font-weight: 700; }
 .p-legend { margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); }
 .p-note { margin: 0 0 12px; padding: 8px 12px; font-size: 0.88rem; color: var(--muted); background: var(--accent-soft); border-left: 3px solid var(--gold); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .p-note b { color: var(--ink); }
@@ -583,6 +588,9 @@ const pchip = (t, dr, star) => {
 };
 window.SITE_MENU = { here: SCAN ? "scan" : PAGE, onHere: t => { setTicker(t); const el = PAGE === "news" ? ($("secN").hidden ? $("filters") : $("secN")) : $("filters"); el.scrollIntoView({ behavior: "smooth", block: "start" }); } };
 
+const STALE_DAYS = 7;   // ชุดสแกนที่อัปเดตเกินนี้ขึ้นเตือนว่าข้อมูลเก่า
+const ageDays = ts => ts && ts.toDate ? Math.floor((Date.now() - ts.toDate().getTime()) / 864e5) : null;
+const ageTxt = n => n === null ? "ไม่ระบุวันอัปเดต" : n < 1 ? "วันนี้" : n + " วันก่อน";
 const P_COLLAPSE = 30;   // รายการยาวกว่านี้พับไว้ก่อน กด "ดูทั้งหมด" ค่อยขยาย
 let pTab = "p", pOpen = false;
 function renderPicks(pk, ap, p3) {
@@ -591,12 +599,13 @@ function renderPicks(pk, ap, p3) {
   if (!boxes.some(x => x[0] === pTab)) pTab = boxes[0][0];
   const two = boxes.length > 1, cur = boxes.find(x => x[0] === pTab), k = cur[0], b = cur[1], m = b.meta;
   $("pTabs").hidden = !two;
-  $("pTabs").innerHTML = two ? boxes.map(x => `<button class="tab" type="button" data-ptab="${x[0]}" aria-pressed="${x[0] === pTab}">${esc(x[1].meta.title || x[2])}<span class="n">${x[1].list.length}</span></button>`).join("") : "";
+  $("pTabs").innerHTML = two ? boxes.map(x => `<button class="tab" type="button" data-ptab="${x[0]}" aria-pressed="${x[0] === pTab}">${esc(x[1].meta.title || x[2])}<span class="n">${x[1].list.length}</span><small class="pd${ageDays(x[1].meta.updatedAt) === null || ageDays(x[1].meta.updatedAt) > STALE_DAYS ? " old" : ""}">${esc(ageTxt(ageDays(x[1].meta.updatedAt)))}</small></button>`).join("") : "";
   $("pTitle").textContent = two ? "หุ้นสแกน" : (m.title || cur[2]);
   const n = $("pNote"); n.hidden = !m.note;
   if (m.note) n.innerHTML = "<b>" + (k === "p" ? "ที่มา / วิธีกรอง:" : "หมายเหตุ:") + "</b> " + esc(m.note);
   const d = m.updatedAt && m.updatedAt.toDate ? m.updatedAt.toDate() : null;
-  $("pUpd").innerHTML = d ? "อัปเดต " + esc(d.toLocaleDateString("th-TH", { dateStyle: "medium" })) + newPill(m.updatedAt) : "";
+  const ag = ageDays(m.updatedAt), old = ag === null || ag > STALE_DAYS;
+  $("pUpd").innerHTML = (d ? "อัปเดต " + esc(d.toLocaleDateString("th-TH", { dateStyle: "medium" })) + " (" + ageTxt(ag) + ")" + newPill(m.updatedAt) : "ไม่ระบุวันอัปเดต") + (old ? ' <span class="pold">ข้อมูลอาจเก่า</span>' : "");
   const other = new Set(two ? boxes.filter(x => x[0] !== k).flatMap(x => x[1].list) : []);
   const cut = !pOpen && b.list.length > P_COLLAPSE;
   $("listP").innerHTML = (cut ? b.list.slice(0, P_COLLAPSE) : b.list).map(t => pchip(t, b.dr, other.has(t))).join("");
