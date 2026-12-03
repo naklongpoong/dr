@@ -900,7 +900,7 @@ window.nlpSide = function (el, current) {
   function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var I = {
     index: '<path d="M3 11l9-8 9 8v10H3z"/>', feed: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
-    news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', scan: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
+    news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', cyber: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', scan: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
     basics: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>', invest: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M14 14l3 3"/>', fundflow: '<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
     stars: '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>', econ: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
