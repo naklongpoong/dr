@@ -14,6 +14,7 @@ window.SITE = {
   ipo: true,        // แท็บ หุ้น IPO ใหม่ (หุ้นสหรัฐที่เข้าตลาดใน 1-5 ปี ลิงก์ไปทำการบ้านต่อในหน้า dashboard) false = ซ่อนทั้งเมนูและการ์ด
   ipoLive: false,   // false = สมาชิกเห็นหน้า Coming Soon (ดูตัวจริงที่ ipo.html?preview=1) true = เปิดรายชื่อจริง
   etf: true,        // แท็บ ETF (รายชื่อ ETF ใหญ่ของสหรัฐ ค้นหา/กรอง/เรียงได้) false = ซ่อนทั้งเมนูและการ์ด
+  cyber: true,      // แท็บ Mind Map ไซเบอร์ซีเคียวริตี้ false = ซ่อนจากเมนู
   map: true,        // แท็บ Mind Map การลงทุน (แผนที่ห่วงโซ่หุ้น AI + หุ้น Cyclical 8 กลุ่ม) false = ซ่อนจากเมนู
   fundflow: true,   // หน้า เงินไหลไปไหน (Fund flow) false = ซ่อนจากเมนูและหน้าปก
   stars: true,      // หน้า 7 นางฟ้า ทำเงินยังไง false = ซ่อนจากเมนูและหน้าปก
@@ -108,6 +109,7 @@ window.buildNav = function (current) {
   var extra = [];   // เมนูรอง อยู่ในแผงของปุ่ม "เพิ่มเติม" [id, href, ชื่อ, กลุ่ม] ให้แถบเมนูสั้นและไม่รก
   if (SITE.basics) extra.push(["basics", "basics.html", "ความรู้พื้นฐาน", "เรียนรู้"]);
   if (SITE.map) extra.push(["map", "map.html", "Mind Map การลงทุน", "เรียนรู้"]);
+  if (SITE.cyber) extra.push(["cyber", "cyber.html", "Mind Map ไซเบอร์", "เรียนรู้"]);
   if (SITE.fundflow) extra.push(["fundflow", "fundflow.html", "เงินไหลไปไหน (Fund flow)", "เรียนรู้"]);
   if (SITE.stars) extra.push(["stars", "stars.html", "7 นางฟ้า ทำเงินยังไง", "เรียนรู้"]);
   if (SITE.econ) extra.push(["econ", "econ.html", "ตัวเลขเศรษฐกิจ", "เรียนรู้"]);
@@ -909,7 +911,7 @@ window.nlpSide = function (el, current) {
   var G = [
     ["", [["index", "index.html", "หน้าแรก", 1], ["feed", "feed.html", "ฟีดของฉัน", 1]]],
     ["ติดตามตลาด", [["news", "news.html", "ข่าว", S.news], ["scan", "news.html?view=scan", "หุ้นสแกน", S.news], ["earnings", "earnings.html", "พรีวิวงบ & งบ", S.earnings], ["articles", "articles.html", "บทความ & บทวิเคราะห์", S.articles]]],
-    ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map],
+    ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map], ["cyber", "cyber.html", "Mind Map ไซเบอร์", S.cyber],
       ["fundflow", "fundflow.html", "เงินไหลไปไหน", S.fundflow], ["stars", "stars.html", "7 นางฟ้า", S.stars], ["econ", "econ.html", "ตัวเลขเศรษฐกิจ", S.econ],
       ["course", "course.html", "นักลงพุงลุยวอลล์สตรีท", S.course], ["legend", "articles.html?type=legend", "Legends", S.articles]]],
     ["เครื่องคำนวณ", [["value", "valuation.html", "มูลค่าหุ้น (DCF)", S.value], ["calc", "calc.html", "ดอกเบี้ยทบต้น", S.calc], ["rr", "rr.html", "ความคุ้มเสี่ยง", S.rr], ["drprem", "drprem.html", "Premium DR", S.drprem]]],
