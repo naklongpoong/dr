@@ -15,6 +15,7 @@ window.SITE = {
   ipoLive: false,   // false = สมาชิกเห็นหน้า Coming Soon (ดูตัวจริงที่ ipo.html?preview=1) true = เปิดรายชื่อจริง
   etf: true,        // แท็บ ETF (รายชื่อ ETF ใหญ่ของสหรัฐ ค้นหา/กรอง/เรียงได้) false = ซ่อนทั้งเมนูและการ์ด
   jensen: true,     // หน้ามหากาพย์ Jensen Huang & NVIDIA false = ซ่อนจากเมนู
+  health: true,     // หน้า Mind Map สุขภาพ false = ซ่อนจากเมนู
   cyber: true,      // แท็บ Mind Map ไซเบอร์ซีเคียวริตี้ false = ซ่อนจากเมนู
   map: true,        // แท็บ Mind Map การลงทุน (แผนที่ห่วงโซ่หุ้น AI + หุ้น Cyclical 8 กลุ่ม) false = ซ่อนจากเมนู
   fundflow: true,   // หน้า เงินไหลไปไหน (Fund flow) false = ซ่อนจากเมนูและหน้าปก
@@ -111,6 +112,7 @@ window.buildNav = function (current) {
   if (SITE.basics) extra.push(["basics", "basics.html", "ความรู้พื้นฐาน", "เรียนรู้"]);
   if (SITE.map) extra.push(["map", "map.html", "Mind Map การลงทุน", "เรียนรู้"]);
   if (SITE.jensen) extra.push(["jensen", "jensen.html", "มหากาพย์ NVIDIA", "เรียนรู้"]);
+  if (SITE.health) extra.push(["health", "health.html", "Mind Map สุขภาพ", "เรียนรู้"]);
   if (SITE.cyber) extra.push(["cyber", "cyber.html", "Mind Map ไซเบอร์", "เรียนรู้"]);
   if (SITE.fundflow) extra.push(["fundflow", "fundflow.html", "เงินไหลไปไหน (Fund flow)", "เรียนรู้"]);
   if (SITE.stars) extra.push(["stars", "stars.html", "7 นางฟ้า ทำเงินยังไง", "เรียนรู้"]);
@@ -902,7 +904,7 @@ window.nlpSide = function (el, current) {
   function ico(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; }
   var I = {
     index: '<path d="M3 11l9-8 9 8v10H3z"/>', feed: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
-    jensen: '<path d="M3 17l5-5 4 3 8-9"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="15" r="1.5"/>', news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', cyber: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', scan: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
+    health: '<path d="M3 12h4l2-5 4 10 2-5h6"/><path d="M12 3v3M10.5 4.5h3"/>', jensen: '<path d="M3 17l5-5 4 3 8-9"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="15" r="1.5"/>', news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', cyber: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', scan: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
     basics: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>', invest: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M14 14l3 3"/>', fundflow: '<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
     stars: '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>', econ: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
@@ -913,7 +915,7 @@ window.nlpSide = function (el, current) {
   var G = [
     ["", [["index", "index.html", "หน้าแรก", 1], ["feed", "feed.html", "ฟีดของฉัน", 1]]],
     ["ติดตามตลาด", [["news", "news.html", "ข่าว", S.news], ["scan", "news.html?view=scan", "หุ้นสแกน", S.news], ["earnings", "earnings.html", "พรีวิวงบ & งบ", S.earnings], ["articles", "articles.html", "บทความ & บทวิเคราะห์", S.articles]]],
-    ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map], ["cyber", "cyber.html", "Mind Map ไซเบอร์", S.cyber], ["jensen", "jensen.html", "มหากาพย์ NVIDIA", S.jensen],
+    ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map], ["cyber", "cyber.html", "Mind Map ไซเบอร์", S.cyber], ["health", "health.html", "Mind Map สุขภาพ", S.health], ["jensen", "jensen.html", "มหากาพย์ NVIDIA", S.jensen],
       ["fundflow", "fundflow.html", "เงินไหลไปไหน", S.fundflow], ["stars", "stars.html", "7 นางฟ้า", S.stars], ["econ", "econ.html", "ตัวเลขเศรษฐกิจ", S.econ],
       ["course", "course.html", "นักลงพุงลุยวอลล์สตรีท", S.course], ["legend", "articles.html?type=legend", "Legends", S.articles]]],
     ["เครื่องคำนวณ", [["value", "valuation.html", "มูลค่าหุ้น (DCF)", S.value], ["calc", "calc.html", "ดอกเบี้ยทบต้น", S.calc], ["rr", "rr.html", "ความคุ้มเสี่ยง", S.rr], ["drprem", "drprem.html", "Premium DR", S.drprem]]],
