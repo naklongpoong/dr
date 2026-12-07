@@ -549,17 +549,35 @@ $("nPost").onclick = async () => {
   if (e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !matchMedia("(pointer: fine)").matches) return;
   e.preventDefault(); if (!e.repeat) $("nPost").click();
 }));
-async function loadNews() {
+const NEWS_N = 50;   // กฎ Firestore ให้ดึงได้ไม่เกิน 50 ต่อครั้ง
+let nPg = null, nBusy = false;
+// ข่าวกับงบเก็บคนละคอลเลกชัน แต่ละอันดึงทีละ 50 แล้วรวมเรียงเวลา รายการจะแสดงเฉพาะช่วงเวลาที่ "ครบทั้งสองฝั่ง"
+// (ถึงเวลาของรายการเก่าสุดที่โหลดมาของฝั่งที่ลงถี่กว่า) ไม่งั้นข่าวช่วงที่ลงถี่จะหายเป็นช่วงๆ เหลือแต่งบ
+async function loadNews(more) {
+  if (nBusy) return; nBusy = true;
   try {
-    const q = c => N.F.getDocs(N.F.query(N.F.collection(N.db, c), N.F.orderBy("createdAt", "desc"), N.F.limit(20)));
-    const [n, e] = await Promise.all([q("news"), q("earnings")]);
-    const rows = [...n.docs.map(d => ({ col: "news", id: d.id, ...d.data() })), ...e.docs.map(d => ({ col: "earnings", id: d.id, ...d.data() }))]
-      .sort((a, b) => (b.createdAt && b.createdAt.toDate ? b.createdAt.toDate() : 0) - (a.createdAt && a.createdAt.toDate ? a.createdAt.toDate() : 0));
+    if (!more || !nPg) nPg = { news: { last: null, done: false, rows: [] }, earnings: { last: null, done: false, rows: [] } };
+    const oldest = c => nPg[c].rows.length ? nPg[c].rows[nPg[c].rows.length - 1].createdAt.toMillis() : Infinity;
+    let cols = ["news", "earnings"].filter(c => !nPg[c].done);
+    if (more) { const edge = Math.max(...cols.map(oldest)); cols = cols.filter(c => oldest(c) >= edge); }   // กดโหลดเพิ่ม: ดึงเฉพาะฝั่งที่ยังจำกัดช่วงเวลาอยู่
+    const res = await Promise.all(cols.map(c => N.F.getDocs(N.F.query(N.F.collection(N.db, c), N.F.orderBy("createdAt", "desc"), ...(nPg[c].last ? [N.F.startAfter(nPg[c].last)] : []), N.F.limit(NEWS_N)))));
+    cols.forEach((c, i) => {
+      const docs = res[i].docs; if (docs.length < NEWS_N) nPg[c].done = true;
+      if (docs.length) nPg[c].last = docs[docs.length - 1];
+      docs.forEach(d => { if (d.data().createdAt && d.data().createdAt.toMillis) nPg[c].rows.push({ col: c, id: d.id, ...d.data() }); });
+    });
+    const open = ["news", "earnings"].filter(c => !nPg[c].done), edge = open.length ? Math.max(...open.map(oldest)) : 0;
+    const rows = [...nPg.news.rows, ...nPg.earnings.rows].filter(r => r.createdAt.toMillis() >= edge).sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
     rows.forEach(r => { nCache[r.col + "/" + r.id] = r; });
     $("nList").innerHTML = rows.map(r => `<div class="it"><span><small>${r.col === "earnings" ? (r.kind === "preview" ? "พรีวิวงบ" : "งบหุ้นรายตัว") : "ข่าว"} · ${esc(fmtTime(r.createdAt))}${r.hasImages ? " · มีรูป" : ""} · ดู ${r.views || 0}</small><br>${esc((r.tickers || []).join(", "))} ${esc((r.text || "").slice(0, 90))}</span><span><button class="linkbtn" type="button" data-edit="${r.col}/${esc(r.id)}">แก้ไข</button> · <button class="linkbtn" type="button" data-del="${r.col}/${esc(r.id)}">ลบ</button><br>${moveSelect(r.col, r.id, r)}</span></div>`).join("") || "<p class='help'>ยังไม่มีรายการ</p>";
+    $("nList").insertAdjacentHTML("beforeend", open.length
+      ? `<p class="help">แสดงถึง ${esc(fmtTime(rows.length ? rows[rows.length - 1].createdAt : null))} · <button class="linkbtn" type="button" data-more>โหลดเก่าเพิ่ม</button></p>`
+      : `<p class="help">แสดงครบทุกรายการแล้ว</p>`);
   } catch (e) { fail("nMsg", e); }
+  nBusy = false;
 }
 $("nList").addEventListener("click", async e => {
+  if (e.target.closest("[data-more]")) return loadNews(true);
   const ed = e.target.closest("[data-edit]");
   if (ed) {
     const r = nCache[ed.dataset.edit]; if (!r) return;
@@ -679,14 +697,23 @@ $("aPost").onclick = async () => {
   } catch (e) { fail("aMsg", e); }
   $("aPost").disabled = false;
 };
-async function loadArticles() {
+let aPg = null, aBusy = false;
+async function loadArticles(more) {
+  if (aBusy) return; aBusy = true;
   try {
-    const s = await N.F.getDocs(N.F.query(N.F.collection(N.db, "articles"), N.F.orderBy("createdAt", "desc"), N.F.limit(50)));
-    s.docs.forEach(d => { artCache[d.id] = d.data(); });
-    $("aList").innerHTML = s.docs.map(d => { const a = d.data(); return `<div class="it"><span><small>${a.type === "analysis" ? "บทวิเคราะห์" : a.type === "legend" ? "Legends" : "บทความ"} · ${esc(a.date)}${a.hasImages ? " · มีรูป" : ""} · ดู ${a.views || 0}</small><br>${esc(a.title)}</span><span><button class="linkbtn" type="button" data-edit="${esc(d.id)}">แก้ไข</button> · <button class="linkbtn" type="button" data-del="${esc(d.id)}">ลบ</button><br>${moveSelect("articles", d.id, a)}</span></div>`; }).join("") || "<p class='help'>ยังไม่มีบทความ</p>";
+    if (!more || !aPg) aPg = { last: null, done: false, docs: [] };
+    const s = await N.F.getDocs(N.F.query(N.F.collection(N.db, "articles"), N.F.orderBy("createdAt", "desc"), ...(aPg.last ? [N.F.startAfter(aPg.last)] : []), N.F.limit(50)));
+    if (s.docs.length < 50) aPg.done = true;
+    if (s.docs.length) aPg.last = s.docs[s.docs.length - 1];
+    aPg.docs.push(...s.docs);
+    aPg.docs.forEach(d => { artCache[d.id] = d.data(); });
+    $("aList").innerHTML = aPg.docs.map(d => { const a = d.data(); return `<div class="it"><span><small>${a.type === "analysis" ? "บทวิเคราะห์" : a.type === "legend" ? "Legends" : "บทความ"} · ${esc(a.date)}${a.hasImages ? " · มีรูป" : ""} · ดู ${a.views || 0}</small><br>${esc(a.title)}</span><span><button class="linkbtn" type="button" data-edit="${esc(d.id)}">แก้ไข</button> · <button class="linkbtn" type="button" data-del="${esc(d.id)}">ลบ</button><br>${moveSelect("articles", d.id, a)}</span></div>`; }).join("") || "<p class='help'>ยังไม่มีบทความ</p>";
+    $("aList").insertAdjacentHTML("beforeend", aPg.done ? `<p class="help">แสดงครบทุกรายการแล้ว</p>` : `<p class="help"><button class="linkbtn" type="button" data-more>โหลดเก่าเพิ่ม</button></p>`);
   } catch (e) { fail("aMsg", e); }
+  aBusy = false;
 }
 $("aList").addEventListener("click", async e => {
+  if (e.target.closest("[data-more]")) return loadArticles(true);
   const ed = e.target.closest("[data-edit]"); if (!ed) return;
   const id = ed.dataset.edit, a = artCache[id]; if (!a) return;
   if (editing && !confirm("ทิ้งการแก้ไขที่ค้างอยู่แล้วเปิดบทความนี้แทน?")) return;
