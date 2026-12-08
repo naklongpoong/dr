@@ -131,7 +131,7 @@ textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px
       <div class="stat warn" id="nEditBar" hidden>กำลังแก้ไข: <b id="nEditTitle"></b> · <button class="linkbtn" id="nCancel" type="button">ยกเลิกการแก้ไข</button></div>
       <div class="seg" role="group" aria-label="ประเภท"><button type="button" id="nTypeNews" aria-pressed="true">ข่าว</button><button type="button" id="nTypePrev" aria-pressed="false">พรีวิวงบ</button><button type="button" id="nTypeRes" aria-pressed="false">งบหุ้นรายตัว</button></div>
       <div class="postzone">
-      <label for="nText">ข้อความ (แปะจากเฟสได้เลย) · บนคอมกด Enter = โพสต์ · Shift+Enter = ขึ้นบรรทัดใหม่</label>
+      <label for="nText">ข้อความ (แปะจากเฟสได้เลย) · บนคอมกด Ctrl+Enter = โพสต์ · Enter = ขึ้นบรรทัดใหม่</label>
       <textarea id="nText" maxlength="20000" style="min-height:220px"></textarea>
       <div class="grid2">
         <div style="grid-column:1/-1"><label for="nTickers">ชื่อหุ้น ใส่ได้สูงสุด 20 ตัว คั่นด้วยคอมมา เว้นวรรค หรือขึ้นบรรทัดใหม่ (พรีวิวงบ/งบหุ้นรายตัวต้องมีอย่างน้อย 1 ตัว ดึงจากข้อความให้เองถ้าเจอ)</label><textarea id="nTickers" class="tkin" rows="2" placeholder="NVDA, AMD, MSFT" autocomplete="off" spellcheck="false"></textarea><div class="tkmeta"><span class="tkcount" id="nTkCount"></span><span class="tkchips" id="nTkChips"></span></div><small id="nTkHint" class="hint" hidden></small></div>
@@ -544,9 +544,9 @@ $("nPost").onclick = async () => {
   } catch (e) { fail("nMsg", e); }
   $("nPost").disabled = false;
 };
-// บนคอม: กด Enter ในช่องโพสต์ข่าว/งบ = กดปุ่มโพสต์ · Shift+Enter = ขึ้นบรรทัดใหม่ (มือถือ Enter ขึ้นบรรทัดตามเดิม)
+// บนคอม: กด Ctrl+Enter (Mac: Cmd+Enter) ในช่องโพสต์ข่าว/งบ = กดปุ่มโพสต์ · Enter เฉยๆ = ขึ้นบรรทัดใหม่ตามปกติ
 ["nText", "nTickers", "nPeriod", "nLink"].forEach(i => $(i).addEventListener("keydown", e => {
-  if (e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !matchMedia("(pointer: fine)").matches) return;
+  if (e.key !== "Enter" || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.isComposing) return;
   e.preventDefault(); if (!e.repeat) $("nPost").click();
 }));
 const NEWS_N = 50;   // กฎ Firestore ให้ดึงได้ไม่เกิน 50 ต่อครั้ง
