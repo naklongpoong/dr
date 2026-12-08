@@ -202,6 +202,25 @@ a.card:hover .go { text-decoration: underline; }
 .th-tg .kt-tag { color: #fff; background: linear-gradient(90deg,#b8441a,#e8832a); box-shadow: 0 0 16px rgba(232,131,42,.5); }
 @keyframes ktfall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .95; } 100% { transform: translateY(340px) translateX(30px) rotate(300deg); opacity: 0; } }
 @keyframes ktblink { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
+
+/* ธีมคริสต์มาส 9–25 ธ.ค. (หมวกซานตาบนหัวหมู หิมะบางๆ แถบไฟประดับบนขอบ) · ธีมปีใหม่ 26 ธ.ค.–1 ม.ค. (ป้าย 2027 ประกายทอง confetti) */
+.th-xm { background: radial-gradient(55% 80% at 12% 0%, rgba(225,29,46,.24), transparent 62%), radial-gradient(55% 80% at 92% 100%, rgba(40,160,90,.22), transparent 62%), var(--navy); }
+.th-ny { background: radial-gradient(60% 85% at 82% 0%, rgba(245,179,1,.26), transparent 62%), radial-gradient(50% 70% at 8% 100%, rgba(255,107,154,.14), transparent 62%), var(--navy); }
+.th-xm .kt-krathong { left: 21%; top: -8%; width: 48%; animation: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+.th-xm .kt-lantern { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.5); bottom: auto; top: -12px; animation-name: ktsnow; }
+@keyframes ktsnow { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .7; } 100% { transform: translateY(380px) translateX(-26px); opacity: 0; } }
+.hero > .xm-lights { position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 1; pointer-events: none; animation: xmtw 1.8s ease-in-out infinite alternate;
+  background: radial-gradient(circle 4px at 18px 9px, #ff4d5a 80%, transparent) 0 0 / 108px 16px repeat-x, radial-gradient(circle 4px at 54px 9px, #ffd24a 80%, transparent) 0 0 / 108px 16px repeat-x, radial-gradient(circle 4px at 90px 9px, #4ade80 80%, transparent) 0 0 / 108px 16px repeat-x; filter: drop-shadow(0 0 5px rgba(255,255,255,.45)); }
+@keyframes xmtw { from { opacity: .55; } to { opacity: 1; } }
+.th-xm .kt-tag { color: #fff; background: linear-gradient(90deg,#b3141f,#e11d2e); box-shadow: 0 0 16px rgba(225,29,46,.5); margin-top: 8px; margin-bottom: 26px; }
+.th-ny .kt-tag { color: #3a2a00; background: linear-gradient(90deg,#ffe08a,#f5b301); box-shadow: 0 0 18px rgba(245,179,1,.55); }
+.th-ny .kt-krathong { left: -26%; top: 2%; width: 38%; filter: drop-shadow(0 0 10px rgba(245,179,1,.7)); }
+.th-ny .kt-spark { transform-origin: center; transform-box: fill-box; animation: nytw 1.6s ease-in-out infinite alternate; }
+.th-ny .kt-spark:nth-of-type(2) { animation-delay: .5s; } .th-ny .kt-spark:nth-of-type(3) { animation-delay: 1s; }
+@keyframes nytw { from { opacity: .35; transform: scale(.6); } to { opacity: 1; transform: scale(1.1); } }
+.th-ny .kt-lantern { width: 6px; height: 10px; border-radius: 1px; background: #f5b301; box-shadow: none; bottom: auto; top: -14px; animation-name: ktfall; }
+.th-ny .kt-lantern:nth-of-type(3n+2) { background: #ff6b9a; } .th-ny .kt-lantern:nth-of-type(3n) { background: #5ad1ff; }
+@media (prefers-reduced-motion: reduce) { .hero > .xm-lights, .th-ny .kt-spark { animation: none; } }
 .grp { display: none; }
 /* มือถือ: แบ่งการ์ดเป็นกลุ่ม 2 ใบต่อแถว เหลือไอคอนกับชื่อ (ลำดับกลุ่มกำหนดที่ GROUPS) บนคอมใช้แบบเดิม */
 @media (max-width: 600px) {
@@ -845,19 +864,29 @@ inflCard(window.PCE_LATEST, "q", "pce");
 
 // ธีมตามเทศกาล (เลือกตามวันที่ ไทย): ลอยกระทง 21–25 พ.ย. · Thanksgiving 26 พ.ย. · Black Friday 27–28 พ.ย. 2026 แล้วหายเอง
 (function () {
+  var XM_SVG = '<svg class="kt-krathong" viewBox="0 0 100 80" aria-hidden="true"><path d="M10 64 C12 36 30 12 58 12 C74 12 88 22 93 40 L82 44 C78 50 80 58 84 64 Z" fill="#d7192a"/><path d="M58 12 C74 12 88 22 93 40 L82 44 C78 50 80 58 84 64 L66 64 C70 44 66 24 58 12Z" fill="#a80f1d" opacity=".55"/><rect x="5" y="58" width="86" height="19" rx="9.5" fill="#fff" stroke="#dfe4f0" stroke-width="1.2"/><circle cx="93" cy="42" r="8.5" fill="#fff" stroke="#dfe4f0" stroke-width="1.2"/></svg>';
+  var NY_SVG = '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><rect x="8" y="30" width="84" height="40" rx="12" fill="#14213d" stroke="#f5b301" stroke-width="3"/><text x="50" y="59" text-anchor="middle" font-size="26" font-weight="700" fill="#f5b301" font-family="sans-serif" letter-spacing="1">2027</text><g class="kt-spark" fill="#fff3b0"><path d="M14 8 L17 17 L26 20 L17 23 L14 32 L11 23 L2 20 L11 17Z"/></g><g class="kt-spark" fill="#ffd24a"><path d="M84 6 L86 12 L92 14 L86 16 L84 22 L82 16 L76 14 L82 12Z"/></g><g class="kt-spark" fill="#ff8fb8"><path d="M88 74 L90 80 L96 82 L90 84 L88 90 L86 84 L80 82 L86 80Z"/></g></svg>';
   var now = Date.now(), T = [
     { from: "2026-11-20T17:00:00Z", to: "2026-11-25T17:00:00Z", cls: "kt", tag: "สุขสันต์วันลอยกระทง 24 พ.ย.", svg: '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><g fill="#2f8f4e"><ellipse cx="50" cy="70" rx="46" ry="14"/></g><g fill="#ff8fb8" stroke="#c2417a" stroke-width="1.5"><path d="M50 62 C38 58 30 46 34 36 C44 40 50 50 50 62Z"/><path d="M50 62 C62 58 70 46 66 36 C56 40 50 50 50 62Z"/><path d="M50 64 C28 64 14 56 12 48 C28 46 44 52 50 64Z"/><path d="M50 64 C72 64 86 56 88 48 C72 46 56 52 50 64Z"/></g><rect x="47" y="30" width="6" height="26" rx="2" fill="#fff6d6" stroke="#d9b45a"/><g class="kt-flame"><path d="M50 8 C58 18 56 26 50 29 C44 26 42 18 50 8Z" fill="#ffb300"/><path d="M50 16 C54 21 53 25 50 27 C47 25 46 21 50 16Z" fill="#fff3b0"/></g></svg>' },
     { from: "2026-11-25T17:00:00Z", to: "2026-11-26T17:00:00Z", cls: "tg", tag: "Happy Thanksgiving · ตลาดหุ้นสหรัฐปิดวันนี้", svg: '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="56" rx="40" ry="30" fill="#f08a1c" stroke="#b85c00" stroke-width="2"/><path d="M50 26 C34 34 34 78 50 86 C66 78 66 34 50 26Z" fill="#e0740c" opacity=".7"/><path d="M50 26 C20 36 20 76 50 86" fill="none" stroke="#b85c00" stroke-width="1.5"/><path d="M50 26 C80 36 80 76 50 86" fill="none" stroke="#b85c00" stroke-width="1.5"/><rect x="46" y="12" width="8" height="16" rx="3" fill="#5a8a2f"/><path d="M54 18 C64 12 70 16 68 24" fill="none" stroke="#5a8a2f" stroke-width="2.5" stroke-linecap="round"/></svg>' },
-    { from: "2026-11-26T17:00:00Z", to: "2026-11-28T17:00:00Z", cls: "bf", tag: "Black Friday · ตลาดสหรัฐปิดเร็ว 13:00 ET", svg: '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><path d="M30 34 L24 84 L76 84 L70 34Z" fill="#111" stroke="#f5b301" stroke-width="2.5"/><path d="M38 34 C38 14 62 14 62 34" fill="none" stroke="#f5b301" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="58" r="15" fill="#e11d2e"/><text x="50" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="sans-serif">%</text></svg>' }
+    { from: "2026-11-26T17:00:00Z", to: "2026-11-28T17:00:00Z", cls: "bf", tag: "Black Friday · ตลาดสหรัฐปิดเร็ว 13:00 ET", svg: '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><path d="M30 34 L24 84 L76 84 L70 34Z" fill="#111" stroke="#f5b301" stroke-width="2.5"/><path d="M38 34 C38 14 62 14 62 34" fill="none" stroke="#f5b301" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="58" r="15" fill="#e11d2e"/><text x="50" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="sans-serif">%</text></svg>' },
+    // คริสต์มาส: 9–25 ธ.ค. · ปีใหม่: 26 ธ.ค.–1 ม.ค. (ไทย) วันตลาดสหรัฐตรวจกับประกาศปฏิทิน NYSE/ICE: 24 ธ.ค. ปิดเร็ว 13:00 ET, 25 ธ.ค. และ 1 ม.ค. 2027 หยุด
+    { from: "2026-12-08T17:00:00Z", to: "2026-12-23T17:00:00Z", cls: "xm", n: 16, tag: "สุขสันต์วันคริสต์มาส", svg: XM_SVG },
+    { from: "2026-12-23T17:00:00Z", to: "2026-12-24T17:00:00Z", cls: "xm", n: 16, tag: "คริสต์มาสอีฟ · หุ้นสหรัฐปิดเร็ว 13:00 ET", svg: XM_SVG },
+    { from: "2026-12-24T17:00:00Z", to: "2026-12-25T17:00:00Z", cls: "xm", n: 16, tag: "สุขสันต์คริสต์มาส · หุ้นสหรัฐหยุดวันนี้", svg: XM_SVG },
+    { from: "2026-12-25T17:00:00Z", to: "2026-12-31T17:00:00Z", cls: "ny", n: 14, tag: "สวัสดีปีใหม่ 2027", svg: NY_SVG },
+    { from: "2026-12-31T17:00:00Z", to: "2027-01-01T17:00:00Z", cls: "ny", n: 14, tag: "สวัสดีปีใหม่ 2027 · หุ้นสหรัฐหยุดวันนี้", svg: NY_SVG }
   ], th = null;
   for (var k = 0; k < T.length; k++) if (now >= Date.parse(T[k].from) && now < Date.parse(T[k].to)) th = T[k];
-  var q = /[?&]fest=(kt|tg|bf)\b/.exec(location.search); if (q) for (k = 0; k < T.length; k++) if (T[k].cls === q[1]) th = T[k]; // ?fest=tg ใช้ดูตัวอย่าง
+  var q = /[?&]fest=(kt|tg|bf|xm|ny)\b/.exec(location.search); if (q) for (k = 0; k < T.length; k++) if (T[k].cls === q[1]) th = T[k]; // ?fest=tg ใช้ดูตัวอย่าง
   var logo = document.querySelector(".hero .logo"), hero = document.querySelector(".hero"); if (!th || !logo || !hero) return;
   hero.classList.add("th-" + th.cls);
   var wrap = document.createElement("div"); wrap.className = "kt-wrap"; logo.parentNode.insertBefore(wrap, logo); wrap.appendChild(logo);
   wrap.insertAdjacentHTML("beforeend", th.svg);
   var tag = document.createElement("div"); tag.className = "kt-tag"; tag.textContent = th.tag; wrap.parentNode.insertBefore(tag, wrap);
-  for (var i = 0; i < 9; i++) { var l = document.createElement("i"); l.className = "kt-lantern"; l.style.left = (6 + i * 11) + "%"; l.style.animationDuration = (9 + (i * 7 % 6)) + "s"; l.style.animationDelay = (-i * 1.7) + "s"; hero.appendChild(l); }
+  if (th.cls === "xm") { var lt = document.createElement("div"); lt.className = "xm-lights"; hero.appendChild(lt); }
+  var cnt = th.n || 9;
+  for (var i = 0; i < cnt; i++) { var l = document.createElement("i"); l.className = "kt-lantern"; l.style.left = th.n ? (4 + i * 92 / cnt) + "%" : (6 + i * 11) + "%"; if (th.cls === "xm") { var sz = 3 + (i * 3 % 5); l.style.width = l.style.height = sz + "px"; } l.style.animationDuration = (9 + (i * 7 % 6)) + "s"; l.style.animationDelay = (-i * 1.7) + "s"; hero.appendChild(l); }
 })();
 
 // ใช้โลโก้เป็น favicon
