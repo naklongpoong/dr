@@ -207,8 +207,9 @@ a.card:hover .go { text-decoration: underline; }
 .hero.th-xm { background: radial-gradient(55% 80% at 12% 0%, rgba(225,29,46,.24), transparent 62%), radial-gradient(55% 80% at 92% 100%, rgba(40,160,90,.22), transparent 62%), var(--navy); }
 .hero.th-ny { background: radial-gradient(60% 85% at 82% 0%, rgba(245,179,1,.26), transparent 62%), radial-gradient(50% 70% at 8% 100%, rgba(255,107,154,.14), transparent 62%), var(--navy); }
 .th-xm .kt-krathong { left: 21%; top: -8%; width: 48%; animation: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
-.th-xm .kt-lantern { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.5); bottom: auto; top: -12px; animation-name: ktsnow; }
-@keyframes ktsnow { 0% { transform: translateY(0) translateX(0); opacity: 0; } 10% { opacity: .9; } 90% { opacity: .7; } 100% { transform: translateY(380px) translateX(-26px); opacity: 0; } }
+.th-xm .kt-lantern { width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, #fff 35%, rgba(255,255,255,.4) 70%, transparent 75%); box-shadow: 0 0 7px 1px rgba(255,255,255,.55); bottom: auto; top: -14px; animation-name: ktsnow; }
+.kt-glyph { background: none !important; box-shadow: none !important; border-radius: 0 !important; width: auto !important; height: auto !important; line-height: 1; color: #eaf4ff; text-shadow: 0 0 6px rgba(160,205,255,.95); }
+@keyframes ktsnow { 0% { transform: translate(0,0); opacity: 0; } 8% { opacity: var(--o,.9); } 30% { transform: translate(var(--sw,16px),120px); } 60% { transform: translate(calc(var(--sw,16px) * -1),260px); } 92% { opacity: var(--o,.9); } 100% { transform: translate(var(--sw2,10px),430px); opacity: 0; } }
 .hero > .xm-lights, .topbar > .xm-lights { position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 1; pointer-events: none; animation: xmtw 1.8s ease-in-out infinite alternate;
   background: radial-gradient(circle 4px at 18px 9px, #ff4d5a 80%, transparent) 0 0 / 108px 16px repeat-x, radial-gradient(circle 4px at 54px 9px, #ffd24a 80%, transparent) 0 0 / 108px 16px repeat-x, radial-gradient(circle 4px at 90px 9px, #4ade80 80%, transparent) 0 0 / 108px 16px repeat-x; filter: drop-shadow(0 0 5px rgba(255,255,255,.45)); }
 @keyframes xmtw { from { opacity: .55; } to { opacity: 1; } }
@@ -229,9 +230,10 @@ a.card:hover .go { text-decoration: underline; }
 .tb-hat { display: none; }
 .fest-fx { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
 .fest-fx .kt-lantern { top: -14px; bottom: auto; }
-.fest-fx.th-xm .kt-lantern { background: #dbeafe; box-shadow: 0 0 0 1px rgba(80,130,210,.3), 0 0 6px rgba(120,170,240,.55); animation-name: ktsnowv; }
+.fest-fx.th-xm .kt-lantern { background: radial-gradient(circle at 35% 35%, #fff 30%, #cfe3ff 75%); box-shadow: 0 0 0 1px rgba(80,130,215,.55), 0 1px 6px rgba(60,110,200,.5); animation-name: ktsnowv; }
+.fest-fx.th-xm .kt-glyph { color: #6aa2ee; text-shadow: 0 0 4px rgba(255,255,255,.95), 0 1px 4px rgba(60,110,200,.55); }
 .fest-fx.th-ny .kt-lantern { animation-name: ktfallv; }
-@keyframes ktsnowv { 0% { transform: translate(0,-20px); opacity: 0; } 8% { opacity: .85; } 92% { opacity: .7; } 100% { transform: translate(-40px,105vh); opacity: 0; } }
+@keyframes ktsnowv { 0% { transform: translate(0,0); opacity: 0; } 6% { opacity: var(--o,.9); } 30% { transform: translate(var(--sw,16px),32vh); } 60% { transform: translate(calc(var(--sw,16px) * -1),66vh); } 94% { opacity: var(--o,.9); } 100% { transform: translate(var(--sw2,10px),106vh); opacity: 0; } }
 @keyframes ktfallv { 0% { transform: translate(0,-20px) rotate(0); opacity: 0; } 8% { opacity: .9; } 92% { opacity: .8; } 100% { transform: translate(40px,105vh) rotate(480deg); opacity: 0; } }
 @media (min-width: 1000px) {
   .fest-fx { display: block; }
@@ -893,9 +895,9 @@ inflCard(window.PCE_LATEST, "q", "pce");
     { from: "2026-11-25T17:00:00Z", to: "2026-11-26T17:00:00Z", cls: "tg", tag: "Happy Thanksgiving · ตลาดหุ้นสหรัฐปิดวันนี้", svg: '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="56" rx="40" ry="30" fill="#f08a1c" stroke="#b85c00" stroke-width="2"/><path d="M50 26 C34 34 34 78 50 86 C66 78 66 34 50 26Z" fill="#e0740c" opacity=".7"/><path d="M50 26 C20 36 20 76 50 86" fill="none" stroke="#b85c00" stroke-width="1.5"/><path d="M50 26 C80 36 80 76 50 86" fill="none" stroke="#b85c00" stroke-width="1.5"/><rect x="46" y="12" width="8" height="16" rx="3" fill="#5a8a2f"/><path d="M54 18 C64 12 70 16 68 24" fill="none" stroke="#5a8a2f" stroke-width="2.5" stroke-linecap="round"/></svg>' },
     { from: "2026-11-26T17:00:00Z", to: "2026-11-28T17:00:00Z", cls: "bf", tag: "Black Friday · ตลาดสหรัฐปิดเร็ว 13:00 ET", svg: '<svg class="kt-krathong" viewBox="0 0 100 90" aria-hidden="true"><path d="M30 34 L24 84 L76 84 L70 34Z" fill="#111" stroke="#f5b301" stroke-width="2.5"/><path d="M38 34 C38 14 62 14 62 34" fill="none" stroke="#f5b301" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="58" r="15" fill="#e11d2e"/><text x="50" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="sans-serif">%</text></svg>' },
     // คริสต์มาส: 9–25 ธ.ค. · ปีใหม่: 26 ธ.ค.–1 ม.ค. (ไทย) วันตลาดสหรัฐตรวจกับประกาศปฏิทิน NYSE/ICE: 24 ธ.ค. ปิดเร็ว 13:00 ET, 25 ธ.ค. และ 1 ม.ค. 2027 หยุด
-    { from: "2026-12-08T17:00:00Z", to: "2026-12-23T17:00:00Z", cls: "xm", n: 16, wish: WISH_XM, count: "2026-12-24T17:00:00Z", cd: "ถึงวันคริสต์มาส", tag: "", svg: XM_SVG },
-    { from: "2026-12-23T17:00:00Z", to: "2026-12-24T17:00:00Z", cls: "xm", n: 16, wish: WISH_XM, tag: "คริสต์มาสอีฟ · หุ้นสหรัฐปิดเร็ว 13:00 ET", svg: XM_SVG },
-    { from: "2026-12-24T17:00:00Z", to: "2026-12-25T17:00:00Z", cls: "xm", n: 16, wish: WISH_XM, tag: "สุขสันต์คริสต์มาส · หุ้นสหรัฐหยุดวันนี้", svg: XM_SVG },
+    { from: "2026-12-08T17:00:00Z", to: "2026-12-23T17:00:00Z", cls: "xm", n: 34, wish: WISH_XM, count: "2026-12-24T17:00:00Z", cd: "ถึงวันคริสต์มาส", tag: "", svg: XM_SVG },
+    { from: "2026-12-23T17:00:00Z", to: "2026-12-24T17:00:00Z", cls: "xm", n: 34, wish: WISH_XM, tag: "คริสต์มาสอีฟ · หุ้นสหรัฐปิดเร็ว 13:00 ET", svg: XM_SVG },
+    { from: "2026-12-24T17:00:00Z", to: "2026-12-25T17:00:00Z", cls: "xm", n: 34, wish: WISH_XM, tag: "สุขสันต์คริสต์มาส · หุ้นสหรัฐหยุดวันนี้", svg: XM_SVG },
     { from: "2026-12-25T17:00:00Z", to: "2026-12-31T17:00:00Z", cls: "ny", n: 14, wish: WISH_NY, count: "2026-12-31T17:00:00Z", cd: "ถึงปีใหม่ 2027", tag: "", svg: NY_SVG },
     { from: "2026-12-31T17:00:00Z", to: "2027-01-01T17:00:00Z", cls: "ny", n: 14, wish: WISH_NY, tag: "สวัสดีปีใหม่ 2027 · หุ้นสหรัฐหยุดวันนี้", svg: NY_SVG }
   ], th = null;
@@ -921,8 +923,16 @@ inflCard(window.PCE_LATEST, "q", "pce");
   wrap.insertAdjacentHTML("beforeend", th.svg);
   var tag = mkTag(); wrap.parentNode.insertBefore(tag, wrap);
   if (th.cls === "xm") { var lt = document.createElement("div"); lt.className = "xm-lights"; hero.appendChild(lt); }
+  // หิมะ 3 ชั้น: ไกล (เล็ก จาง ช้า) / กลาง / ใกล้ (ใหญ่ ฟุ้ง เร็ว) + เกล็ดหกแฉกบางเม็ด แกว่งซ้ายขวาตอนตก
+  function snow(l, i) {
+    var k = i % 3, sz = [3, 5, 9][k], sw = 10 + (i * 13 % 22);
+    if (i % 7 === 3) { l.textContent = "\u2744\uFE0E"; l.className += " kt-glyph"; l.style.fontSize = (12 + (i * 5 % 8)) + "px"; }
+    else { l.style.width = l.style.height = sz + "px"; if (k === 2) l.style.filter = "blur(1.2px)"; }
+    l.style.setProperty("--o", [.55, .85, .95][k]); l.style.setProperty("--sw", sw + "px"); l.style.setProperty("--sw2", Math.round(sw * .6) + "px");
+    l.style.animationDuration = (k === 0 ? 17 + (i * 5 % 6) : k === 1 ? 12 + (i * 3 % 5) : 8 + (i * 7 % 4)) + "s"; l.style.animationDelay = (-i * 1.9) + "s";
+  }
   var cnt = th.n || 9;
-  for (var i = 0; i < cnt; i++) { var l = document.createElement("i"); l.className = "kt-lantern"; l.style.left = th.n ? (4 + i * 92 / cnt) + "%" : (6 + i * 11) + "%"; if (th.cls === "xm") { var sz = 3 + (i * 3 % 5); l.style.width = l.style.height = sz + "px"; } l.style.animationDuration = (9 + (i * 7 % 6)) + "s"; l.style.animationDelay = (-i * 1.7) + "s"; hero.appendChild(l); }
+  for (var i = 0; i < cnt; i++) { var l = document.createElement("i"); l.className = "kt-lantern"; l.style.left = th.n ? (4 + i * 92 / cnt) + "%" : (6 + i * 11) + "%";  if (th.cls === "xm") snow(l, i); else { l.style.animationDuration = (9 + (i * 7 % 6)) + "s"; l.style.animationDelay = (-i * 1.7) + "s"; } hero.appendChild(l); }
   // จอคอม: ฮีโร่ซ่อน จึงใส่ธีมที่แถบบน + หิมะ/confetti ทั้งหน้าจอ (แสดงเฉพาะ 1000px ขึ้นไป ดู CSS .fest-fx)
   var tbr = document.querySelector(".topbar .tb-brand");
   if (tbr) {
@@ -932,7 +942,7 @@ inflCard(window.PCE_LATEST, "q", "pce");
     if (th.cls === "xm") { var l2 = document.createElement("div"); l2.className = "xm-lights"; tb.appendChild(l2); }
   }
   var fx = document.createElement("div"); fx.className = "fest-fx th-" + th.cls; fx.setAttribute("aria-hidden", "true");
-  for (var j = 0; j < 12; j++) { var f = document.createElement("i"); f.className = "kt-lantern"; f.style.left = (3 + j * 8.2) + "%"; f.style.animationDuration = (14 + (j * 7 % 9)) + "s"; f.style.animationDelay = (-j * 2.1) + "s"; if (th.cls === "xm") { var z = 3 + (j * 3 % 4); f.style.width = f.style.height = z + "px"; } fx.appendChild(f); }
+  var fxn = th.cls === "xm" ? 46 : 14; for (var j = 0; j < fxn; j++) { var f = document.createElement("i"); f.className = "kt-lantern"; f.style.left = (2 + j * 96 / fxn + (j * 37 % 5)) + "%"; if (th.cls === "xm") { snow(f, j); if (f.className.indexOf("kt-glyph") > -1) f.style.fontSize = (parseFloat(f.style.fontSize) * 1.5) + "px"; else f.style.width = f.style.height = (parseFloat(f.style.width) * 1.5) + "px"; f.style.animationDuration = (parseFloat(f.style.animationDuration) * 1.6) + "s"; } else { f.style.animationDuration = (14 + (j * 7 % 9)) + "s"; f.style.animationDelay = (-j * 2.1) + "s"; } fx.appendChild(f); }
   document.body.appendChild(fx);
 })();
 
