@@ -82,8 +82,7 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
   <div class="next" id="next" hidden></div>
   <div class="tabs" id="tabs" role="group" aria-label="เลือกงาน"></div>
   <div id="out"></div>
-  <details class="src2"><summary>แหล่งข้อมูล</summary><ul id="srcs"></ul></details>
-  <p class="foot">วันที่ในหัวข้อเป็นวันของสหรัฐ เวลาในการ์ดแปลงเป็นเวลาไทยแล้ว บริษัทอาจเปลี่ยนกำหนดได้</p>
+  <p class="foot">วันที่ในหัวข้อเป็นวันของสหรัฐ เวลาในการ์ดแปลงเป็นเวลาไทยแล้ว บริษัทอาจเปลี่ยนกำหนดได้ สรุปคือสิ่งที่ผู้บริหารพูด ไม่ใช่คำแนะนำซื้อขาย</p>
 </main>
 <script>
 if (window.buildNav) buildNav("events");
@@ -146,7 +145,7 @@ function thai(d,t){ if(!t) return "<b>–</b>ไม่ระบุเวลา";
   return "<b>"+("0"+x.getUTCHours()).slice(-2)+":"+("0"+x.getUTCMinutes()).slice(-2)+"</b>"+x.getUTCDate()+" "+M[x.getUTCMonth()]+" ไทย" }
 var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok"}).format(new Date());
 var up=UP.filter(function(u){return u[1]>=today});
-function sm(r){var x=SUM[r[0]+"|"+r[2]]; if(!x) return ""; return "<ul>"+x.l.map(function(t){return "<li>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</li>"}).join("")+"</ul><p class=\"srcl\">สรุปจากบทถอดความ <a href=\""+x.u+"\" target=\"_blank\" rel=\"noopener\">Investing.com ›</a> เป็นสิ่งที่ผู้บริหารพูด ไม่ใช่คำแนะนำซื้อขาย</p>"}
+function sm(r){var x=SUM[r[0]+"|"+r[2]]; if(!x) return ""; return "<ul>"+x.l.map(function(t){return "<li>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</li>"}).join("")+"</ul><p class=\"srcl\">ที่มา: <a href=\""+x.u+"\" target=\"_blank\" rel=\"noopener\">บทถอดความ Investing.com ›</a></p>"}
 function card(c,tk,name,sub,when,sum){
   var inner='<span class="tk">'+tk+'</span><span class="who"><b>'+name+'</b><span>'+sub+'</span>'+(sum?'<em class="read">อ่านสรุป ▾</em>':'')+'</span><span class="when">'+when+'</span>';
   return sum?'<details class="row" style="--c:'+c+'"><summary>'+inner+'</summary><div class="sum">'+sum+'</div></details>':'<div class="row" style="--c:'+c+'"><div class="in">'+inner+'</div></div>';
@@ -163,7 +162,6 @@ function show(k){
 var tabs=[["up","กำลังจะมา",up.length+" งาน"]].concat(Object.keys(EV).map(function(k){return [k,EV[k].n,EV[k].s+" · "+EV[k].rows.length+" บริษัท"]}));
 document.getElementById("tabs").innerHTML=tabs.map(function(t){return '<button type="button" class="tab" data-k="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>'}).join("");
 [].forEach.call(document.querySelectorAll(".tab"),function(b){b.onclick=function(){show(b.dataset.k);history.replaceState(null,"","#"+b.dataset.k)}});
-document.getElementById("srcs").innerHTML=SRC.map(function(x){return '<li><a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a></li>'}).join("");
 if(up.length){var u=up[0],n=Math.round((Date.parse(u[0])-Date.parse(today))/86400000),box=document.getElementById("next");
   box.innerHTML='<div><small>งานถัดไป</small><b>'+u[3]+'</b><span>'+u[2]+" · "+u[4]+(u[5]?" · "+u[5]:"")+'</span></div><div class="n"><b>'+(n>0?n:"ตอนนี้")+'</b><span>'+(n>0?"วัน":"")+'</span></div>';box.hidden=false}
 var k=location.hash.slice(1); show(k==="up"||EV[k]?k:"barclays");
