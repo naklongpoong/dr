@@ -25,9 +25,9 @@
   if (["q", "theme", "sector", "country", "issuer"].some(function (k) { return sp.has(k); })) location.replace("dr.html" + location.search);
 })();
 </script>
-<script src="site.js?v=202612052231"></script>
-<script src="terms.js?v=202612052231"></script>
-<script src="gate.js?v=202612052231"></script>
+<script src="site.js?v=202612110802"></script>
+<script src="terms.js?v=202612110802"></script>
+<script src="gate.js?v=202612110802"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -82,6 +82,7 @@ h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); font-weight: 700; line-height: 1.15;
 .fomc { position: relative; overflow: hidden; margin: 16px 0 0; padding: 20px 16px 16px; text-align: center; color: #fff; border-radius: 20px; border-bottom: 4px solid var(--gold); box-shadow: var(--shadow);
   background: radial-gradient(120% 90% at 50% -20%, rgba(245,179,1,.22), transparent 60%), linear-gradient(165deg, #17306d 0%, #0f1e46 55%, #0b1633 100%); }
 .fomc[hidden] { display: none; }
+.fomc .flast { margin: 12px 0 0; font-size: .86rem; font-weight: 600; color: var(--gold); }
 .fomc .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: #14213d; background: var(--gold); border-radius: 999px; padding: 1px 12px; margin-bottom: 6px; }
 .fomc h2 { margin: 0 0 14px; font-size: 1.1rem; font-weight: 700; letter-spacing: .01em; }
 .fomc .tm { display: flex; justify-content: center; align-items: flex-start; gap: 6px; }
@@ -358,6 +359,7 @@ a.card:hover .go { text-decoration: underline; }
       <div class="u"><div class="cell"><b id="fS">--</b></div><span>วินาที</span></div>
     </div>
     <div class="when"><span>ประชุม <b id="fMeet"></b></span><span>ประกาศผลดอกเบี้ย <b id="fAt"></b></span></div>
+    <p class="flast" id="fLast" hidden></p>
     <div class="odds" id="fOdds" hidden>
       <div class="row"><div class="hold"><b id="oHold"></b><span>ไม่เปลี่ยน</span></div><div class="hike"><b id="oHike"></b><span>ขึ้นดอกเบี้ย</span></div><div class="ease"><b id="oEase"></b><span>ลดดอกเบี้ย</span></div></div>
       <p class="src" id="oSrc"></p>
@@ -615,6 +617,7 @@ if (window.NLP && NLP.ready) NLP.ready.then(function (N) {
     document.getElementById("oSrc").textContent = "ข้อมูล ณ " + new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short" }).format(new Date(asOf)) + " · CME FedWatch";
     box2.hidden = false;
   }
+  var L = window.FOMC_LAST; if (L && Date.now() < Date.parse(L.hideAfter)) { var l = document.getElementById("fLast"); l.textContent = L.text; l.hidden = false; }
   renderOdds(window.FOMC_ODDS);   // ค่าในไฟล์ site.js (สำรอง) แล้วใช้ค่าที่แอดมินกรอกในหลังบ้าน (content/fedwatch) ถ้ามีและใหม่กว่า
   if (!window.NLP_NO_GATE && window.NLP && NLP.ready) NLP.ready.then(function (N) {
     var c = window.cacheGet && cacheGet("fedwatch", (window.SITE && SITE.cacheMinutes) || 0);
