@@ -25,9 +25,9 @@
   if (["q", "theme", "sector", "country", "issuer"].some(function (k) { return sp.has(k); })) location.replace("dr.html" + location.search);
 })();
 </script>
-<script src="site.js?v=202612110802"></script>
-<script src="terms.js?v=202612110802"></script>
-<script src="gate.js?v=202612110802"></script>
+<script src="site.js?v=202612120633"></script>
+<script src="terms.js?v=202612120633"></script>
+<script src="gate.js?v=202612120633"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -462,6 +462,7 @@ var ICON = {
   fundflow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="M13 3l4 4-4 4"/><path d="M20 17H7"/><path d="M11 13l-4 4 4 4"/></svg>',
   stars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l4.2 3.6M18 7l-4.2 3.6M6 17l4.2-3.6M18 17l-4.2-3.6"/></svg>',
+  events: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10h14M9 3v5M15 3v5"/></svg>',
   jensen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="15" r="1.5"/></svg>',
   health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/><path d="M12 3v3M10.5 4.5h3"/></svg>',
   cyber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
@@ -473,6 +474,7 @@ var PAGES = [
   { key: "scan", href: "news.html?view=scan", on: SITE.news, hidden: !SITE.news, title: "หุ้นสแกน", desc: "รายชื่อหุ้นจากตัวสแกน", go: "เข้าดูหุ้นสแกน ›" },
   { key: "earnings", href: "earnings.html", on: SITE.earnings, hidden: !SITE.earnings, title: "พรีวิวงบ & งบ", desc: "พรีวิวงบและงบหุ้นรายตัว กรองตามชื่อหุ้นได้", go: "เข้าดูงบ ›" },
   { key: "map", href: "map.html", on: SITE.map, hidden: !SITE.map, title: "Mind Map การลงทุน", desc: "แผนที่หุ้น 7 มุมมอง ห่วงโซ่ AI, Cyclical, SaaS, การเงิน, กลาโหม+โดรน, Space economy และหุ้นปันผล+ETF ปั้นพอร์ต ดูว่าแต่ละกลุ่มทำเงินยังไง", go: "เปิด Mind Map ›" },
+  { key: "events", href: "events.html", on: SITE.events, hidden: !SITE.events, title: "งานประชุมนักลงทุน", desc: "บริษัทไหนขึ้นเวทีงานไหน กี่โมงเวลาไทย พร้อมสรุปที่พูด" },
   { key: "jensen", href: "jensen.html", on: SITE.jensen, hidden: !SITE.jensen, title: "มหากาพย์ Jensen Huang & NVIDIA", desc: "แผนที่เรื่องราว ไทม์ไลน์ คำให้การต่อสภาคองเกรส ความเสี่ยง และสิ่งที่ต้องจับตาต่อ" },
   { key: "health", href: "health.html", on: SITE.health, hidden: !SITE.health, title: "Mind Map สุขภาพ & Healthtech", desc: "แผนที่หุ้นสุขภาพ 11 สาย ใครจ่าย ใครให้บริการ ใครผลิต และ Healthtech" },
   { key: "cyber", href: "cyber.html", on: SITE.cyber, hidden: !SITE.cyber, title: "Mind Map ไซเบอร์ซีเคียวริตี้", desc: "ใครป้องกันอะไร 12 ชั้น เส้นทางโจมตี 6 ขั้น ดีลควบรวมล่าสุด และบทบาทของ AI พร้อมหุ้นในแต่ละกลุ่ม" },
@@ -495,7 +497,7 @@ document.getElementById("cards").innerHTML = PAGES.filter(function (p) { return 
 
 // หัวข้อกลุ่มบนมือถือ
 (function () {
-  var GROUPS = [["ติดตามตลาด", ["news", "scan", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "cyber", "health", "jensen", "fundflow", "stars"]],
+  var GROUPS = [["ติดตามตลาด", ["news", "scan", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "cyber", "health", "events", "jensen", "fundflow", "stars"]],
                 ["เครื่องคำนวณ", ["value", "calc", "rr", "drprem"]], ["รายชื่อ", ["dr", "etf", "ipo"]]];
   var box = document.getElementById("cards"), n = 0;
   GROUPS.forEach(function (g) {
