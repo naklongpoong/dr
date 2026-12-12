@@ -1015,7 +1015,7 @@ function histHtml(snaps) {
   const groups = {}; now.list.forEach(t => (groups[streak[t]] = groups[streak[t]] || []).push(t));
   const out = [`<p style="margin:0 0 8px"><b>ในกล่องตอนนี้ ${now.list.length} ตัว</b> · เริ่มเก็บประวัติ ${esc(wLabel(weeks[0].w))} · กดบันทึกมาแล้ว ${keys.length} สัปดาห์</p>`];
   Object.keys(groups).map(Number).sort((a, b) => b - a).forEach(n => {
-    out.push(`<div><b>${n} สัปดาห์ติดต่อกัน${n === 1 && weeks.length > 1 ? " (เข้าใหม่)" : ""}</b>: ${esc(groups[n].join(", "))}</div>`);
+    out.push(`<div><b>${n === 1 ? "1 สัปดาห์ (เข้าใหม่)" : n + " สัปดาห์ติดต่อกัน"}</b>: ${esc(groups[n].join(", "))}</div>`);
   });
   const ch = [];
   for (let i = weeks.length - 1; i >= 1 && ch.length < 8; i--) {
