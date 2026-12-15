@@ -25,9 +25,9 @@
   if (["q", "theme", "sector", "country", "issuer"].some(function (k) { return sp.has(k); })) location.replace("dr.html" + location.search);
 })();
 </script>
-<script src="site.js?v=202612120633"></script>
-<script src="terms.js?v=202612120633"></script>
-<script src="gate.js?v=202612120633"></script>
+<script src="site.js?v=202612160341"></script>
+<script src="terms.js?v=202612160341"></script>
+<script src="gate.js?v=202612160341"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -461,6 +461,7 @@ var ICON = {
   news: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 4 16 3-8h6"/></svg>',
   fundflow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="M13 3l4 4-4 4"/><path d="M20 17H7"/><path d="M11 13l-4 4 4 4"/></svg>',
   stars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
+  f13: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l4.2 3.6M18 7l-4.2 3.6M6 17l4.2-3.6M18 17l-4.2-3.6"/></svg>',
   events: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14v14H5zM5 10h14M9 3v5M15 3v5"/></svg>',
   jensen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="15" r="1.5"/></svg>',
@@ -480,6 +481,7 @@ var PAGES = [
   { key: "cyber", href: "cyber.html", on: SITE.cyber, hidden: !SITE.cyber, title: "Mind Map ไซเบอร์ซีเคียวริตี้", desc: "ใครป้องกันอะไร 12 ชั้น เส้นทางโจมตี 6 ขั้น ดีลควบรวมล่าสุด และบทบาทของ AI พร้อมหุ้นในแต่ละกลุ่ม" },
   { key: "fundflow", href: "fundflow.html", on: SITE.fundflow, hidden: !SITE.fundflow, title: "เงินไหลไปไหน (Fund flow)", desc: "ตอนสินทรัพย์ถูกเทขายพร้อมกัน เงินออกจากอะไร หนีไปไหน ทำไม และใครเป็นคนทำ อ้างอิงสถานการณ์ตลาดล่าสุด", go: "เปิดแผนที่เงินไหล ›" },
   { key: "stars", href: "stars.html", on: SITE.stars, hidden: !SITE.stars, title: "7 นางฟ้า ทำเงินยังไง", desc: "Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta, Tesla บวก AVGO, SPCX, ANT รายได้มาจากอะไร ดูแบบการ์ดตัวละคร พร้อมโยงว่าใครได้ประโยชน์", go: "เปิดการ์ดตัวละคร ›" },
+  { key: "f13", href: "13f.html", on: SITE.f13, hidden: !SITE.f13, title: "13F นักลงทุนดัง & บริษัท", desc: "Berkshire, Pershing Square, Bridgewater, NVIDIA และอีกหลายกอง ใครซื้อใหม่ ใครลด ใครขายหมด ตามรายงานไตรมาส 3 ปี 2026", go: "เปิดพอร์ตนักลงทุนดัง ›" },
   { key: "basics", href: "basics.html", on: true, hidden: !SITE.basics, badge: SITE.basicsLive ? "" : "Coming Soon", title: "ความรู้พื้นฐาน", desc: "ความรู้เริ่มต้นสำหรับมือใหม่ อ่านเข้าใจง่าย", go: "ดูหน้าความรู้พื้นฐาน ›" },
   { key: "invest", href: "invest.html", on: true, hidden: !SITE.invest, title: "แนวทางการลงทุน", desc: "เกมตอบ 8 ข้อ ดูว่าสไตล์การลงทุนของคุณเป็นแบบไหน", go: "เล่นเกมเลย ›" },
   { key: "calc", href: "calc.html", on: true, hidden: !SITE.calc, title: "คำนวณดอกเบี้ยทบต้น", desc: "กรอกเงินต้น เงินออมต่อเดือน ผลตอบแทน ปันผล (Re-invest หรือไม่ Re-invest) แล้วดูว่าเงินโตแค่ไหน", go: "ลองคำนวณ ›" },
@@ -497,7 +499,7 @@ document.getElementById("cards").innerHTML = PAGES.filter(function (p) { return 
 
 // หัวข้อกลุ่มบนมือถือ
 (function () {
-  var GROUPS = [["ติดตามตลาด", ["news", "scan", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "cyber", "health", "events", "jensen", "fundflow", "stars"]],
+  var GROUPS = [["ติดตามตลาด", ["news", "scan", "earnings", "articles"]], ["เรียนรู้", ["basics", "invest", "map", "cyber", "health", "events", "jensen", "fundflow", "stars", "f13"]],
                 ["เครื่องคำนวณ", ["value", "calc", "rr", "drprem"]], ["รายชื่อ", ["dr", "etf", "ipo"]]];
   var box = document.getElementById("cards"), n = 0;
   GROUPS.forEach(function (g) {
