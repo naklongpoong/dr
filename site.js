@@ -1050,3 +1050,49 @@ document.addEventListener("DOMContentLoaded", function () {
     apply(cur);
   });
 })();
+
+/* เพลงลอยมุมซ้ายล่าง: เปิดแล้วตามไปทุกหน้า (จำสถานะกับเวลาเล่นในเครื่อง ขึ้นหน้าใหม่แล้วเล่นต่อจากเดิม) */
+(function () {
+  var VID = "1MKXEnSNEe0", KEY = "nlp_music";
+  if (/(^|\/)admin\.html$/.test(location.pathname)) return;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var st = load(), box = null, fr = null, lastSave = 0, cbs = [];
+  function fire() { for (var i = 0; i < cbs.length; i++) { try { cbs[i](!!st.on); } catch (e) {} } }
+  function css() {
+    if (document.getElementById("nlpMusCss")) return;
+    var s = document.createElement("style"); s.id = "nlpMusCss";
+    s.textContent = "#nlpMus{position:fixed;left:12px;bottom:12px;z-index:80;width:210px;background:#0f1e46;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);color:#fff;font:inherit}" +
+      "#nlpMus .h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 5px;font-size:.8rem;font-weight:600}" +
+      "#nlpMus button{font:inherit;font-size:.78rem;font-weight:700;border:0;border-radius:999px;padding:2px 10px;cursor:pointer;background:#f5b301;color:#14213d}" +
+      "#nlpMus iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#000}";
+    document.head.appendChild(s);
+  }
+  function open() {
+    if (box) return;
+    css();
+    box = document.createElement("div"); box.id = "nlpMus";
+    box.innerHTML = '<div class="h"><span>🎵 เพลง</span><button type="button">ปิด</button></div>';
+    box.querySelector("button").addEventListener("click", function () { setOn(false); });
+    fr = document.createElement("iframe");
+    fr.title = "เพลง"; fr.allow = "autoplay; encrypted-media; picture-in-picture"; fr.setAttribute("allowfullscreen", "");
+    fr.src = "https://www.youtube-nocookie.com/embed/" + VID + "?autoplay=1&rel=0&loop=1&playlist=" + VID + "&enablejsapi=1&start=" + (parseInt(st.t, 10) || 0) + "&origin=" + encodeURIComponent(location.origin);
+    fr.addEventListener("load", function () { try { fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {} });
+    box.appendChild(fr); document.body.appendChild(box);
+  }
+  function close() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; fr = null; }
+  function setOn(v) { st.on = !!v; if (!v) st.t = 0; save(st); if (v) open(); else close(); fire(); }
+  window.addEventListener("message", function (e) {
+    if (!fr || e.source !== fr.contentWindow) return;
+    var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (d && d.event === "infoDelivery" && d.info && typeof d.info.currentTime === "number") {
+      var now = Date.now();
+      st.t = Math.floor(d.info.currentTime);
+      if (now - lastSave > 2500) { lastSave = now; save(st); }
+    }
+  });
+  window.addEventListener("pagehide", function () { if (st.on) save(st); });
+  window.NLP_MUSIC = { toggle: function () { setOn(!st.on); }, isOn: function () { return !!st.on; }, onChange: function (f) { cbs.push(f); f(!!st.on); } };
+  function init() { st = load(); if (st.on) open(); fire(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

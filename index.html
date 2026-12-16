@@ -25,9 +25,9 @@
   if (["q", "theme", "sector", "country", "issuer"].some(function (k) { return sp.has(k); })) location.replace("dr.html" + location.search);
 })();
 </script>
-<script src="site.js?v=202612160850"></script>
-<script src="terms.js?v=202612160850"></script>
-<script src="gate.js?v=202612160850"></script>
+<script src="site.js?v=202612170403"></script>
+<script src="terms.js?v=202612170403"></script>
+<script src="gate.js?v=202612170403"></script>
 <style>
 :root {
   --navy: #0f1e46;
@@ -207,7 +207,7 @@ a.card:hover .go { text-decoration: underline; }
 /* ธีมคริสต์มาส 9–25 ธ.ค. (หมวกซานตาบนหัวหมู หิมะบางๆ แถบไฟประดับบนขอบ) · ธีมปีใหม่ 26 ธ.ค.–1 ม.ค. (ป้าย 2027 ประกายทอง confetti) */
 .hero.th-xm { background: radial-gradient(55% 80% at 12% 0%, rgba(225,29,46,.24), transparent 62%), radial-gradient(55% 80% at 92% 100%, rgba(40,160,90,.22), transparent 62%), var(--navy); }
 .hero.th-ny { background: radial-gradient(60% 85% at 82% 0%, rgba(245,179,1,.26), transparent 62%), radial-gradient(50% 70% at 8% 100%, rgba(255,107,154,.14), transparent 62%), var(--navy); }
-.th-xm .kt-krathong { left: 21%; top: -8%; width: 48%; animation: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+.th-xm .kt-krathong { left: 29%; top: -6%; width: 46%; animation: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
 .th-xm .kt-lantern { width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle, #fff 35%, rgba(255,255,255,.4) 70%, transparent 75%); box-shadow: 0 0 7px 1px rgba(255,255,255,.55); bottom: auto; top: -14px; animation-name: ktsnow; }
 .kt-glyph { background: none !important; box-shadow: none !important; border-radius: 0 !important; width: auto !important; height: auto !important; line-height: 1; color: #eaf4ff; text-shadow: 0 0 6px rgba(160,205,255,.95); }
 @keyframes ktsnow { 0% { transform: translate(0,0); opacity: 0; } 8% { opacity: var(--o,.9); } 30% { transform: translate(var(--sw,16px),120px); } 60% { transform: translate(calc(var(--sw,16px) * -1),260px); } 92% { opacity: var(--o,.9); } 100% { transform: translate(var(--sw2,10px),430px); opacity: 0; } }
@@ -350,10 +350,9 @@ a.card:hover .go { text-decoration: underline; }
   <div class="body">
   <div class="rail">
   <section class="mus" id="mus" aria-label="เพลง">
-    <div><b>🎵 เพลงฟังเพลินๆ</b><span class="s">กดปุ่มถึงจะโหลดและเล่น ไม่มีเสียงขึ้นเอง</span></div>
+    <div><b>🎵 เพลงฟังเพลินๆ</b><span class="s">กดปุ่มถึงจะเล่น ไม่มีเสียงขึ้นเอง เปลี่ยนหน้าแล้วเพลงเล่นต่อ</span></div>
     <button type="button" id="musBtn">เล่นเพลง</button>
     <a href="https://www.youtube.com/watch?v=1MKXEnSNEe0" target="_blank" rel="noopener">เปิดบน YouTube ›</a>
-    <iframe class="fr" id="musFr" hidden title="เพลง" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
   <div class="wclock" id="wclock" aria-label="เวลาตอนนี้ของสหรัฐ ไทย เกาหลี และญี่ปุ่น">
     <div data-tz="America/New_York"><span>สหรัฐ (NY)</span><b>--:--</b><small>&nbsp;</small></div>
@@ -444,8 +443,7 @@ a.card:hover .go { text-decoration: underline; }
 
 </main>
 <script>
-(function(){var b=document.getElementById("musBtn"),f=document.getElementById("musFr");if(!b||!f)return;
-b.addEventListener("click",function(){if(f.hidden){f.src="https://www.youtube-nocookie.com/embed/1MKXEnSNEe0?autoplay=1&rel=0";f.hidden=false;b.textContent="ปิดเพลง"}else{f.src="about:blank";f.hidden=true;b.textContent="เล่นเพลง"}});})();
+(function(){var b=document.getElementById("musBtn");if(!b)return;b.addEventListener("click",function(){if(window.NLP_MUSIC)window.NLP_MUSIC.toggle()});if(window.NLP_MUSIC)window.NLP_MUSIC.onChange(function(on){b.textContent=on?"ปิดเพลง":"เล่นเพลง"});})();
 </script>
 <script>
 // นาฬิกาตลาด: ใช้เวลาของเครื่องผู้ใช้แปลงเป็นแต่ละประเทศ (เวลาออมแสงของสหรัฐปรับให้เอง) เกาหลีกับญี่ปุ่นเวลาตรงกันจึงรวมช่องเดียว
