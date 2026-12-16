@@ -319,6 +319,14 @@ a.card:hover .go { text-decoration: underline; }
 .wclock small { display: block; font-size: .72rem; color: #9fb0d6; }
 @media (min-width: 1000px) { .wclock { margin: 0 0 16px; } .wclock b { font-size: 1.75rem; } }
 </style>
+<style>
+.mus{margin:18px 0 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.mus b{font-size:1rem}.mus span.s{display:block;color:var(--muted);font-size:.85rem}
+.mus button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;padding:8px 18px;background:var(--gold);color:#14213d}
+.mus a{color:var(--accent);font-size:.85rem}
+.mus .fr{flex:1 1 100%;aspect-ratio:16/9;max-height:360px;border:0;border-radius:12px;background:#000}
+.mus .fr[hidden]{display:none}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -425,10 +433,21 @@ a.card:hover .go { text-decoration: underline; }
   </section>
   </div>
 
+  <section class="mus" id="mus" aria-label="เพลง">
+    <div><b>🎵 เพลงฟังเพลินๆ</b><span class="s">กดปุ่มถึงจะโหลดและเล่น ไม่มีเสียงขึ้นเอง</span></div>
+    <button type="button" id="musBtn">เล่นเพลง</button>
+    <a href="https://www.youtube.com/watch?v=1MKXEnSNEe0" target="_blank" rel="noopener">เปิดบน YouTube ›</a>
+    <iframe class="fr" id="musFr" hidden title="เพลง" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
+
   <h2 class="pick">เลือกที่อยากเข้า</h2>
   <section class="cards" id="cards" aria-label="เลือกหน้า"></section>
 
 </main>
+<script>
+(function(){var b=document.getElementById("musBtn"),f=document.getElementById("musFr");if(!b||!f)return;
+b.addEventListener("click",function(){if(f.hidden){f.src="https://www.youtube-nocookie.com/embed/1MKXEnSNEe0?autoplay=1&rel=0";f.hidden=false;b.textContent="ปิดเพลง"}else{f.src="about:blank";f.hidden=true;b.textContent="เล่นเพลง"}});})();
+</script>
 <script>
 // นาฬิกาตลาด: ใช้เวลาของเครื่องผู้ใช้แปลงเป็นแต่ละประเทศ (เวลาออมแสงของสหรัฐปรับให้เอง) เกาหลีกับญี่ปุ่นเวลาตรงกันจึงรวมช่องเดียว
 (function () {
