@@ -349,6 +349,12 @@ a.card:hover .go { text-decoration: underline; }
 
   <div class="body">
   <div class="rail">
+  <section class="mus" id="mus" aria-label="เพลง">
+    <div><b>🎵 เพลงฟังเพลินๆ</b><span class="s">กดปุ่มถึงจะโหลดและเล่น ไม่มีเสียงขึ้นเอง</span></div>
+    <button type="button" id="musBtn">เล่นเพลง</button>
+    <a href="https://www.youtube.com/watch?v=1MKXEnSNEe0" target="_blank" rel="noopener">เปิดบน YouTube ›</a>
+    <iframe class="fr" id="musFr" hidden title="เพลง" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
   <div class="wclock" id="wclock" aria-label="เวลาตอนนี้ของสหรัฐ ไทย เกาหลี และญี่ปุ่น">
     <div data-tz="America/New_York"><span>สหรัฐ (NY)</span><b>--:--</b><small>&nbsp;</small></div>
     <div data-tz="Asia/Bangkok"><span>ไทย</span><b>--:--</b><small>&nbsp;</small></div>
@@ -432,13 +438,6 @@ a.card:hover .go { text-decoration: underline; }
     <div id="flist"></div>
   </section>
   </div>
-
-  <section class="mus" id="mus" aria-label="เพลง">
-    <div><b>🎵 เพลงฟังเพลินๆ</b><span class="s">กดปุ่มถึงจะโหลดและเล่น ไม่มีเสียงขึ้นเอง</span></div>
-    <button type="button" id="musBtn">เล่นเพลง</button>
-    <a href="https://www.youtube.com/watch?v=1MKXEnSNEe0" target="_blank" rel="noopener">เปิดบน YouTube ›</a>
-    <iframe class="fr" id="musFr" hidden title="เพลง" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </section>
 
   <h2 class="pick">เลือกที่อยากเข้า</h2>
   <section class="cards" id="cards" aria-label="เลือกหน้า"></section>
