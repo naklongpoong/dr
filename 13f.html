@@ -97,6 +97,21 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 .src{margin:10px 0 0;color:var(--muted);font-size:.78rem;line-height:1.55}
 .src a{color:var(--accent);text-decoration:none;font-weight:600}
 .src a:hover{text-decoration:underline}
+
+/* หัวหมวด + สรุปย่อ */
+.gh{margin:28px 2px 0;font-size:1.3rem;font-weight:700;display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.gh span{font-size:.85rem;font-weight:600;color:var(--muted)}
+#gridGuru .grid{margin-top:14px}
+.cnt{margin:8px 0 0;font-size:.9rem;font-weight:600;color:var(--muted)}
+.qrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.qs{font-size:.82rem;padding:3px 10px;border-radius:999px;line-height:1.4}
+.qs[data-a="new"]{background:var(--new-bg);color:var(--new)}
+.qs[data-a="up"]{background:var(--up-bg);color:var(--up)}
+.qs[data-a="down"]{background:var(--down-bg);color:var(--down)}
+.qs[data-a="out"]{background:var(--out-bg);color:var(--out)}
+.mt{font-size:.95rem}.mt .tx{font-size:.88rem}
+.stk h3 .cnt2{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--muted)}
+.dv .tr{overflow:visible}
 /* แถวเทียบกอง */
 .rows{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .rh,.rw{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(130px,.9fr) minmax(190px,1.6fr);gap:12px;align-items:center;padding:9px 16px}
@@ -186,33 +201,30 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
   </div>
 
   <section id="v-guru" class="panel" aria-label="นักลงทุนดัง">
-    <div class="note-bar"><span aria-hidden="true">🕒</span><span><b>นี่คือภาพ ณ 30 ก.ย. 2026</b> 13F ยื่นช้าได้ถึง 45 วันหลังสิ้นไตรมาส กองอาจซื้อหรือขายต่อไปแล้วหลังวันนั้น และรายงานนี้ไม่มีขาชอร์ต</span></div>
+    <div class="note-bar"><span aria-hidden="true">🕒</span><span><b>นี่คือภาพ ณ 30 ก.ย. 2026</b> 13F ยื่นช้าได้ถึง 45 วันหลังสิ้นไตรมาส กองอาจซื้อหรือขายต่อไปแล้ว และรายงานนี้ไม่มีขาชอร์ต</span></div>
     <div class="tiles" id="tilesGuru"></div>
-    <div class="grid" id="gridGuru"></div>
+    <div id="gridGuru"></div>
     <div class="lg" id="legend"></div>
-    <p class="foot" id="footGuru"></p>
+    <p class="foot" id="srcAll"></p>
   </section>
 
   <section id="v-corp" class="panel" aria-label="บริษัท" hidden>
-    <div class="note-bar"><span aria-hidden="true">🏢</span><span><b>บริษัทที่ยื่น 13F เอง</b> หน้านี้ลงละเอียดที่ NVIDIA เพราะถือหุ้นบริษัทอื่นเป็นกอบเป็นกำ ส่วน Berkshire อยู่แท็บนักลงทุนดัง และ SoftBank อยู่แท็บเทียบกองใหญ่</span></div>
+    <div class="note-bar"><span aria-hidden="true">🏢</span><span><b>บริษัทที่ยื่น 13F เอง</b> ลงละเอียดที่ NVIDIA เพราะถือหุ้นบริษัทอื่นเยอะ ส่วน Berkshire อยู่แท็บนักลงทุนดัง และ SoftBank อยู่แท็บเทียบกองใหญ่</span></div>
     <div class="tiles" id="tilesCorp"></div>
     <div class="sec-t">NVIDIA ถืออะไรอยู่ (ณ 30 ก.ย. 2026)</div>
     <p class="sec-s">แถบคือสัดส่วนของมูลค่าที่ถือเทียบกับยอดรวม 13F ของ NVIDIA</p>
     <div class="rows" id="rowsNv"></div>
     <div class="grid" id="gridNvNote"></div>
-    <p class="foot" id="footCorp"></p>
   </section>
 
   <section id="v-inst" class="panel" aria-label="เทียบกองใหญ่" hidden>
     <div class="note-bar"><span aria-hidden="true">📊</span><span><b>มูลค่าพอร์ต 13F ของกองใหญ่ ไตรมาส 2 เทียบไตรมาส 3</b> มูลค่าที่เปลี่ยนมาจากทั้งราคาหุ้นที่ขึ้นลงและการซื้อขายของกอง แยกสองอย่างนี้ออกจากกันไม่ได้จากตัวเลขรวม</span></div>
     <div class="rows" id="rowsInst"></div>
     <p class="foot" id="footInst"></p>
-    <div class="sec-t">ท่าเด่นของกองใหญ่ที่ไม่อยู่ในแท็บนักลงทุนดัง</div>
-    <div class="grid" id="gridInst"></div>
   </section>
 
   <section id="v-stock" class="panel" aria-label="รายหุ้น" hidden>
-    <div class="note-bar"><span aria-hidden="true">🎯</span><span><b>หุ้นที่หลายกองขยับพร้อมกัน</b> รวบรวมจากกองที่ลงไว้ในหน้านี้เท่านั้น ไม่ใช่ทั้งตลาด เอาเฉพาะหุ้นที่มีอย่างน้อย 3 กองขยับ</span></div>
+    <div class="note-bar"><span aria-hidden="true">🎯</span><span><b>หุ้นที่หลายกองขยับพร้อมกัน</b> นับจากกองที่ลงไว้ในหน้านี้ เอาเฉพาะหุ้นที่มีอย่างน้อย 3 กองขยับ</span></div>
     <div class="tiles" id="tilesStock"></div>
     <div class="grid" id="gridStock"></div>
     <p class="foot" id="footStock"></p>
@@ -228,142 +240,99 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 (function(){
 "use strict";
 
-/* ---------- แหล่งข้อมูล ---------- */
-var SRC={
-  secbrk:["SEC: Berkshire 13F-HR","https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"],
-  secpri:["SEC: Berkshire หน้าแรกของฟอร์ม","https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/xslForm13F_X02/primary_doc.xml"],
-  secnv:["SEC: NVIDIA 13F-HR (รายการไฟล์)","https://sec.gov/Archives/edgar/data/1045810/000104581026000084/0001045810-26-000084-index.htm"],
-  faq:["SEC: คำถามที่พบบ่อยเรื่อง Form 13F","https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f"],
-  kip:["Kiplinger (Berkshire)","https://www.kiplinger.com/investing/stocks/stocks-berkshire-hathaway-bought-sold-q3-2026"],
-  bbae:["BBAE (6 นักลงทุน)","https://www.bbae.com/blog/13f-highlights-where-top-investors-moved-in-q3-2026/"],
-  fw22:["FourWeekMBA (22 กอง)","https://fourweekmba.com/ai-q3-2026-13f-tracker-what-22-big-funds-did-with-ai-stocks/"],
-  uw:["Unusual Whales (26 กอง)","https://unusualwhales.com/news/alphabet-most-cut-meta-danaher-most-added-third-quarter-13f-roundup-2026-11-24"],
-  il:["InvestorLens (Bridgewater)","https://investorlens.capital/blog/2026-11-26-bridgewater-q3-13f-cuts-megacaps-sandisk"],
-  sh:["StockHub (Pershing)","https://stockhub.kr/en/insights/pershing-13f-2026-q3"],
-  w247:["24/7 Wall St. (Ackman)","https://247wallst.com/investing/2026/11/21/bill-ackman-opened-about-2-billion-in-new-positions-in-alcon-and-intercontinental-exchange/"],
-  fwn:["FourWeekMBA (NVIDIA 13F)","https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/"],
-  kuc:["KuCoin (NVIDIA ลด $15.1B)","https://www.kucoin.com/blog/ph-nvidia-q3-2026-holdings-intel-spacex"]
-};
+/* ---------- ที่มา (แสดงบรรทัดเดียวท้ายหน้า) ---------- */
+var SRC=[
+ ["SEC: Berkshire 13F-HR","https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html"],
+ ["SEC: NVIDIA 13F-HR","https://sec.gov/Archives/edgar/data/1045810/000104581026000084/0001045810-26-000084-index.htm"],
+ ["SEC: FAQ Form 13F","https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f"],
+ ["Kiplinger","https://www.kiplinger.com/investing/stocks/stocks-berkshire-hathaway-bought-sold-q3-2026"],
+ ["BBAE","https://www.bbae.com/blog/13f-highlights-where-top-investors-moved-in-q3-2026/"],
+ ["FourWeekMBA (22 กอง)","https://fourweekmba.com/ai-q3-2026-13f-tracker-what-22-big-funds-did-with-ai-stocks/"],
+ ["FourWeekMBA (NVIDIA)","https://fourweekmba.com/ai-nvidias-13f-spacex-stake-up-6-3-to-130-5m-shares-in-q3/"],
+ ["Unusual Whales (26 กอง)","https://unusualwhales.com/news/alphabet-most-cut-meta-danaher-most-added-third-quarter-13f-roundup-2026-11-24"],
+ ["InvestorLens","https://investorlens.capital/blog/2026-11-26-bridgewater-q3-13f-cuts-megacaps-sandisk"],
+ ["StockHub","https://stockhub.kr/en/insights/pershing-13f-2026-q3"],
+ ["24/7 Wall St.","https://247wallst.com/investing/2026/11/21/bill-ackman-opened-about-2-billion-in-new-positions-in-alcon-and-intercontinental-exchange/"]
+];
 
 /* ---------- ชื่อหุ้น ---------- */
 var TN={GOOGL:"Alphabet",MSFT:"Microsoft",NVDA:"NVIDIA",META:"Meta",MU:"Micron",AMZN:"Amazon",SNDK:"SanDisk",AMD:"AMD",ORCL:"Oracle",TSM:"TSMC",
   ICE:"Intercontinental Exchange",ALC:"Alcon",NFLX:"Netflix",HTZ:"Hertz",DAL:"Delta Air Lines",LEN:"Lennar",BAC:"Bank of America",BSP:"Bending Spoons",
   SPY:"SPDR S&P 500 ETF",IVV:"iShares Core S&P 500 ETF",QCOM:"Qualcomm",D:"Dominion Energy",UNP:"Union Pacific",RACE:"Ferrari",WBD:"Warner Bros. Discovery",
-  DLR:"Digital Realty",CRM:"Salesforce",NBIS:"Nebius",STX:"Seagate",MA:"Mastercard",SCHW:"Charles Schwab",GOLD:"หุ้นเหมืองทอง"};
+  DLR:"Digital Realty",CRM:"Salesforce",NBIS:"Nebius",STX:"Seagate",MA:"Mastercard",SCHW:"Charles Schwab",GOLD:"หุ้นเหมืองทอง",
+  CHYM:"Chime",JBLU:"JetBlue",TFX:"Teleflex",SNPS:"Synopsys",DLTR:"Dollar Tree",CENX:"Century Aluminum",PYPL:"PayPal",FLEX:"Flex",PVH:"PVH",
+  KNF:"Knife River",FERG:"Ferguson",A:"Agilent",RBLX:"Roblox",CWST:"Casella Waste",MKL:"Markel",MCHP:"Microchip",PLNT:"Planet Fitness",
+  SOXX:"iShares Semiconductor ETF",AEP:"American Electric Power",MKTX:"MarketAxess",SGI:"Somnigroup",FRMI:"Fermi"};
 
 /* ---------- ข้อมูลกอง ----------
-   tot/prev หน่วย $B (มูลค่า 13F) tag: sec = ตรวจกับ SEC, two = ตรงกัน 2 แหล่ง, one = แหล่งเดียว
-   moves: [ticker, act(new|up|down|out), ข้อความ, s=1 ถ้าพบแหล่งเดียว] */
+   tot/prev = มูลค่า 13F ($B) · cnt = เปิดใหม่/ขายหมดกี่ตัว · moves: [ticker, act(new|up|down|out), ข้อความ] */
 var F=[
- {id:"brk",ini:"BH",c:"#7c4dff",guru:1,name:"Berkshire Hathaway",who:"นำโดย Greg Abel",tot:304.20,prev:299.25,tag:"sec",
-  srcs:["secbrk","kip","bbae","uw"],
-  moves:[
-   ["BSP","new","20 ล้านหุ้นขึ้นไป ราว $689M"],
-   ["DAL","up","+12% เป็น 64 ล้านหุ้นขึ้นไป ราว $5.4B"],
-   ["LEN","up","Lennar Class A +99% (เกือบเท่าตัว)"],
-   ["BAC","down","ลดไม่ถึง 6% ยังเป็น 1 ใน 5 หุ้นใหญ่สุดของพอร์ต"]],
-  note:"ยอดรวมตามเอกสาร SEC คือ $304,196,581,325 ตารางมี 89 แถว (รวมแถวของผู้จัดการร่วม 14 ราย) ส่วน $299.25B ของไตรมาส 2 มาจาก FourWeekMBA"},
- {id:"pshq",ini:"PS",c:"#e53935",guru:1,name:"Pershing Square",who:"Bill Ackman",tot:30.80,prev:19.47,tag:"two",
-  srcs:["sh","w247","fw22"],
-  moves:[
-   ["ICE","new","6,635,899 หุ้น ราว $1.01B"],
-   ["ALC","new","14,736,308 หุ้น ราว $954M"],
-   ["NFLX","up","+17.8% เป็น 15,412,744 หุ้น"],
-   ["MSFT","down","−34.5% จาก 6,206,730 เหลือ 4,064,779 หุ้น"],
-   ["META","down","−11.4% จาก 3,196,062 เหลือ 2,833,299 หุ้น",1],
-   ["HTZ","out","ขายหมด"]],
-  note:"Ackman บอกบน X ว่าที่ลด Microsoft เป็นการสลับไปถือ call option ราว 2 ล้านหุ้นแบบ OTC แต่บทความที่อ้างยังไม่ได้ตรวจสอบเรื่องนี้ · ยอดรวมกระโดดจาก $19.47B เป็น $30.80B StockHub รายงานว่าในรายการมีหุ้น Pershing Square Inc. เอง 184,289,699 หุ้น ราว $10.31B โดยไม่อธิบายเหตุผล (แหล่งเดียว)"},
- {id:"bw",ini:"BW",c:"#00897b",guru:1,name:"Bridgewater Associates",who:"ก่อตั้งโดย Ray Dalio",tot:22.99,prev:24.38,tag:"two",
-  srcs:["il","bbae","fw22","uw"],
-  moves:[
-   ["MU","up","มากกว่าเท่าตัว เป็น 237,119 หุ้น"],
-   ["QCOM","up","+715,649 หุ้น"],
-   ["SNDK","new","66,756 หุ้น"],
-   ["D","new","ราว $92M"],
-   ["NVDA","down","ลดราว 30% เหลือราว $614M"],
-   ["GOOGL","down","ลดราว 65% เหลือราว 460,000 หุ้น"],
-   ["AMZN","down","ลดราว 52% (−1,054,725 หุ้น)"],
-   ["MSFT","down","ลดราว 69% (−490,635 หุ้น)"],
-   ["SPY","down","ลด 36% (−1.92 ล้านหุ้น)"],
-   ["IVV","down","ลดราวครึ่ง (−1.49 ล้านหุ้น)"],
-   ["UNP","out","ขายหมด"]],
-  note:"พอร์ต 974 รายการ ลด SPY กับ IVV รวมกันราว $2.5B (BBAE) · InvestorLens เตือนว่าบทความสรุปด้วย AI อาจพลาดได้ ตัวเลขที่ลงในการ์ดนี้เลือกเฉพาะที่ตรงกันอย่างน้อยสองแหล่ง"},
- {id:"app",ini:"AP",c:"#f57c00",guru:1,name:"Appaloosa",who:"David Tepper",tot:7.56,prev:7.73,tag:"two",
-  srcs:["bbae","fw22","uw"],
-  moves:[
-   ["MU","up","+28% เป็น 1.25 ล้านหุ้น ราว $1.33B (ราว 18% ของพอร์ต)"],
-   ["ORCL","new","ราว $172.2M"],
-   ["GOOGL","down","ลดเกือบครึ่ง"],
-   ["AMD","out","ขายหมด"]]},
- {id:"dq",ini:"DQ",c:"#3949ab",guru:1,name:"Duquesne Family Office",who:"Stanley Druckenmiller",tot:4.47,prev:5.21,tag:"two",
-  srcs:["bbae","fw22","uw"],
-  moves:[
-   ["GOLD","new","Newmont, Barrick, Agnico Eagle รวมราว $129M",1],
-   ["TSM","down","ลดราว 94% จาก 589,700 เหลือ 32,700 หุ้น"],
-   ["GOOGL","out","ขายหมด"],
-   ["AMD","out","ขายหมด",1],
-   ["SNDK","out","ขายหมด",1]]},
- {id:"tg",ini:"TG",c:"#d81b60",guru:1,name:"Tiger Global",who:"Chase Coleman",tot:20.17,prev:23.98,tag:"two",
-  srcs:["bbae","fw22","uw"],
-  moves:[
-   ["RACE","new","ราว $237M"],
-   ["NVDA","up","+7% เป็นหุ้นใหญ่สุดของพอร์ต ราว $2.74B",1],
-   ["GOOGL","down","ลด 42%"],
-   ["TSM","down","ลด 36%",1],
-   ["META","down","ลด 20%",1]]},
- {id:"tp",ini:"TP",c:"#546e7a",guru:1,name:"Third Point",who:"Dan Loeb",tot:4.59,prev:4.68,tag:"one",
-  srcs:["fw22","uw"],
-  moves:[
-   ["META","new","655,000 หุ้น ราว $475.0M"],
-   ["NVDA","new","1,500,000 หุ้น ราว $342.6M"],
-   ["MSFT","new","450,000 หุ้น ราว $230.8M"],
-   ["AMZN","out","ขายหมด (1,750,000 หุ้น ราว $417.1M ในรายงานไตรมาส 2)"],
-   ["WBD","out","ขายหมด ราว $533.2M ในรายงานก่อน"]]},
- {id:"so",ini:"SO",c:"#00838f",guru:1,name:"Soros Fund Management",who:"มูลค่า $8.51B",tot:8.51,prev:8.14,tag:"one",
-  srcs:["fw22","uw"],
-  moves:[
-   ["META","up","+$94M"],
-   ["DLR","out","ขายหมด ราว $96.9M ในรายงานก่อน"]],
-  note:"เปิดใหม่ 85 ตัว ขายหมด 71 ตัว (Unusual Whales) พอร์ตกระจายหลายตัวมาก การ์ดนี้เลยลงเฉพาะสองรายการที่ตรวจได้"},
- {id:"sa",ini:"SA",c:"#6d4c41",guru:1,name:"Situational Awareness",who:"กองของ Leopold Aschenbrenner",tot:1.58,prev:20.24,tag:"one",
-  srcs:["fw22","uw"],
-  moves:[
-   ["MU","down","ลดไป $5.14B"],
-   ["SNDK","out","ขายหมด ราว $5.67B ในรายงานก่อน"]],
-  note:"หายไปจากพอร์ต 19 ตัว เปิดใหม่ 1 ตัว (FRMI ราว $11.2M) มูลค่า 13F ตกจาก $20.24B เหลือ $1.58B"},
- {id:"rt",ini:"RT",c:"#5e35b1",guru:0,name:"Renaissance Technologies",who:"กองเชิงปริมาณ ถือหุ้นหลายพันตัว",tot:73.42,prev:72.62,tag:"two",
-  srcs:["fw22","bbae"],
-  moves:[
-   ["MU","up","+$1.39B"],
-   ["NVDA","down","−$1.61B"]]},
- {id:"lp",ini:"LP",c:"#2e7d32",guru:0,name:"Lone Pine Capital",who:"",tot:15.33,prev:16.36,tag:"one",
-  srcs:["fw22","uw"],
-  moves:[
-   ["AMZN","up","+$1.39B"],
-   ["NBIS","down","−$643M"],
-   ["STX","out","ขายหมด ราว $965.1M ในรายงานก่อน"]]},
- {id:"vk",ini:"VK",c:"#0277bd",guru:0,name:"Viking Global",who:"",tot:32.70,prev:35.08,tag:"one",
-  srcs:["fw22","uw"],
-  moves:[
-   ["GOOGL","new","1,729,074 หุ้น Class A ราว $594.9M"],
-   ["MA","new","ราว $818.1M"],
-   ["MSFT","out","1,458,618 หุ้นของไตรมาส 2 ไม่อยู่ในรายงานล่าสุด"],
-   ["SCHW","out","ขายหมด ราว $981.6M ในรายงานก่อน"]]},
- {id:"p72",ini:"P7",c:"#ad1457",guru:0,name:"Point72",who:"Steve Cohen",tot:90.04,prev:90.68,tag:"one",
-  srcs:["fw22"],
-  moves:[
-   ["MSFT","up","จาก 31,522 เป็น 2,055,578 หุ้น (ราว $1.05B)"],
-   ["AMD","down","−99.0% เหลือ 13,285 หุ้น"],
-   ["ORCL","down","−92.6% เหลือ 253,469 หุ้น"]]},
- {id:"co",ini:"CO",c:"#1565c0",guru:0,name:"Coatue Management",who:"Philippe Laffont",tot:54.50,prev:48.63,tag:"one",
-  srcs:["fw22","uw"],
-  moves:[
-   ["CRM","new","ราว $1.84B"],
-   ["MSFT","up","+$1.81B"]]}
+ /* ตำนานสายมูลค่า */
+ {id:"brk",g:0,ini:"BH",c:"#7c4dff",name:"Berkshire Hathaway",who:"นำโดย Greg Abel",tot:304.20,prev:299.25,cnt:"เปิดใหม่ 1 · ขายหมด 0",
+  moves:[["BSP","new","20 ล้านหุ้นขึ้นไป ราว $689M"],["DAL","up","+12% เป็น 64 ล้านหุ้นขึ้นไป ราว $5.4B"],["LEN","up","Lennar Class A +99% (เกือบเท่าตัว)"],["BAC","down","ลดไม่ถึง 6% ยังเป็น 1 ใน 5 หุ้นใหญ่สุดของพอร์ต"]]},
+ {id:"bau",g:0,ini:"BP",c:"#8d6e63",name:"Baupost Group",who:"Seth Klarman",cnt:"เปิดใหม่ 2 · ขายหมด 4",
+  moves:[["TFX","out","ขายหมด ราว $178.6M ในรายงานก่อน"]]},
+ {id:"gre",g:0,ini:"GL",c:"#2e7d32",name:"Greenlight Capital",who:"David Einhorn",cnt:"เปิดใหม่ 6 · ขายหมด 7",
+  moves:[["CENX","new","ราว $81.7M"],["PYPL","out","ขายหมด ราว $61.5M ในรายงานก่อน"]]},
+ {id:"pau",g:0,ini:"PA",c:"#6a1b9a",name:"Paulson & Co.",who:"John Paulson",cnt:"เปิดใหม่ 2 · ขายหมด 1",
+  moves:[["PVH","new","ราว $46M"]]},
+ {id:"him",g:0,ini:"HC",c:"#00695c",name:"Himalaya Capital",who:"Li Lu",cnt:"เปิดใหม่ 0 · ขายหมด 0",
+  moves:[]},
+ {id:"gat",g:0,ini:"GF",c:"#0277bd",name:"Gates Foundation Trust",who:"",cnt:"เปิดใหม่ 1 · ขายหมด 0",
+  moves:[["DLTR","new","ราว $155.2M"]]},
+ /* เชิงรุก */
+ {id:"pshq",g:1,ini:"PS",c:"#e53935",name:"Pershing Square",who:"Bill Ackman",tot:30.80,prev:19.47,cnt:"เปิดใหม่ 2 · ขายหมด 1",
+  moves:[["ICE","new","6,635,899 หุ้น ราว $1.01B"],["ALC","new","14,736,308 หุ้น ราว $954M"],["NFLX","up","+17.8% เป็น 15,412,744 หุ้น"],["MSFT","down","−34.5% จาก 6,206,730 เหลือ 4,064,779 หุ้น"],["META","down","−11.4% จาก 3,196,062 เหลือ 2,833,299 หุ้น"],["HTZ","out","ขายหมด"]],
+  note:"Ackman บอกบน X ว่าที่ลด Microsoft คือการสลับไปถือ call option ราว 2 ล้านหุ้นแบบ OTC · ในรายงานมีหุ้น Pershing Square Inc. เองราว $10.31B ด้วย"},
+ {id:"ica",g:1,ini:"CI",c:"#37474f",name:"Icahn Enterprises",who:"Carl Icahn",cnt:"เปิดใหม่ 0 · ขายหมด 2",
+  moves:[["JBLU","out","ขายหมด ราว $118.4M ในรายงานก่อน"]]},
+ {id:"ell",g:1,ini:"EM",c:"#ef6c00",name:"Elliott Investment Management",who:"Paul Singer",cnt:"เปิดใหม่ 1 · ขายหมด 1",
+  moves:[["SNPS","out","ขายหมด ราว $101.5M ในรายงานก่อน"]]},
+ {id:"tri",g:1,ini:"TR",c:"#455a64",name:"Trian Fund Management",who:"Nelson Peltz",cnt:"เปิดใหม่ 2 · ขายหมด 0",
+  moves:[["FERG","new","ราว $190.3M"]]},
+ {id:"sta",g:1,ini:"SV",c:"#c62828",name:"Starboard Value",who:"Jeff Smith",cnt:"เปิดใหม่ 3 · ขายหมด 2",
+  moves:[["KNF","new","ราว $125.8M"]]},
+ {id:"val",g:1,ini:"VA",c:"#1565c0",name:"ValueAct",who:"",cnt:"เปิดใหม่ 7 · ขายหมด 4",
+  moves:[["A","new","ราว $181.9M"],["RBLX","out","ขายหมด ราว $171.2M ในรายงานก่อน"]]},
+ {id:"jan",g:1,ini:"JP",c:"#00838f",name:"JANA Partners",who:"",cnt:"เปิดใหม่ 2 · ขายหมด 2",
+  moves:[["CWST","new","ราว $145.6M"],["MKL","out","ขายหมด ราว $149.9M ในรายงานก่อน"]]},
+ {id:"cor",g:1,ini:"CV",c:"#ad1457",name:"Corvex Management",who:"",cnt:"เปิดใหม่ 5 · ขายหมด 2",
+  moves:[["MCHP","new","ราว $199.1M"],["PLNT","out","ขายหมด ราว $98.8M ในรายงานก่อน"]]},
+ /* เฮดจ์ฟันด์สายมหภาคและเทค */
+ {id:"bw",g:2,ini:"BW",c:"#00897b",name:"Bridgewater Associates",who:"ก่อตั้งโดย Ray Dalio",tot:22.99,prev:24.38,cnt:"เปิดใหม่ 161 · ขายหมด 186",
+  moves:[["MU","up","มากกว่าเท่าตัว เป็น 237,119 หุ้น"],["QCOM","up","+715,649 หุ้น"],["SNDK","new","66,756 หุ้น"],["D","new","ราว $92M"],["NVDA","down","ลดราว 30% เหลือราว $614M"],["GOOGL","down","ลดราว 65% เหลือราว 460,000 หุ้น"],["AMZN","down","ลดราว 52% (−1,054,725 หุ้น)"],["MSFT","down","ลดราว 69% (−490,635 หุ้น)"],["SPY","down","ลด 36% (−1.92 ล้านหุ้น)"],["IVV","down","ลดราวครึ่ง (−1.49 ล้านหุ้น)"],["UNP","out","ขายหมด"]],
+  note:"พอร์ต 974 รายการ ลด SPY กับ IVV รวมกันราว $2.5B"},
+ {id:"app",g:2,ini:"AP",c:"#f57c00",name:"Appaloosa",who:"David Tepper",tot:7.56,prev:7.73,cnt:"เปิดใหม่ 4 · ขายหมด 5",
+  moves:[["MU","up","+28% เป็น 1.25 ล้านหุ้น ราว $1.33B (ราว 18% ของพอร์ต)"],["ORCL","new","ราว $172.2M"],["GOOGL","down","ลดเกือบครึ่ง"],["AMD","out","ขายหมด"]]},
+ {id:"dq",g:2,ini:"DQ",c:"#3949ab",name:"Duquesne Family Office",who:"Stanley Druckenmiller",tot:4.47,prev:5.21,cnt:"เปิดใหม่ 16 · ขายหมด 42",
+  moves:[["GOLD","new","Newmont, Barrick, Agnico Eagle รวมราว $129M"],["SGI","new","ราว $61.7M"],["TSM","down","ลดราว 94% จาก 589,700 เหลือ 32,700 หุ้น"],["GOOGL","out","ขายหมด"],["AMD","out","ขายหมด"],["SNDK","out","ขายหมด"]]},
+ {id:"so",g:2,ini:"SO",c:"#00838f",name:"Soros Fund Management",who:"",tot:8.51,prev:8.14,cnt:"เปิดใหม่ 85 · ขายหมด 71",
+  moves:[["MKTX","new","ราว $80.1M"],["META","up","+$94M"],["DLR","out","ขายหมด ราว $96.9M ในรายงานก่อน"]]},
+ {id:"tg",g:2,ini:"TG",c:"#d81b60",name:"Tiger Global",who:"Chase Coleman",tot:20.17,prev:23.98,cnt:"เปิดใหม่ 3 · ขายหมด 4",
+  moves:[["RACE","new","ราว $237M"],["NVDA","up","+7% เป็นหุ้นใหญ่สุดของพอร์ต ราว $2.74B"],["GOOGL","down","ลด 42%"],["TSM","down","ลด 36%"],["META","down","ลด 20%"],["CHYM","out","ขายหมด ราว $108.2M ในรายงานก่อน"]]},
+ {id:"tp",g:2,ini:"TP",c:"#546e7a",name:"Third Point",who:"Dan Loeb",tot:4.59,prev:4.68,cnt:"เปิดใหม่ 9 · ขายหมด 13",
+  moves:[["META","new","655,000 หุ้น ราว $475.0M"],["NVDA","new","1,500,000 หุ้น ราว $342.6M"],["MSFT","new","450,000 หุ้น ราว $230.8M"],["AMZN","out","ขายหมด (1,750,000 หุ้น ราว $417.1M ในรายงานไตรมาส 2)"],["WBD","out","ขายหมด ราว $533.2M ในรายงานก่อน"]]},
+ {id:"co",g:2,ini:"CO",c:"#1565c0",name:"Coatue Management",who:"Philippe Laffont",tot:54.50,prev:48.63,cnt:"เปิดใหม่ 14 · ขายหมด 7",
+  moves:[["CRM","new","ราว $1.84B"],["MSFT","up","+$1.81B"]]},
+ {id:"vk",g:2,ini:"VK",c:"#0277bd",name:"Viking Global",who:"",tot:32.70,prev:35.08,cnt:"เปิดใหม่ 25 · ขายหมด 35",
+  moves:[["GOOGL","new","1,729,074 หุ้น Class A ราว $594.9M"],["MA","new","ราว $818.1M"],["MSFT","out","1,458,618 หุ้นของไตรมาส 2 ไม่อยู่ในรายงานล่าสุด"],["SCHW","out","ขายหมด ราว $981.6M ในรายงานก่อน"]]},
+ {id:"lp",g:2,ini:"LP",c:"#2e7d32",name:"Lone Pine Capital",who:"",tot:15.33,prev:16.36,cnt:"เปิดใหม่ 9 · ขายหมด 12",
+  moves:[["AMZN","up","+$1.39B"],["NBIS","down","−$643M"],["STX","out","ขายหมด ราว $965.1M ในรายงานก่อน"]]},
+ {id:"d1",g:2,ini:"D1",c:"#5d4037",name:"D1 Capital Partners",who:"",tot:31.82,prev:34.78,cnt:"เปิดใหม่ 4 · ขายหมด 14",
+  moves:[["FLEX","new","ราว $401.7M"],["META","out","ขายหมด ราว $319.1M ในรายงานก่อน"]]},
+ {id:"sa",g:2,ini:"SA",c:"#6d4c41",name:"Situational Awareness",who:"กองของ Leopold Aschenbrenner",tot:1.58,prev:20.24,cnt:"เปิดใหม่ 1 · ขายหมด 19",
+  moves:[["MU","down","ลดไป $5.14B"],["SNDK","out","ขายหมด ราว $5.67B ในรายงานก่อน"]],
+  note:"มูลค่า 13F ตกจาก $20.24B เหลือ $1.58B · เปิดใหม่ 1 ตัวคือ Fermi ราว $11.2M"},
+ {id:"thm",g:2,ini:"TM",c:"#283593",name:"Thiel Macro",who:"Peter Thiel",cnt:"เปิดใหม่ 2 · ขายหมด 5",
+  moves:[["SOXX","new","ราว $161M"],["AEP","out","ขายหมด ราว $42.2M ในรายงานก่อน"]]},
+ /* กองเชิงปริมาณและกองยักษ์ */
+ {id:"rt",g:3,ini:"RT",c:"#5e35b1",name:"Renaissance Technologies",who:"ถือหุ้นหลายพันตัว",tot:73.42,prev:72.62,
+  moves:[["MU","up","+$1.39B"],["NVDA","down","−$1.61B"]]},
+ {id:"p72",g:3,ini:"P7",c:"#ad1457",name:"Point72",who:"Steve Cohen",tot:90.04,prev:90.68,
+  moves:[["MSFT","up","จาก 31,522 เป็น 2,055,578 หุ้น (ราว $1.05B)"],["AMD","down","−99.0% เหลือ 13,285 หุ้น"],["ORCL","down","−92.6% เหลือ 253,469 หุ้น"]]}
 ];
-
+var GROUPS=[["ตำนานสายมูลค่า",0],["นักลงทุนเชิงรุก (Activist)",1],["เฮดจ์ฟันด์สายมหภาคและเทค",2],["กองเชิงปริมาณและกองยักษ์",3]];
 var AC={new:"เปิดใหม่",up:"เพิ่ม",down:"ลด",out:"ขายหมด"};
-var TAGT={sec:"ยอดรวมตรวจกับ SEC แล้ว",two:"ยอดรวมตรงกัน 2 แหล่ง",one:"ยอดรวมแหล่งเดียว"};
 
 /* ---------- ตัวช่วย ---------- */
 function $(i){return document.getElementById(i)}
@@ -372,58 +341,59 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{"&":"&amp;
 function pct(a,b){return (a-b)/b*100}
 function sgn(n,d){var v=Math.abs(n).toFixed(d==null?1:d);return (n>=0?"+":"−")+v+"%"}
 function usd(n){return "$"+n.toFixed(2)+"B"}
-function links(keys){
-  return keys.map(function(k){var s=SRC[k];return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(" · ");
-}
 function moveRow(m){
   var name=TN[m[0]]||m[0];
   var tk=TN[m[0]]&&m[0]!=="GOLD"?'<span class="tk">'+esc(m[0])+'</span>':"";
-  var dg=m[3]?' <span class="dg" title="พบในแหล่งเดียว">†</span>':"";
-  return '<li><span class="ac" data-a="'+m[1]+'">'+AC[m[1]]+'</span><span class="mt"><b>'+esc(name)+'</b>'+tk+dg+'<span class="tx">'+esc(m[2])+'</span></span></li>';
+  return '<li><span class="ac" data-a="'+m[1]+'">'+AC[m[1]]+'</span><span class="mt"><b>'+esc(name)+'</b>'+tk+'<span class="tx">'+esc(m[2])+'</span></span></li>';
+}
+function quick(f){
+  var order=["new","up","down","out"],h="";
+  order.forEach(function(a){
+    var l=f.moves.filter(function(m){return m[1]===a});
+    if(l.length)h+='<span class="qs" data-a="'+a+'">'+AC[a]+' <b>'+l.map(function(m){return esc(m[0]==="GOLD"?"เหมืองทอง":m[0])}).join(" · ")+'</b></span>';
+  });
+  return h?'<div class="qrow">'+h+'</div>':"";
 }
 function fundCard(f){
-  var d=pct(f.tot,f.prev),mx=Math.max(f.tot,f.prev);
   var order={new:0,up:1,down:2,out:3};
   var mv=f.moves.slice().sort(function(a,b){return order[a[1]]-order[b[1]]});
   var a=el("article","fc");a.style.setProperty("--hc",f.c);
-  a.innerHTML=
-   '<div class="fh"><div class="av" aria-hidden="true">'+f.ini+'</div><div><h3>'+esc(f.name)+'</h3>'+(f.who?'<p class="who">'+esc(f.who)+'</p>':"")+'</div><span class="bdg '+f.tag+'">'+TAGT[f.tag]+'</span></div>'+
-   '<div class="tot"><b>'+usd(f.tot)+'</b><span class="d '+(d>=0?"pos":"neg")+'">'+sgn(d)+' จากไตรมาส 2</span></div>'+
-   '<div class="pbar"><span>Q2</span><i class="old" style="width:'+Math.max(2,f.prev/mx*100).toFixed(1)+'%"></i><span>Q3</span><i style="width:'+Math.max(2,f.tot/mx*100).toFixed(1)+'%"></i></div>'+
-   '<ul class="mv">'+mv.map(moveRow).join("")+'</ul>'+
-   (f.note?'<p class="nt">'+esc(f.note)+'</p>':"")+
-   '<p class="src">ที่มา: '+links(f.srcs)+'</p>';
+  var top='<div class="fh"><div class="av" aria-hidden="true">'+f.ini+'</div><div><h3>'+esc(f.name)+'</h3>'+(f.who?'<p class="who">'+esc(f.who)+'</p>':"")+'</div></div>';
+  var tot="";
+  if(f.tot!=null){
+    var d=pct(f.tot,f.prev),mx=Math.max(f.tot,f.prev);
+    tot='<div class="tot"><b>'+usd(f.tot)+'</b><span class="d '+(d>=0?"pos":"neg")+'">'+sgn(d)+' จากไตรมาส 2</span></div>'+
+        '<div class="pbar"><span>Q2</span><i class="old" style="width:'+Math.max(2,f.prev/mx*100).toFixed(1)+'%"></i><span>Q3</span><i style="width:'+Math.max(2,f.tot/mx*100).toFixed(1)+'%"></i></div>';
+  }
+  var cnt=f.cnt?'<p class="cnt">'+esc(f.cnt)+' ตัว</p>':"";
+  var body=mv.length?'<ul class="mv">'+mv.map(moveRow).join("")+'</ul>':'<p class="empty">ไม่มีการเปลี่ยนแปลงในไตรมาสนี้</p>';
+  a.innerHTML=top+tot+cnt+quick(f)+body+(f.note?'<p class="nt">'+esc(f.note)+'</p>':"");
   return a;
 }
 
 /* ---------- แท็บนักลงทุนดัง ---------- */
 function buildGuru(){
-  var g=F.filter(function(f){return f.guru});
-  var sa=F.filter(function(f){return f.id==="sa"})[0];
-  var brk=F[0];
+  var sa=F.filter(function(f){return f.id==="sa"})[0],brk=F[0];
   var gl=0;F.forEach(function(f){f.moves.forEach(function(m){if(m[0]==="GOOGL"&&(m[1]==="down"||m[1]==="out"))gl++})});
-  var t=$("tilesGuru");
-  t.innerHTML=
-   '<div class="tile"><small>Berkshire Hathaway (ตามเอกสาร SEC)</small><b>'+usd(brk.tot)+'</b><span>'+sgn(pct(brk.tot,brk.prev))+' จากไตรมาส 2</span></div>'+
+  $("tilesGuru").innerHTML=
+   '<div class="tile"><small>Berkshire Hathaway</small><b>'+usd(brk.tot)+'</b><span>'+sgn(pct(brk.tot,brk.prev))+' จากไตรมาส 2</span></div>'+
    '<div class="tile"><small>Situational Awareness</small><b class="neg">'+sgn(pct(sa.tot,sa.prev),0)+'</b><span>'+usd(sa.prev)+' → '+usd(sa.tot)+'</span></div>'+
    '<div class="tile"><small>Alphabet ถูกลดหรือขายหมด</small><b>'+gl+' กอง</b><span>จากกองที่ลงไว้ในหน้านี้</span></div>'+
-   '<div class="tile"><small>กองที่ลงในแท็บนี้</small><b>'+g.length+' กอง</b><span>ดูกองอื่นที่แท็บ เทียบกองใหญ่</span></div>';
-  var gr=$("gridGuru");gr.innerHTML="";
-  g.forEach(function(f){gr.appendChild(fundCard(f))});
-  $("legend").innerHTML='<span><span class="ac" data-a="new">เปิดใหม่</span> ไม่มีในรายงานก่อน</span><span><span class="ac" data-a="up">เพิ่ม</span></span><span><span class="ac" data-a="down">ลด</span></span><span><span class="ac" data-a="out">ขายหมด</span> ไม่อยู่ในรายงานล่าสุด</span><span><span class="dg">†</span> พบในแหล่งเดียว</span>';
-  $("footGuru").innerHTML='ตัวเลขรายหุ้นมาจากบทความสรุป 13F ที่นักลงพุงเปิดอ่านแล้ว ใส่เฉพาะที่ตรงกันอย่างน้อยสองแหล่ง ตัวที่เป็นแหล่งเดียวติดเครื่องหมาย † ส่วนที่เปิดเอกสาร SEC ตรงๆ แล้วมีเฉพาะยอดรวมของ Berkshire และการยื่น 13F ของ NVIDIA ตารางรายหุ้นบน SEC เปิดไม่ได้ในรอบนี้ จึงยังไม่ได้เทียบทีละแถว ถ้าจะเอาไปใช้งานจริงให้เปิดตัวเอกสารบน <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">SEC EDGAR</a> เทียบอีกที';
+   '<div class="tile"><small>กองที่ลงในหน้านี้</small><b>'+F.length+' กอง</b><span>แบ่งเป็น 4 หมวด เลื่อนดูได้เลย</span></div>';
+  var box=$("gridGuru");box.innerHTML="";
+  GROUPS.forEach(function(g){
+    var list=F.filter(function(f){return f.g===g[1]});
+    box.appendChild(el("h2","gh",esc(g[0])+' <span>'+list.length+' กอง</span>'));
+    var gr=el("div","grid");list.forEach(function(f){gr.appendChild(fundCard(f))});box.appendChild(gr);
+  });
+  $("legend").innerHTML='<span><span class="ac" data-a="new">เปิดใหม่</span> ไม่มีในรายงานก่อน</span><span><span class="ac" data-a="up">เพิ่ม</span></span><span><span class="ac" data-a="down">ลด</span></span><span><span class="ac" data-a="out">ขายหมด</span> ไม่อยู่ในรายงานล่าสุด</span>';
 }
 
 /* ---------- แท็บบริษัท (NVIDIA) ---------- */
 var NV=[
- ["SpaceX Class A","130,472,925","+6.3%",19.68],
- ["Intel","161,082,488","−25.0%",19.37],
- ["CoreWeave","47,213,353","เท่าเดิม",4.11],
- ["Coherent","7,788,161","เท่าเดิม",2.24],
- ["Synopsys","4,354,077","−9.7%",1.89],
- ["Nokia (ADS)","72,859,751","−56.2%",0.7388],
- ["Nebius","1,190,476","เท่าเดิม",0.2808],
- ["Generate Biomedicines","833,325","เท่าเดิม",0.0125]
+ ["SpaceX Class A","130,472,925","+6.3%",19.68],["Intel","161,082,488","−25.0%",19.37],["CoreWeave","47,213,353","เท่าเดิม",4.11],
+ ["Coherent","7,788,161","เท่าเดิม",2.24],["Synopsys","4,354,077","−9.7%",1.89],["Nokia (ADS)","72,859,751","−56.2%",0.7388],
+ ["Nebius","1,190,476","เท่าเดิม",0.2808],["Generate Biomedicines","833,325","เท่าเดิม",0.0125]
 ];
 function buildCorp(){
   var tot=48.33,prev=63.44;
@@ -434,9 +404,7 @@ function buildCorp(){
    '<div class="tile"><small>SpaceX เทียบ Intel</small><b>$19.68B / $19.37B</b><span>SpaceX เป็นตัวใหญ่สุดแล้ว</span></div>';
   var h='<div class="rh"><span>หุ้น</span><span>จำนวนหุ้น ณ 30 ก.ย.</span><span>สัดส่วนของยอดรวม · มูลค่า</span></div>';
   NV.forEach(function(r){
-    var share=r[3]/tot*100;
-    var chg=r[2];
-    var cc=chg.charAt(0)==="−"?"neg":(chg.charAt(0)==="+"?"pos":"");
+    var share=r[3]/tot*100,chg=r[2],cc=chg.charAt(0)==="−"?"neg":(chg.charAt(0)==="+"?"pos":"");
     h+='<div class="rw"><span><b>'+esc(r[0])+'</b><span class="sm">จำนวนหุ้น <span class="'+cc+'">'+esc(chg)+'</span> จากไตรมาส 2</span></span>'+
        '<span class="vals">'+esc(r[1])+'</span>'+
        '<span class="sbw"><span class="sb"><i style="width:'+Math.max(1,share).toFixed(1)+'%"></i></span><em>'+share.toFixed(1)+'% · $'+(r[3]>=1?r[3].toFixed(2)+'B':(r[3]*1000).toFixed(1)+'M')+'</em></span></div>';
@@ -444,33 +412,29 @@ function buildCorp(){
   $("rowsNv").innerHTML=h;
   var n=$("gridNvNote");n.innerHTML="";
   var c1=el("article","fc");c1.style.setProperty("--hc","#76b900");
-  c1.innerHTML='<div class="fh"><div class="av" aria-hidden="true">NV</div><div><h3>อ่านตัวเลขนี้ยังไง</h3><p class="who">นักลงพุงคำนวณจากตัวเลขสองงวดเอง</p></div></div>'+
+  c1.innerHTML='<div class="fh"><div class="av" aria-hidden="true">NV</div><div><h3>อ่านตัวเลขนี้ยังไง</h3><p class="who">สรุปจากตัวเลขสองไตรมาส</p></div></div>'+
    '<ul class="mv">'+
-   '<li><span class="ac" data-a="down">ลด</span><span class="mt"><b>ทั้งพอร์ตมูลค่าลด $15.11B</b><span class="tx">จาก $63.44B เหลือ $48.33B ก้อนใหญ่สุดคือ Intel ที่มูลค่าลดจาก $29.99B เหลือ $19.37B คือลด $10.62B มาจากทั้งการขายหุ้น 25% และราคา Intel ที่เปลี่ยนไป ตัวเลขนี้แยกสองส่วนออกจากกันไม่ได้</span></span></li>'+
+   '<li><span class="ac" data-a="down">ลด</span><span class="mt"><b>ทั้งพอร์ตมูลค่าลด $15.11B</b><span class="tx">จาก $63.44B เหลือ $48.33B ก้อนใหญ่สุดคือ Intel ที่มูลค่าลดจาก $29.99B เหลือ $19.37B (ลด $10.62B) มาจากทั้งการขายหุ้น 25% และราคา Intel ที่เปลี่ยนไป</span></span></li>'+
    '<li><span class="ac" data-a="up">เพิ่ม</span><span class="mt"><b>SpaceX Class A เพิ่ม 7,708,120 หุ้น</b><span class="tx">จาก 122,764,805 เป็น 130,472,925 หุ้น (+6.3%) ปรากฏในรายงานไตรมาส 2 เป็นครั้งแรก</span></span></li>'+
    '<li><span class="ac" data-a="down">ลด</span><span class="mt"><b>Nokia (ADS) ลด 56.2% และ Synopsys ลด 9.7%</b><span class="tx">Nokia เหลือ 72,859,751 หน่วย Synopsys เหลือ 4,354,077 หุ้น</span></span></li>'+
-   '</ul>'+
-   '<p class="src">ที่มา: '+links(["fwn","kuc","secnv"])+'</p>';
+   '</ul>';
   var c2=el("article","fc");c2.style.setProperty("--hc","#546e7a");
-  c2.innerHTML='<div class="fh"><div class="av" aria-hidden="true">?</div><div><h3>13F เห็นอะไร ไม่เห็นอะไร</h3><p class="who">เรื่องที่ต้องรู้ก่อนเอาไปเทียบกับหน้าอื่น</p></div></div>'+
+  c2.innerHTML='<div class="fh"><div class="av" aria-hidden="true">?</div><div><h3>13F เห็นอะไร ไม่เห็นอะไร</h3><p class="who">เรื่องที่ต้องรู้ก่อนเทียบกับหน้าอื่น</p></div></div>'+
    '<ul class="mv">'+
-   '<li><span class="mt"><b>เห็นเฉพาะหุ้นที่จดทะเบียนซื้อขายในสหรัฐ</b><span class="tx">13F นับเฉพาะหลักทรัพย์กลุ่ม Section 13(f) หุ้นที่ยังไม่จดทะเบียนจึงไม่อยู่ในตารางนี้ แท็บ วงจร Circular Financing ในหน้า <a href="stars.html#circle">7 นางฟ้า</a> พูดถึงทั้งหุ้นจดทะเบียนและไม่จดทะเบียน ตัวเลขสองหน้าจึงเทียบกันตรงๆ ไม่ได้</span></span></li>'+
-   '<li><span class="mt"><b>ลดจำนวนหุ้น ไม่ได้บอกเหตุผล</b><span class="tx">รายงานบอกแค่ว่าถืออะไรเท่าไร ณ สิ้นไตรมาส ไม่ได้บอกว่าขายเพราะอะไรหรือขายที่ราคาเท่าไร</span></span></li>'+
+   '<li><span class="mt"><b>เห็นเฉพาะหุ้นที่จดทะเบียน</b><span class="tx">หุ้นที่ยังไม่จดทะเบียนไม่อยู่ในตารางนี้ แท็บ วงจร Circular Financing ในหน้า <a href="stars.html#circle">7 นางฟ้า</a> พูดถึงทั้งหุ้นจดทะเบียนและไม่จดทะเบียน ตัวเลขสองหน้าจึงเทียบกันตรงๆ ไม่ได้</span></span></li>'+
+   '<li><span class="mt"><b>ลดจำนวนหุ้น ไม่ได้บอกเหตุผล</b><span class="tx">รายงานบอกแค่ว่าถืออะไรเท่าไร ณ สิ้นไตรมาส ไม่ได้บอกว่าขายเพราะอะไรหรือที่ราคาเท่าไร</span></span></li>'+
    '</ul>';
   n.appendChild(c1);n.appendChild(c2);
-  $("footCorp").innerHTML='ที่เปิดดูบน SEC แล้ว: NVIDIA ยื่น Form 13F-HR งวด 30 ก.ย. 2026 เมื่อ 16 พ.ย. 2026 (<a href="'+SRC.secnv[1]+'" target="_blank" rel="noopener">รายการไฟล์ของ filing</a>) ตัวเลขรายหุ้นและยอดรวมในตารางมาจาก FourWeekMBA ที่สรุปจากฟอร์มนี้ ส่วนต่างยอดรวม $15.1B ตรงกับพาดหัวของ KuCoin ตัวเอกสารตารางหุ้นบน SEC เปิดไม่ได้ในรอบนี้ ผลบวกของมูลค่า 8 ตำแหน่งได้ $48.32B ตามที่ปัดเศษแล้วเทียบกับยอดรวม $48.33B';
 }
 
 /* ---------- แท็บเทียบกองใหญ่ ---------- */
 var INST=[
- ["Berkshire Hathaway",299.25,304.20,"sec"],["Baillie Gifford",110.23,105.90,"one"],["Point72",90.68,90.04,"one"],
- ["Renaissance Technologies",72.62,73.42,"two"],["Coatue Management",48.63,54.50,"one"],["Viking Global",35.08,32.70,"one"],
- ["D1 Capital Partners",34.78,31.82,"one"],["Pershing Square",19.47,30.80,"two"],["Bridgewater Associates",24.38,22.99,"two"],
- ["Tiger Global",23.98,20.17,"two"],["ARK Investment Management",15.40,17.37,"one"],["SoftBank Group",18.17,16.26,"one"],
- ["Lone Pine Capital",16.36,15.33,"one"],["Maverick Capital",11.32,12.82,"one"],["Whale Rock Capital",12.46,11.45,"one"],
- ["Durable Capital Partners",10.28,9.75,"one"],["Soros Fund Management",8.14,8.51,"one"],["Appaloosa",7.73,7.56,"two"],
- ["Third Point",4.68,4.59,"one"],["Duquesne Family Office",5.21,4.47,"two"],["Situational Awareness",20.24,1.58,"one"],
- ["Light Street Capital",0.903,0.738,"one"]
+ ["Berkshire Hathaway",299.25,304.20],["Baillie Gifford",110.23,105.90],["Point72",90.68,90.04],["Renaissance Technologies",72.62,73.42],
+ ["Coatue Management",48.63,54.50],["Viking Global",35.08,32.70],["D1 Capital Partners",34.78,31.82],["Pershing Square",19.47,30.80],
+ ["Bridgewater Associates",24.38,22.99],["Tiger Global",23.98,20.17],["ARK Investment Management",15.40,17.37],["SoftBank Group",18.17,16.26],
+ ["Lone Pine Capital",16.36,15.33],["Maverick Capital",11.32,12.82],["Whale Rock Capital",12.46,11.45],["Durable Capital Partners",10.28,9.75],
+ ["Soros Fund Management",8.14,8.51],["Appaloosa",7.73,7.56],["Third Point",4.68,4.59],["Duquesne Family Office",5.21,4.47],
+ ["Situational Awareness",20.24,1.58],["Light Street Capital",0.903,0.738]
 ];
 function buildInst(){
   INST.sort(function(a,b){return b[2]-a[2]});
@@ -479,14 +443,11 @@ function buildInst(){
     var d=pct(r[2],r[1]),cl=Math.min(Math.abs(d),60)/60*50;
     var bar=d>=0?'<i class="fl p" style="width:'+cl.toFixed(1)+'%"></i>':'<i class="fl n" style="width:'+cl.toFixed(1)+'%"></i>';
     var fmt=function(v){return v<1?v.toFixed(3):v.toFixed(2)};
-    h+='<div class="rw"><span><b>'+esc(r[0])+'</b><span class="sm">'+TAGT[r[3]]+'</span></span>'+
-       '<span class="vals"><small>'+fmt(r[1])+' →</small> <b>'+fmt(r[2])+'</b></span>'+
+    h+='<div class="rw"><span><b>'+esc(r[0])+'</b></span><span class="vals"><small>'+fmt(r[1])+' →</small> <b>'+fmt(r[2])+'</b></span>'+
        '<span class="dv"><span class="tr">'+bar+'</span><em class="'+(d>=0?"pos":"neg")+'">'+sgn(d)+'</em></span></div>';
   });
   $("rowsInst").innerHTML=h;
-  $("footInst").innerHTML='แท่งเปลี่ยนแปลงตัดที่ ±60% เพื่อให้กองที่เปลี่ยนมากๆ อย่าง Situational Awareness (−92%) ไม่กินพื้นที่ทั้งแถว ตัวเลขจริงอยู่ที่ท้ายแถว · ตัวเลขทั้งตารางมาจาก <a href="'+SRC.fw22[1]+'" target="_blank" rel="noopener">FourWeekMBA</a> ที่สรุปจาก Form 13F-HR ไตรมาส 3 ปี 2026 ของ 22 กอง ป้าย "ตรงกัน 2 แหล่ง" คือยอดไตรมาส 3 ตรงกับบทความอื่นอย่างน้อยหนึ่งฉบับ ส่วน Berkshire ตรวจกับเอกสาร SEC แล้ว · SoftBank เป็นบริษัทที่ยื่น 13F เหมือน NVIDIA แต่เจอตัวเลขแหล่งเดียว จึงยังไม่ลงรายหุ้น';
-  var g=$("gridInst");g.innerHTML="";
-  F.filter(function(f){return !f.guru}).forEach(function(f){g.appendChild(fundCard(f))});
+  $("footInst").textContent="แท่งเปลี่ยนแปลงตัดที่ ±60% เพื่อให้กองที่เปลี่ยนมากๆ อย่าง Situational Awareness (−92%) ไม่กินพื้นที่ทั้งแถว ตัวเลขจริงอยู่ท้ายแถว SoftBank เป็นบริษัทที่ยื่น 13F เหมือน NVIDIA";
 }
 
 /* ---------- แท็บรายหุ้น ---------- */
@@ -495,48 +456,45 @@ function buildStock(){
   F.forEach(function(f){f.moves.forEach(function(m){
     if(!TN[m[0]]||m[0]==="GOLD")return;
     (M[m[0]]=M[m[0]]||{b:[],s:[]});
-    (m[1]==="new"||m[1]==="up"?M[m[0]].b:M[m[0]].s).push({f:f.name,a:m[1],x:m[2],d:m[3]});
+    (m[1]==="new"||m[1]==="up"?M[m[0]].b:M[m[0]].s).push({f:f.name,a:m[1],x:m[2]});
   })});
   var rows=Object.keys(M).map(function(k){return {t:k,b:M[k].b,s:M[k].s,n:M[k].b.length+M[k].s.length}})
     .filter(function(r){return r.n>=3}).sort(function(a,b){return b.n-a.n||a.t.localeCompare(b.t)});
-  var tg=$("tilesStock");
   var top=rows[0];
-  tg.innerHTML=
+  $("tilesStock").innerHTML=
    '<div class="tile"><small>หุ้นที่ถูกขยับตั้งแต่ 3 กองขึ้นไป</small><b>'+rows.length+' ตัว</b><span>จากกองในหน้านี้ '+F.length+' กอง</span></div>'+
-   '<div class="tile"><small>ถูกขยับมากสุด</small><b>'+esc(TN[top.t])+'</b><span>'+top.n+' กอง (เพิ่ม '+top.b.length+' · ลด '+top.s.length+')</span></div>'+
-   '<div class="tile"><small>ตัวเลขทั่วตลาด (26 กอง)</small><b>Alphabet ถูกลด 7 กอง</b><span>Meta กับ Danaher ถูกเพิ่ม 5 กอง · Intel 4 กอง (Unusual Whales)</span></div>'+
-   '<div class="tile"><small>เกณฑ์ที่ Unusual Whales ใช้</small><b>±25% ขึ้นไป</b><span>นับกองที่เปิดใหม่/ขายหมด หรือเปลี่ยนจำนวนหุ้นตั้งแต่ 25%</span></div>';
+   '<div class="tile"><small>ถูกขยับมากสุดในหน้านี้</small><b>'+esc(TN[top.t])+'</b><span>'+top.n+' กอง (เพิ่ม '+top.b.length+' · ลด '+top.s.length+')</span></div>'+
+   '<div class="tile"><small>จาก 26 กองใหญ่: ถูกลดมากสุด</small><b>Alphabet 7 กอง</b><span>รองลงมา Microsoft กับ Union Pacific กองละ 4</span></div>'+
+   '<div class="tile"><small>จาก 26 กองใหญ่: ถูกเพิ่มมากสุด</small><b>Meta · Danaher</b><span>ตัวละ 5 กอง รองลงมา Intel 4 กอง</span></div>';
   var gr=$("gridStock");gr.innerHTML="";
   rows.forEach(function(r){
-    var c=el("article","stk");
-    var bp=r.b.length/r.n*100;
-    function li(x){return '<li><b>'+esc(x.f)+'</b>'+(x.d?' <span class="dg" title="พบในแหล่งเดียว">†</span>':"")+' <span>'+AC[x.a]+' · '+esc(x.x)+'</span></li>'}
-    c.innerHTML='<h3>'+esc(TN[r.t])+' <span class="tk">'+esc(r.t)+'</span><span class="cnt">'+r.n+' กองขยับ</span></h3>'+
+    var c=el("article","stk"),bp=r.b.length/r.n*100;
+    function li(x){return '<li><b>'+esc(x.f)+'</b> <span>'+AC[x.a]+' · '+esc(x.x)+'</span></li>'}
+    c.innerHTML='<h3>'+esc(TN[r.t])+' <span class="tk">'+esc(r.t)+'</span><span class="cnt2">'+r.n+' กองขยับ</span></h3>'+
       '<div class="tug" aria-hidden="true"><i class="b" style="width:'+bp.toFixed(1)+'%"></i><i class="s" style="width:'+(100-bp).toFixed(1)+'%"></i></div>'+
-      '<div class="two-col"><div><h4>เพิ่ม / เปิดใหม่ ('+r.b.length+')</h4>'+(r.b.length?'<ul>'+r.b.map(li).join("")+'</ul>':'<p class="empty">ไม่มีกองไหนในหน้านี้</p>')+'</div>'+
-      '<div><h4>ลด / ขายหมด ('+r.s.length+')</h4>'+(r.s.length?'<ul>'+r.s.map(li).join("")+'</ul>':'<p class="empty">ไม่มีกองไหนในหน้านี้</p>')+'</div></div>';
+      '<div class="two-col"><div><h4>เพิ่ม / เปิดใหม่ ('+r.b.length+')</h4>'+(r.b.length?'<ul>'+r.b.map(li).join("")+'</ul>':'<p class="empty">ไม่มี</p>')+'</div>'+
+      '<div><h4>ลด / ขายหมด ('+r.s.length+')</h4>'+(r.s.length?'<ul>'+r.s.map(li).join("")+'</ul>':'<p class="empty">ไม่มี</p>')+'</div></div>';
     gr.appendChild(c);
   });
-  $("footStock").innerHTML='แต่ละแถวนับจากรายการในการ์ดกองด้านบนเท่านั้น หุ้นที่กองไหนไม่ได้ลงไว้ในการ์ดจะไม่ถูกนับ แปลว่ากองนั้นอาจขยับตัวนี้ด้วยแต่หน้านี้ยังไม่ได้ใส่ · แถบสีเขียว/แดงคือสัดส่วนจำนวนกองที่เพิ่มกับที่ลด ไม่ใช่ขนาดเงิน · ตัวเลขฝั่งทั่วตลาดมาจาก <a href="'+SRC.uw[1]+'" target="_blank" rel="noopener">Unusual Whales</a> นับจาก 26 กองที่เขาเลือก แหล่งเดียว';
+  $("footStock").textContent="นับจากรายการในการ์ดกองด้านบนเท่านั้น แถบเขียว/แดงคือสัดส่วนจำนวนกองที่เพิ่มกับที่ลด ไม่ใช่ขนาดเงิน";
 }
 
 /* ---------- แท็บวิธีอ่าน ---------- */
 function buildHow(){
   var B=[
-   ["13F คืออะไร","<p>รายงานที่ผู้จัดการลงทุนสถาบันต้องยื่นต่อ SEC ทุกไตรมาส บอกว่า ณ วันสิ้นไตรมาสถือหุ้นอะไรอยู่เท่าไร ผู้ที่ต้องยื่นคือผู้ที่ใช้ดุลยพินิจลงทุนกับหลักทรัพย์ตามมาตรา 13(f) ตั้งแต่ <b>$100 ล้านขึ้นไป</b></p>"],
+   ["13F คืออะไร","<p>รายงานที่ผู้จัดการลงทุนสถาบันต้องยื่นต่อ SEC ทุกไตรมาส บอกว่า ณ วันสิ้นไตรมาสถือหุ้นอะไรอยู่เท่าไร ผู้ที่ต้องยื่นคือผู้ที่ดูแลหลักทรัพย์ตามมาตรา 13(f) ตั้งแต่ <b>$100 ล้านขึ้นไป</b></p>"],
    ["ยื่นเมื่อไหร่","<p>ภายใน <b>45 วัน</b>หลังสิ้นไตรมาส ไตรมาส 3 ปี 2026 สิ้นสุด 30 ก.ย. และ Berkshire กับ NVIDIA ยื่นวันที่ 16 พ.ย. ข้อมูลจึงช้ากว่าความเป็นจริงได้นานสุดราวหกสัปดาห์</p>"],
    ["13F เห็นอะไร",'<ul><li>หุ้นที่จดทะเบียนซื้อขายในสหรัฐ รวมถึง ETF และกองทุนปิดที่ซื้อขายในตลาด</li><li>จำนวนหุ้นและมูลค่า ณ วันสิ้นไตรมาส</li><li>เทียบหลายไตรมาสแล้วเห็นว่าเปิดใหม่ เพิ่ม ลด หรือขายหมด</li></ul>'],
-   ["13F ไม่เห็นอะไร",'<ul><li><b>ฝั่งชอร์ต</b> ฟอร์มสั่งไว้ชัดว่าไม่ต้องใส่ขาชอร์ต และให้ลงเฉพาะฝั่งซื้อ ไม่นำมาหักกลบ</li><li><b>กองทุนรวม (mutual fund)</b> ไม่อยู่ในหลักทรัพย์ที่ต้องรายงาน</li><li><b>การซื้อขายระหว่างไตรมาส</b> เห็นแค่ภาพวันสิ้นไตรมาส</li><li><b>เหตุผลและราคาที่ซื้อ</b> รายงานไม่บอก</li></ul>'],
-   ["อ่านยังไงให้ไม่หลง",'<ul><li>ดูยอดรวมก่อน แต่อย่าเพิ่งตีความ ยอดเปลี่ยนเพราะราคาหุ้นด้วย</li><li>ดูตัวที่ <b>เปิดใหม่</b> และตัวที่ <b>ขายหมด</b> ก่อนตัวที่ปรับเล็กน้อย</li><li>เทียบหลายกองในหุ้นตัวเดียวกัน (ดูแท็บรายหุ้น) ถ้าสวนกันแปลว่าไม่มีข้อสรุปเดียว</li><li>กองที่ลดหุ้น ไม่ได้แปลว่ามองลบ อาจปรับพอร์ตหรือเอาเงินไปทำอย่างอื่น</li></ul>'],
-   ["ตัวเลขในหน้านี้เชื่อได้แค่ไหน",'<p>ตรวจกับ SEC ตรงๆ แล้ว: ยอดรวม Berkshire ($304,196,581,325 ตารางมี 89 แถว ยื่น 16 พ.ย. 2026) และการยื่น 13F ของ NVIDIA ที่ปรากฏบน SEC ส่วนรายหุ้นของทุกกองมาจากบทความสรุป เลือกเฉพาะที่ตรงกันอย่างน้อยสองแหล่ง</p><p>ป้ายที่เห็นในการ์ด: <b>ตรวจกับ SEC</b> = เทียบกับเอกสารแล้ว · <b>ตรงกัน 2 แหล่ง</b> = ยอดรวมตรงกันสองบทความ · <b>แหล่งเดียว</b> = ยังไม่มีอีกแหล่งยืนยัน · † = รายการนั้นพบแหล่งเดียว</p>']
+   ["13F ไม่เห็นอะไร",'<ul><li><b>ฝั่งชอร์ต</b> ฟอร์มสั่งไว้ชัดว่าไม่ต้องใส่ขาชอร์ต</li><li><b>กองทุนรวม (mutual fund)</b> ไม่อยู่ในหลักทรัพย์ที่ต้องรายงาน</li><li><b>การซื้อขายระหว่างไตรมาส</b> เห็นแค่ภาพวันสิ้นไตรมาส</li><li><b>เหตุผลและราคาที่ซื้อ</b> รายงานไม่บอก</li></ul>'],
+   ["อ่านยังไงให้ไม่หลง",'<ul><li>ดูยอดรวมก่อน แต่อย่าเพิ่งตีความ ยอดเปลี่ยนเพราะราคาหุ้นด้วย</li><li>ดูตัวที่ <b>เปิดใหม่</b> และ <b>ขายหมด</b> ก่อนตัวที่ปรับเล็กน้อย</li><li>เทียบหลายกองในหุ้นตัวเดียวกัน (ดูแท็บรายหุ้น) ถ้าสวนกัน แปลว่าไม่มีข้อสรุปเดียว</li><li>กองที่ลดหุ้น ไม่ได้แปลว่ามองลบ อาจปรับพอร์ตหรือเอาเงินไปทำอย่างอื่น</li></ul>']
   ];
-  var h="";
-  B.forEach(function(b,i){h+='<div class="box'+(i===5?" wide":"")+'"><h3>'+b[0]+'</h3>'+b[1]+'</div>'});
+  var h="";B.forEach(function(b){h+='<div class="box"><h3>'+b[0]+'</h3>'+b[1]+'</div>'});
   $("howBoxes").innerHTML=h;
-  $("footHow").innerHTML='กติกาของ 13F (เกณฑ์ $100 ล้าน ขอบเขตหลักทรัพย์ ไม่ต้องใส่ขาชอร์ต และกำหนดยื่น 45 วัน) อ้างตาม <a href="'+SRC.faq[1]+'" target="_blank" rel="noopener">คำถามที่พบบ่อยเรื่อง Form 13F ของ SEC</a> · หน้านี้ให้ข้อมูลเพื่อการศึกษา การที่นักลงทุนดังถือหรือขายหุ้นตัวไหนไม่ใช่สัญญาณให้ซื้อหรือขายตาม';
+  $("footHow").textContent="หน้านี้ให้ข้อมูลเพื่อการศึกษา การที่นักลงทุนดังถือหรือขายหุ้นตัวไหนไม่ใช่สัญญาณให้ซื้อหรือขายตาม";
 }
 
-/* ---------- แท็บ + hash ---------- */
+/* ---------- ที่มา + แท็บ ---------- */
+$("srcAll").innerHTML="ที่มา: "+SRC.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(" · ");
 var TABS=["guru","corp","inst","stock","how"];
 function tab(w){
   TABS.forEach(function(k){$("v-"+k).hidden=(k!==w);$("t-"+k).setAttribute("aria-pressed",k===w?"true":"false")});
