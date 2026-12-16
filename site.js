@@ -1085,6 +1085,12 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("message", function (e) {
     if (!fr || e.source !== fr.contentWindow) return;
     var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (d && d.event === "onError" && box && !box.querySelector(".er")) {
+      var er = document.createElement("div"); er.className = "er";
+      er.style.cssText = "padding:6px 4px 2px;font-size:.78rem;line-height:1.5";
+      er.innerHTML = 'เจ้าของวิดีโอไม่เปิดให้เล่นในเว็บอื่น <a style="color:#ffd45e" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + VID + '">เปิดบน YouTube ›</a>';
+      box.appendChild(er);
+    }
     if (d && d.event === "infoDelivery" && d.info && typeof d.info.currentTime === "number") {
       var now = Date.now();
       st.t = Math.floor(d.info.currentTime);
