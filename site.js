@@ -1051,24 +1051,30 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 
-/* เพลงลอยมุมซ้ายล่าง: เปิดแล้วตามไปทุกหน้า (จำสถานะกับเวลาเล่นในเครื่อง ขึ้นหน้าใหม่แล้วเล่นต่อจากเดิม) */
+/* เพลง: เปิดแล้วหน้าเว็บจะไปอยู่ใน music.html (ตัวเล่นอยู่ข้างนอก หน้าเนื้อหาอยู่ใน iframe) เปลี่ยนหน้าแล้วเพลงไม่สะดุด */
 (function () {
-  var VID = "1MKXEnSNEe0", KEY = "nlp_music";
-  if (/(^|\/)admin\.html$/.test(location.pathname)) return;
+  var VID = "1MKXEnSNEe0", KEY = "nlp_music", HB = "nlp_music_hb";
+  var path = location.pathname.split("/").pop() || "index.html";
+  if (path === "admin.html") return;
+  var inShell = path === "music.html", framed = window.top !== window;
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-  var st = load(), box = null, fr = null, lastSave = 0, cbs = [];
+  function hbAge() { try { return Date.now() - (parseInt(localStorage.getItem(HB), 10) || 0); } catch (e) { return 1e9; } }
+  function cur() { return path + location.search + location.hash; }
+  function shellUrl(p) { return "music.html?p=" + encodeURIComponent(p); }
+  var st = load(), cbs = [], box = null, fr = null, lastSave = 0, pg = null;
   function fire() { for (var i = 0; i < cbs.length; i++) { try { cbs[i](!!st.on); } catch (e) {} } }
+
   function css() {
     if (document.getElementById("nlpMusCss")) return;
     var s = document.createElement("style"); s.id = "nlpMusCss";
-    s.textContent = "#nlpMus{position:fixed;left:12px;bottom:12px;z-index:80;width:210px;background:#0f1e46;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);color:#fff;font:inherit}" +
+    s.textContent = "#nlpMus{position:fixed;left:12px;bottom:12px;z-index:2147483000;width:210px;background:#0f1e46;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);color:#fff;font-family:inherit}" +
       "#nlpMus .h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 5px;font-size:.8rem;font-weight:600}" +
       "#nlpMus button{font:inherit;font-size:.78rem;font-weight:700;border:0;border-radius:999px;padding:2px 10px;cursor:pointer;background:#f5b301;color:#14213d}" +
       "#nlpMus iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:9px;background:#000}";
     document.head.appendChild(s);
   }
-  function open() {
+  function openPlayer() {
     if (box) return;
     css();
     box = document.createElement("div"); box.id = "nlpMus";
@@ -1080,25 +1086,68 @@ document.addEventListener("DOMContentLoaded", function () {
     fr.addEventListener("load", function () { try { fr.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {} });
     box.appendChild(fr); document.body.appendChild(box);
   }
-  function close() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; fr = null; }
-  function setOn(v) { st.on = !!v; if (!v) st.t = 0; save(st); if (v) open(); else close(); fire(); }
+  function innerPath() {
+    try { var l = pg.contentWindow.location; return (l.pathname.split("/").pop() || "index.html") + l.search + l.hash; } catch (e) { return pg.getAttribute("src") || "index.html"; }
+  }
+  function setOn(v) {
+    st.on = !!v; if (!v) st.t = 0; save(st);
+    if (inShell) { if (!v) location.replace(innerPath()); return; }
+    if (v && !framed) { location.href = shellUrl(cur()); return; }
+    fire();
+  }
+
   window.addEventListener("message", function (e) {
     if (!fr || e.source !== fr.contentWindow) return;
     var d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
-    if (d && d.event === "onError" && box && !box.querySelector(".er")) {
+    if (!d) return;
+    if (d.event === "onError" && box && !box.querySelector(".er")) {
       var er = document.createElement("div"); er.className = "er";
       er.style.cssText = "padding:6px 4px 2px;font-size:.78rem;line-height:1.5";
       er.innerHTML = 'เจ้าของวิดีโอไม่เปิดให้เล่นในเว็บอื่น <a style="color:#ffd45e" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + VID + '">เปิดบน YouTube ›</a>';
       box.appendChild(er);
     }
-    if (d && d.event === "infoDelivery" && d.info && typeof d.info.currentTime === "number") {
+    if (d.event === "infoDelivery" && d.info && typeof d.info.currentTime === "number") {
       var now = Date.now();
       st.t = Math.floor(d.info.currentTime);
-      if (now - lastSave > 2500) { lastSave = now; save(st); }
+      if (now - lastSave > 2500) { lastSave = now; var o = load(); o.t = st.t; save(o); }
     }
   });
-  window.addEventListener("pagehide", function () { if (st.on) save(st); });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== KEY) return;
+    var o = load();
+    if (inShell && !o.on) { location.replace(innerPath()); return; }
+    st.on = !!o.on; fire();
+  });
+
   window.NLP_MUSIC = { toggle: function () { setOn(!st.on); }, isOn: function () { return !!st.on; }, onChange: function (f) { cbs.push(f); f(!!st.on); } };
-  function init() { st = load(); if (st.on) open(); fire(); }
+
+  function initShell() {
+    var m = /[?&]p=([^&]*)/.exec(location.search), p = "index.html";
+    try { if (m) p = decodeURIComponent(m[1]); } catch (e) {}
+    if (!/^[\w\-]+\.html(\?[^#]*)?(#.*)?$/.test(p) || /^music\.html/.test(p)) p = "index.html";
+    if (!st.on) { location.replace(p); return; }
+    pg = document.getElementById("pg"); pg.src = p;
+    function sync() {
+      try {
+        var l = pg.contentWindow.location;
+        history.replaceState(null, "", shellUrl((l.pathname.split("/").pop() || "index.html") + l.search + l.hash));
+        if (pg.contentDocument && pg.contentDocument.title) document.title = pg.contentDocument.title;
+      } catch (e) {}
+    }
+    pg.addEventListener("load", function () { sync(); try { pg.contentWindow.addEventListener("hashchange", sync); } catch (e) {} });
+    openPlayer();
+    function beat() { try { localStorage.setItem(HB, String(Date.now())); } catch (e) {} }
+    beat(); setInterval(beat, 2000);
+  }
+  function init() {
+    st = load();
+    if (inShell) { initShell(); return; }
+    if (st.on && !framed) {
+      if (hbAge() < 6000) { fire(); return; }          // ตัวเล่นเปิดอยู่ในแท็บอื่น ไม่เล่นซ้อน
+      if (hbAge() < 600000) { location.replace(shellUrl(cur())); return; }
+      st.on = false; save(st);                          // ค้างมานาน ถือว่าปิดแล้ว
+    }
+    fire();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
