@@ -246,6 +246,66 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
+    // ---------- กระดานสมาชิก (board.html) ----------
+    function boardWho() {
+      let d = request.resource.data;
+      return d.uid == request.auth.uid
+        && d.createdAt == request.time
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 30
+        && d.text is string && d.text.size() >= 1 && d.text.size() <= 2000
+        && d.admin is bool
+        && (isAdmin() || (d.admin == false && !d.name.matches('(?i).*(admin|แอดมิน|ผู้ดูแล|นักลงพุง).*')));
+    }
+    // โพสต์ได้เมื่อเป็นสมาชิก ไม่ถูกบล็อก และประทับเวลาล่าสุดในคำสั่งเดียวกัน (เว้นอย่างน้อย 20 วินาที)
+    function boardCanWrite() {
+      return isMember()
+        && !exists(/databases/$(database)/documents/boardBans/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/boardUsers/$(request.auth.uid)).data.lastAt == request.time;
+    }
+    match /boardUsers/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create: if isMember() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastAt']) && request.resource.data.lastAt == request.time;
+      allow update: if isMember() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastAt']) && request.resource.data.lastAt == request.time
+        && (isAdmin() || request.time > resource.data.lastAt + duration.value(20, 's'));
+    }
+    match /board/{pid} {
+      allow get: if isMember();
+      allow list: if isMember() && request.query.limit <= 50;
+      allow create: if boardCanWrite() && boardWho()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'admin', 'createdAt', 'n'])
+        && request.resource.data.n == 0;
+      // จำนวนคำตอบเพิ่มได้ทีละ 1 และต้องมีคำตอบใหม่จริงในคำสั่งเดียวกัน
+      allow update: if isMember()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'lastReply'])
+        && request.resource.data.n == resource.data.n + 1
+        && !exists(/databases/$(database)/documents/board/$(pid)/replies/$(request.resource.data.lastReply))
+        && existsAfter(/databases/$(database)/documents/board/$(pid)/replies/$(request.resource.data.lastReply));
+      allow delete: if isAdmin() || (isMember() && resource.data.uid == request.auth.uid);
+      match /replies/{rid} {
+        allow get: if isMember();
+        allow list: if isMember() && request.query.limit <= 50;
+        allow create: if boardCanWrite() && boardWho()
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'admin', 'createdAt'])
+          && exists(/databases/$(database)/documents/board/$(pid));
+        allow delete: if isAdmin() || (isMember() && resource.data.uid == request.auth.uid);
+      }
+    }
+    match /boardReports/{id} {
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['uid', 'target', 'post', 'text', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.target is string && request.resource.data.post is string
+        && id == request.resource.data.target + '_' + request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() <= 300
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+    match /boardBans/{uid} {
+      allow read, write: if isAdmin();
+    }
+
     // อย่างอื่นปิดหมด
     match /{document=**} {
       allow read, write: if false;

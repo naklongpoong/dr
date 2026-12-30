@@ -22,6 +22,7 @@ window.SITE = {
   fundflow: true,   // หน้า เงินไหลไปไหน (Fund flow) false = ซ่อนจากเมนูและหน้าปก
   stars: true,      // หน้า 7 นางฟ้า ทำเงินยังไง false = ซ่อนจากเมนูและหน้าปก
   f13: true,        // หน้า 13F นักลงทุนดัง & บริษัท false = ซ่อนจากเมนูและหน้าปก
+  board: true,      // กระดานสมาชิก (board.html) false = ซ่อนจากเมนูและหน้าปก ต้องวางกฎ board ใน Firebase ก่อนถึงจะใช้ได้
   legends: true,    // หน้าเส้นทางเซียน false = ซ่อนจากเมนูและหน้าปก
   econ: true,        // แท็บ ตัวเลขเศรษฐกิจ (CPI งบจ้างงาน GDP ฯลฯ คืออะไร กระทบตลาดอย่างไร) false = ซ่อนทั้งเมนู
   econLive: true,   // false = สมาชิกเห็นหน้า Coming Soon (ดูตัวจริงที่ econ.html?preview=1) true = เปิดเนื้อหาจริง
@@ -114,6 +115,7 @@ window.buildNav = function (current) {
   if (SITE.news) items.push(["news", "news.html", "ข่าว"], ["scan", "news.html?view=scan", "หุ้นสแกน"]);
   if (SITE.earnings) items.push(["earnings", "earnings.html", "งบ"]);
   items.push(["feed", "feed.html", "ฟีดของฉัน"]);
+  if (SITE.board) items.push(["board", "board.html", "กระดาน"]);
   var extra = [];   // เมนูรอง อยู่ในแผงของปุ่ม "เพิ่มเติม" [id, href, ชื่อ, กลุ่ม] ให้แถบเมนูสั้นและไม่รก
   if (SITE.basics) extra.push(["basics", "basics.html", "ความรู้พื้นฐาน", "เรียนรู้"]);
   if (SITE.map) extra.push(["map", "map.html", "Mind Map การลงทุน", "เรียนรู้"]);
@@ -916,6 +918,7 @@ window.nlpSide = function (el, current) {
     health: '<path d="M3 12h4l2-5 4 10 2-5h6"/><path d="M12 3v3M10.5 4.5h3"/>', events: '<path d="M5 6h14v14H5zM5 10h14M9 3v5M15 3v5"/>', jensen: '<path d="M3 17l5-5 4 3 8-9"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="15" r="1.5"/>', news: '<path d="M2 12h4l3-8 4 16 3-8h6"/>', cyber: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', scan: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>', earnings: '<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>', articles: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13h7M9 17h7"/>',
     basics: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/>', invest: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     map: '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 7l3 3M14 14l3 3"/>', fundflow: '<path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/>',
+    board: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
     legends: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/>',
     stars: '<circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/>', f13: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>', econ: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
     course: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>', legend: '<path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c1-5 15-5 16 0"/>',
@@ -923,7 +926,7 @@ window.nlpSide = function (el, current) {
     dr: '<path d="M6 20v-7M12 20V6M18 20v-11M3 20h18"/>', etf: '<path d="M21 12A9 9 0 1 1 12 3v9z"/>', ipo: '<path d="M12 3v18M3 12h18"/>'
   };
   var G = [
-    ["", [["index", "index.html", "หน้าแรก", 1], ["feed", "feed.html", "ฟีดของฉัน", 1]]],
+    ["", [["index", "index.html", "หน้าแรก", 1], ["feed", "feed.html", "ฟีดของฉัน", 1], ["board", "board.html", "กระดานสมาชิก", S.board]]],
     ["ติดตามตลาด", [["news", "news.html", "ข่าว", S.news], ["scan", "news.html?view=scan", "หุ้นสแกน", S.news], ["earnings", "earnings.html", "พรีวิวงบ & งบ", S.earnings], ["articles", "articles.html", "บทความ & บทวิเคราะห์", S.articles]]],
     ["เรียนรู้", [["basics", "basics.html", "ความรู้พื้นฐาน", S.basics], ["invest", "invest.html", "แนวทางการลงทุน", S.invest], ["map", "map.html", "Mind Map การลงทุน", S.map], ["cyber", "cyber.html", "Mind Map ไซเบอร์", S.cyber], ["health", "health.html", "Mind Map สุขภาพ", S.health], ["jensen", "jensen.html", "มหากาพย์ NVIDIA", S.jensen],
       ["fundflow", "fundflow.html", "เงินไหลไปไหน", S.fundflow], ["stars", "stars.html", "7 นางฟ้า", S.stars], ["f13", "13f.html", "13F นักลงทุนดัง", S.f13], ["legends", "legends.html", "เส้นทางเซียน", S.legends], ["econ", "econ.html", "ตัวเลขเศรษฐกิจ", S.econ],
