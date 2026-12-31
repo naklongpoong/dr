@@ -196,6 +196,39 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 .cat i{font-style:normal;color:var(--muted)}
 .cat[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);font-weight:700}
 .src{margin-top:24px;color:var(--muted);font-size:.8rem;line-height:1.9}
+
+/* อัลบั้ม */
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:14px}
+.pk.al{all:unset;cursor:pointer;display:block;min-width:0;box-sizing:border-box}
+.pk.al:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.cv{display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;aspect-ratio:1;border-radius:12px;padding:10px 12px;color:#fff;
+ background:radial-gradient(circle at 80% 18%,hsla(var(--h2),95%,68%,.95),transparent 46%),linear-gradient(145deg,hsl(var(--h),70%,42%),hsl(var(--h2),62%,14%));box-shadow:0 10px 22px -10px rgba(5,10,30,.6);transition:transform .2s,box-shadow .2s}
+.cv::before{content:"";position:absolute;width:130%;aspect-ratio:1;right:-55%;bottom:-60%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.16) 0 1px,transparent 1px 9px)}
+.cv>*{position:relative}
+.cv small{font-size:.68rem;font-weight:600;letter-spacing:.04em;opacity:.85;line-height:1.3}
+.cv b{font-size:2.6rem;line-height:1.1;font-weight:700;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.al .t{display:block;margin-top:8px;font-weight:700;font-size:.92rem;line-height:1.35;color:var(--ink)}
+.al .m{display:block;color:var(--muted);font-size:.76rem}
+.al[aria-pressed="true"] .cv{box-shadow:0 0 0 3px var(--gold),0 12px 26px -10px rgba(245,179,1,.7)}
+@media (hover:hover){.al:hover .cv{transform:translateY(-4px)}}
+.sleeve{margin-top:28px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;padding:24px;border-radius:20px;color:#fff;background:linear-gradient(160deg,hsl(var(--h),55%,30%),#0b1023 85%);scroll-margin-top:12px}
+.art{position:relative;width:200px;flex:none;margin-right:64px}
+.art .cv{z-index:1}
+.disc{position:absolute;top:4%;left:36%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b1023 0 3%,hsl(var(--h),75%,55%) 3% 17%,transparent 17%),repeating-radial-gradient(circle,#111 0 2px,#262626 2px 4px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.sleeve .inf{flex:1 1 240px;min-width:0}
+.sleeve h2{margin:0 0 6px;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.2}
+.sleeve p{margin:0;opacity:.85;font-size:.92rem}
+.sleeve .n{margin-top:10px;font-size:.8rem;font-weight:700;color:#ffd45e}
+.side{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 18px 10px;box-shadow:var(--shadow)}
+.side h3{display:flex;gap:10px;align-items:center;margin:12px 0 4px;font-size:1.08rem}
+.side h3 i{font-style:normal;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;background:var(--c)}
+.trk{list-style:none;margin:0;padding:0}
+.trk li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.trk li>em{font-style:normal;font-weight:700;font-size:1.05rem;color:var(--c);text-align:center}
+.trk h4{margin:0 0 4px;font-size:1rem;line-height:1.4}
+.trk p{margin:0;line-height:1.75}
+@media (max-width:560px){.pick{grid-template-columns:repeat(2,1fr)}.art{width:170px;margin:0 auto;left:-28px}.sleeve{padding:18px}.side{padding:4px 12px 8px}.trk li{grid-template-columns:24px 1fr}}
 </style>
 </head>
 <body>
@@ -213,6 +246,153 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 "use strict";
 /* ใส่รูป: วางไฟล์ใน legends/ แล้วใส่ชื่อไฟล์ในช่อง img ของคนนั้น เช่น "legends/buf.jpg" */
 var P=[
+ {
+ "id": "bert",
+ "g": "th",
+ "ini": "BM",
+ "n": "เบิร์ท มานิตย์ ศรายุทธิกรณ์",
+ "sub": "อดีตพระเอก MV และทนายความ ผันตัวเป็นเทรดเดอร์เต็มเวลา เจ้าของเพจ Bert Manit",
+ "tl": [
+  [
+   "ก่อนเข้าตลาด",
+   "เคยเป็นนายแบบและพระเอก MV เพลง \"เพื่อนสนิท\" ของวง Endorphine พอรู้ว่าทางบันเทิงไม่ใช่ตัวเอง ก็ค่อยๆ ถอยออกมาเรียนต่อ"
+  ],
+  [
+   "สายกฎหมาย",
+   "จบนิติศาสตร์ จุฬาฯ สอบได้เนติบัณฑิตและใบอนุญาตว่าความ ทำงานกฎหมายราว 5–6 ปี จนเป็นผู้จัดการฝ่ายกฎหมาย เงินเดือนหลายหมื่นบาท"
+  ],
+  [
+   "จุดเริ่ม",
+   "เห็นเพื่อนในที่ประชุมเปิดกราฟหุ้นแล้วได้เงิน เลยลองบ้าง ส่วนตัวอยากมีกิจการแต่ไม่มีทุนก้อนใหญ่ การลงทุนใช้แค่คอมพิวเตอร์ อินเทอร์เน็ต และความรู้"
+  ],
+  [
+   "ลาออก",
+   "อายุราว 28–29 ลาออกมาเทรดเต็มตัว ตอนนั้นพอร์ตราว 1 ล้านบาท แม่ไม่เห็นด้วยเพราะยังจำวิกฤตปี 2540 ได้ อีกเหตุผลคือร่างกายเริ่มทรุดจากงานหนัก"
+  ],
+  [
+   "2565",
+   "ให้สัมภาษณ์ว่าเทรดเต็มเวลามาราว 8 ปี พอร์ตแตะระดับ 9 หลักตามที่สื่อระบุ"
+  ]
+ ],
+ "win": [
+  [
+   "DTAC ไม้แรก",
+   "ใส่เงินราว 1 แสนบาท วันรุ่งขึ้นได้กำไรราว 2 หมื่นบาท เป็นจุดที่ทำให้เริ่มจริงจัง ช่วงยังทำงานประจำก็มีรายได้เสริมจากหุ้นเดือนละ 2–3 หมื่นบาท"
+  ],
+  [
+   "3 แสนเป็น 6 แสน",
+   "ลงเงิน 3 แสนบาทแล้วได้กำไรเท่าตัว ส่วนหนึ่งเป็นเงินยืมแม่ อีกส่วนเป็นเงินเก็บ ก้าวนี้ทำให้กล้าทิ้งเงินเดือน"
+  ],
+  [
+   "ปรับมาดูงบด้วย",
+   "ช่วงแรกใช้กราฟล้วน ภายหลังเพิ่มการดูงบและผู้บริหาร ดูว่ากำไรกับรายได้โตสม่ำเสมอไหม ผู้ถือหุ้นใหญ่ยังถือแน่นหรือกำลังขายออก แล้วให้น้ำหนักเทคนิคกับพื้นฐานพอๆ กัน"
+  ],
+  [
+   "หุ้นที่ลงมากสุด",
+   "ตอนสัมภาษณ์ปี 2565 บอกว่าลงมากที่สุดใน CPALL, JMART, PTT และ GULF ชอบถือรอบ 1 สัปดาห์ถึง 1 เดือน แบ่งเงินเป็นเทรด 60% ถือยาว 40%"
+  ]
+ ],
+ "fail": [
+  [
+   "หุ้นเครื่องสำอางที่รักเกินไป",
+   "ซื้อตั้งแต่ราว 1 บาท สะสมเพิ่มจนราคาไปถึง 24 บาท ต้นทุนเฉลี่ยราว 12 บาท กำไรบนกระดาษเท่าตัว แต่ไม่ยอมขาย ราคาไหลกลับมา 12 แล้วลงต่อถึง 8 บาท จากกำไรกลายเป็นขาดทุน พอร์ตช่วงนั้นติดลบราวครึ่ง จนเพื่อนเตือนจึงกลับมาดูกราฟกับพื้นฐานแล้วตัดใจขาย"
+  ],
+  [
+   "บิตคอยน์ปี 2018",
+   "เอากำไรครึ่งหนึ่งไปลงบิตคอยน์เพราะคิดว่าจะขึ้นอีกไกล ราคากลับลงยาว ตัดขาดทุนที่ราว 60–70% เสียไปราว 5–10 ล้านบาท"
+  ],
+  [
+   "ราคาที่จ่ายนอกพอร์ต",
+   "ช่วงจดจ่อกับการเทรดเต็มเวลา ดูแลแม่น้อยลง จนแม่ป่วยเป็นวัณโรคกระดูกสันหลังและต้องผ่าตัด หลังจากนั้นจึงวางครอบครัวไว้ก่อนพอร์ต"
+  ]
+ ],
+ "les": [
+  "ผิดแล้วตัดขาดทุนให้เร็ว อย่าหลงรักหุ้น",
+  "คำว่า ไม่ขายก็ไม่ขาดทุน ใช้ไม่ได้ เพราะสถานการณ์เปลี่ยนได้ตลอด",
+  "กำไรก้อนใหญ่ยิ่งต้องระวังความมั่นใจเกิน",
+  "จดผลเทรดทุกสัปดาห์หรือทุกเดือน แล้วหาว่าได้หรือเสียเพราะอะไร",
+  "เริ่มจากทำเป็นรายได้เสริมก่อน อย่าเพิ่งหวังเป็นรายได้หลัก"
+ ],
+ "img": ""
+},
+ {
+ "id": "beer",
+ "g": "th",
+ "ini": "BV",
+ "n": "เบียร์ วนนท์ วรรณป้าน",
+ "sub": "จากพนักงานประจำสู่ Full-Time Trader เจ้าของเพจ Beer Vanon",
+ "tl": [
+  [
+   "ก่อนเข้าหุ้น",
+   "เป็นพนักงานประจำ เคยอยู่ร้านไอศกรีมและเป็นผู้จัดการสาขา ช่วงอายุ 28–29 เริ่มลงทุนคอนโด กองทุนรวม และ ETF แต่เลี่ยงหุ้นเพราะเห็นคนใกล้ตัวเสียเงิน"
+  ],
+  [
+   "ต้นปี 2556",
+   "เพื่อนสายการตลาดชวนเทรด เริ่มด้วยเงินราว 3–5 แสนบาทจากเงินเดือน เงินกองทุน และการขาย ETF"
+  ],
+  [
+   "ต้นปี 2557",
+   "พอร์ตหมด"
+  ],
+  [
+   "ก.ค. 2557",
+   "ลาออกมาเทรดเต็มเวลา ทั้งที่ทุนน้อยและความรู้ยังไม่แน่น"
+  ],
+  [
+   "2560",
+   "เป็นวิทยากรของ Super Trader Republic และเล่าแผนการเงินของตัวเองผ่านสื่อ"
+  ],
+  [
+   "2564",
+   "ทีม E-Sport ชื่อ Daytrade Gaming ที่ตั้งด้วยเงินจากการลงทุน ได้เป็นตัวแทนไทยใน PUBG Global Invitational.S ที่เกาหลีใต้"
+  ],
+  [
+   "ปัจจุบัน",
+   "ทำเพจ Beer Vanon และออกหนังสือ \"หุ้นไทย\" ร่วมกับอิก บรรพต"
+  ]
+ ],
+ "win": [
+  [
+   "ปลดหนี้ด้วยระบบบัญชี",
+   "หลังเรียนการบริหารเงินกับครูไก่ กนิษฐา รอดดำ เริ่มจดรายรับรายจ่ายทุกวัน แบ่งบัญชีเป็นพ่อแม่และตัวเอง ท่องเที่ยว ฉุกเฉิน 6 เดือน เกษียณ ความมั่งคั่ง และกระแสเงินสด เริ่มจากหยอด 500 บาทในบัญชีเที่ยว จนต่อมาใช้กำไรที่ออมไว้ใช้หนี้ให้แม่ 4 ล้านบาท"
+  ],
+  [
+   "ทุนเล็กโตเป็นหลักร้อยล้าน",
+   "เล่าว่าปั้นเงินราว 2 แสนบาทเป็นราว 100 ล้านบาท ไม่มีไม้เดียวที่พลิกชีวิต ใช้วิธีเก็บเล็กผสมน้อย เลือกหุ้นให้แม่นขึ้นแล้วใช้วิธีเดิมกับเงินที่ใหญ่ขึ้น"
+  ],
+  [
+   "เหลือเครื่องมือเท่าที่เข้าใจ",
+   "เลิกใช้อินดิเคเตอร์ส่วนใหญ่อย่าง Moving Average, RSI, Bollinger Bands เพราะสัญญาณตีกัน เหลือแท่งเทียนกับ Volume ดูแรงซื้อแรงขาย แล้วศึกษาขนาดบริษัทกับคุณภาพกำไรประกอบ"
+  ],
+  [
+   "พอร์ตไม่ได้มีแต่เดย์เทรด",
+   "ปี 2560 แบ่งเป็นหุ้นพื้นฐานดี 50% เดย์เทรดราว 20% เงินสดเล่นรอบ 20% และวอร์แรนต์ 10% เคยทำกำไรจากเดย์เทรดได้ 8 แสนบาทในเดือนเดียว"
+  ]
+ ],
+ "fail": [
+  [
+   "เดือนแรกหายราว 3 แสน",
+   "ใจร้อนและยังไม่มีแหล่งเรียนรู้ที่ดี ไล่ซื้อหุ้นซิ่ง ตอนมีกำไรก็รอให้ได้มากกว่าเดิมจนพลาดกำไรราว 1–2 ล้านบาท"
+  ],
+  [
+   "เติมพอร์ตจนหมดตัว",
+   "เงินเดือนเกือบแสนแต่เทรดไปเติมไป ลงหมดหน้าตักในครั้งเดียว สิ้นเดือนไม่เหลือเงิน"
+  ],
+  [
+   "เป็นหนี้เพราะหุ้น",
+   "กดเงินสดมาลงทุน 2 แสนบาท จนรุ่นพี่ในกลุ่ม Super Trader เตือนว่าถ้ายังเล่นแบบเดิมจะหมดตัวแน่ นั่นคือจุดเปลี่ยน เจ้าตัวสรุปว่าพังเพราะเอาเงินทั้งชีวิตไว้ในบัญชีลงทุนบัญชีเดียว"
+  ]
+ ],
+ "les": [
+  "รักษาเงินยากกว่าหาเงิน",
+  "เอากำไรออกมาแบ่งบัญชี อย่าปล่อยกองไว้ในพอร์ตทั้งหมด",
+  "เน้นกำไรสม่ำเสมอมากกว่าลุ้นก้อนใหญ่",
+  "เทรดเฉพาะจังหวะที่มั่นใจ ไม่ต้องเทรดทุกวัน",
+  "อย่าเทรดเกินตัว มี 1 ล้านแต่เทรด 5 ล้านคืออันตราย",
+  "ใช้เครื่องมือน้อยตัว แต่ต้องอธิบายได้ว่าทำไมมันออกมาแบบนั้น"
+ ],
+ "img": ""
+},
  {
   "id": "buf",
   "g": "v",
@@ -4173,7 +4353,7 @@ var P=[
   "img": ""
  }
 ];
-var S=[["CNBC", "https://www.cnbc.com/2023/03/02/warren-buffetts-investing-mistakes.html"], ["IBTimes", "https://www.ibtimes.com/warren-buffett-dexter-shoe-investment-mistake-3810394"], ["Fortune Buffett", "https://fortune.com/2015/02/28/warren-buffett-my-100-billion-blunder/"], ["Upstox", "https://upstox.com/news/personal-finance/investing/warren-buffetts-6-biggest-investment-mistakes-what-the-oracle-of-omaha-learnt/article-204302/"], ["Wikipedia Munger", "https://en.wikipedia.org/wiki/Charlie_Munger"], ["MoneyWeek", "https://www.pressreader.com/uk/money-week/20230224/281771338382508"], ["Wikipedia Lynch", "https://en.wikipedia.org/wiki/Peter_Lynch"], ["Fortune Lynch", "https://fortune.com/2023/04/26/legendary-investor-peter-lynch-biggest-mistakes-best-advice/"], ["MoneyWeek Druckenmiller", "https://moneyweek.com/441992/the-worlds-greatest-investors-stanley-druckenmiller"], ["MoneyWeek Soros", "https://moneyweek.com/431758/the-worlds-greatest-investors-george-soros"], ["GuruFocus", "https://www.gurufocus.com/news/900364"], ["Safal Niveshak", "https://safalniveshak.com/?p=21207"], ["Novel Investor", "https://novelinvestor.com/stan-druckenmillers-worst-mistake-ever/"], ["Fortune Valeant", "https://fortune.com/2017/03/15/valeant-stock-bill-ackman/"], ["InvestorPlace", "https://investorplace.com/?p=734743"], ["Al Jazeera", "https://www.aljazeera.com/economy/2022/4/29/boom-to-gloom-cathie-woods-ark-headed-for-its-worst-ever-month"], ["Fortune Teladoc", "https://fortune.com/2022/04/28/teladoc-shares-implode-earnings-miss-cathie-wood/"], ["Business Insider", "https://www.businessinsider.in/stock-market/news/stocks-held-by-ark-invests-flagship-innovation-fund-have-seen-huge-losses-here-are-the-funds-10-biggest-losers-/articleshow/110470196.cms"], ["Wikipedia Livermore", "https://en.wikipedia.org/wiki/Jesse_Livermore"], ["Wikipedia Jones", "https://en.wikipedia.org/wiki/Paul_Tudor_Jones"], ["The 7 Circles", "https://the7circles.uk/?p=8551"], ["ฐานเศรษฐกิจ", "https://www.thansettakij.com/blogs/finance/507313"], ["ไทยรัฐ", "https://www.thairath.co.th/money/personal_finance/wealth_management/2944147"], ["ประชาชาติ นิเวศน์", "https://www.prachachat.net/finance/news-1262122"], ["Bangkok Insight", "https://www.thebangkokinsight.com/578516/"], ["Blockdit เสี่ยยักษ์", "https://www.blockdit.com/posts/5e23070d22ddad1bfd46bbcd"], ["WealthyThai", "https://www.wealthythai.com/th/updates/stock-of-the-day/16115"], ["Gapfocus", "https://stock.gapfocus.com/celeb/วิชัย_วชิรพงศ์/social"], ["LINE Today", "https://today.line.me/th/v2/article/oqjzJw5"], ["ประชาชาติ เซียนฮง", "https://www.prachachat.net/hilight-prachachat/news-635172"], ["ข่าวหุ้น", "https://www.kaohoon.com/tag/เซียนฮง"], ["Blockdit โจ", "https://www.blockdit.com/posts/64733fbf78f6902391a23a8c"], ["Hoonvision", "https://www.hoonvision.com/tag/อนุรักษ์-บุญแสวง"], ["Longtunman นิเวศน์", "https://www.longtunman.com/71534"], ["Investerest", "https://www.investerest.co/investment/niwes-hemvachiravarakorn/"], ["ThaiVI", "https://board.thaivi.org/viewtopic.php?t=64738"], ["กูรูหุ้นพันล้าน", "https://www.slideshare.net/slideshow/ss-47710520/47710520"], ["HIS STOCK", "https://brrinvestor.blogspot.com/"], ["Y2E", "https://y2e-blog.blogspot.com/2013/02/blog-post_15.html"], ["Stock2morrow", "https://stock2morrow.com/webboard/1/92d5aa6c-43a4-40a9-b3d0-d55549ba93f8"], ["The Standard", "https://thestandard.co/sathaporn-spends-7-billion-invest-in-or-shares/"], ["Blockdit เซียนฮง", "https://www.blockdit.com/posts/5d70e0f449502554f81fa1eb"], ["News1", "https://news1live.com/detail/9660000016950"], ["ThaiValueInvest", "https://thaivalueinvest.blogspot.com/2012/08/8.html"], ["Lucid Trader", "https://www.lucid-trader.com/540564056-2/"], ["Posttoday", "https://www.posttoday.com/business/507636"], ["Berkshire Hathaway", "https://www.berkshirehathaway.com/dec0126.pdf"], ["TIME", "https://time.com/article/2026/12/02/warren-buffett-dies/"], ["ABC News", "https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758"], ["ไทยรัฐ: เสี่ยป๋อง", "https://www.thairath.co.th/newspaper/2691741"], ["ไทยรัฐ: TT&T", "https://www.thairath.co.th/money/investment/stocks/2708114"], ["ประชาชาติ: พอร์ตเสี่ยป๋อง", "https://www.prachachat.net/?p=1281968"], ["ฐานเศรษฐกิจ: เสี่ยปู่", "https://www.thansettakij.com/finance/stockmarket/544006"], ["Share2Trade: เสี่ยปู่", "https://www.share2trade.com/news/50363"], ["The Standard: นพ.พงศ์ศักดิ์", "https://thestandard.co/doctor-pongsak-advice-on-hodl/"], ["กรุงเทพธุรกิจ: พอร์ตนพ.พงศ์ศักดิ์", "https://www.bangkokbiznews.com/finance/stock/1162526"], ["Pantip: ดร.ไพบูลย์", "https://pantip.com/topic/36019911"], ["กรุงเทพธุรกิจ: นพ.ประมุข", "https://www.bangkokbiznews.com/business/586839"], ["Bloomberg: Bill Hwang", "https://www.bloomberg.com/news/articles/2026-01-21/bill-hwang-seeks-pardon-for-fraud-that-cost-banks-10-billion"], ["Wikipedia: Niederhoffer", "https://en.wikipedia.org/wiki/Victor_Niederhoffer"]];
+var S=[["CNBC", "https://www.cnbc.com/2023/03/02/warren-buffetts-investing-mistakes.html"], ["IBTimes", "https://www.ibtimes.com/warren-buffett-dexter-shoe-investment-mistake-3810394"], ["Fortune Buffett", "https://fortune.com/2015/02/28/warren-buffett-my-100-billion-blunder/"], ["Upstox", "https://upstox.com/news/personal-finance/investing/warren-buffetts-6-biggest-investment-mistakes-what-the-oracle-of-omaha-learnt/article-204302/"], ["Wikipedia Munger", "https://en.wikipedia.org/wiki/Charlie_Munger"], ["MoneyWeek", "https://www.pressreader.com/uk/money-week/20230224/281771338382508"], ["Wikipedia Lynch", "https://en.wikipedia.org/wiki/Peter_Lynch"], ["Fortune Lynch", "https://fortune.com/2023/04/26/legendary-investor-peter-lynch-biggest-mistakes-best-advice/"], ["MoneyWeek Druckenmiller", "https://moneyweek.com/441992/the-worlds-greatest-investors-stanley-druckenmiller"], ["MoneyWeek Soros", "https://moneyweek.com/431758/the-worlds-greatest-investors-george-soros"], ["GuruFocus", "https://www.gurufocus.com/news/900364"], ["Safal Niveshak", "https://safalniveshak.com/?p=21207"], ["Novel Investor", "https://novelinvestor.com/stan-druckenmillers-worst-mistake-ever/"], ["Fortune Valeant", "https://fortune.com/2017/03/15/valeant-stock-bill-ackman/"], ["InvestorPlace", "https://investorplace.com/?p=734743"], ["Al Jazeera", "https://www.aljazeera.com/economy/2022/4/29/boom-to-gloom-cathie-woods-ark-headed-for-its-worst-ever-month"], ["Fortune Teladoc", "https://fortune.com/2022/04/28/teladoc-shares-implode-earnings-miss-cathie-wood/"], ["Business Insider", "https://www.businessinsider.in/stock-market/news/stocks-held-by-ark-invests-flagship-innovation-fund-have-seen-huge-losses-here-are-the-funds-10-biggest-losers-/articleshow/110470196.cms"], ["Wikipedia Livermore", "https://en.wikipedia.org/wiki/Jesse_Livermore"], ["Wikipedia Jones", "https://en.wikipedia.org/wiki/Paul_Tudor_Jones"], ["The 7 Circles", "https://the7circles.uk/?p=8551"], ["ฐานเศรษฐกิจ", "https://www.thansettakij.com/blogs/finance/507313"], ["ไทยรัฐ", "https://www.thairath.co.th/money/personal_finance/wealth_management/2944147"], ["ประชาชาติ นิเวศน์", "https://www.prachachat.net/finance/news-1262122"], ["Bangkok Insight", "https://www.thebangkokinsight.com/578516/"], ["Blockdit เสี่ยยักษ์", "https://www.blockdit.com/posts/5e23070d22ddad1bfd46bbcd"], ["WealthyThai", "https://www.wealthythai.com/th/updates/stock-of-the-day/16115"], ["Gapfocus", "https://stock.gapfocus.com/celeb/วิชัย_วชิรพงศ์/social"], ["LINE Today", "https://today.line.me/th/v2/article/oqjzJw5"], ["ประชาชาติ เซียนฮง", "https://www.prachachat.net/hilight-prachachat/news-635172"], ["ข่าวหุ้น", "https://www.kaohoon.com/tag/เซียนฮง"], ["Blockdit โจ", "https://www.blockdit.com/posts/64733fbf78f6902391a23a8c"], ["Hoonvision", "https://www.hoonvision.com/tag/อนุรักษ์-บุญแสวง"], ["Longtunman นิเวศน์", "https://www.longtunman.com/71534"], ["Investerest", "https://www.investerest.co/investment/niwes-hemvachiravarakorn/"], ["ThaiVI", "https://board.thaivi.org/viewtopic.php?t=64738"], ["กูรูหุ้นพันล้าน", "https://www.slideshare.net/slideshow/ss-47710520/47710520"], ["HIS STOCK", "https://brrinvestor.blogspot.com/"], ["Y2E", "https://y2e-blog.blogspot.com/2013/02/blog-post_15.html"], ["Stock2morrow", "https://stock2morrow.com/webboard/1/92d5aa6c-43a4-40a9-b3d0-d55549ba93f8"], ["The Standard", "https://thestandard.co/sathaporn-spends-7-billion-invest-in-or-shares/"], ["Blockdit เซียนฮง", "https://www.blockdit.com/posts/5d70e0f449502554f81fa1eb"], ["News1", "https://news1live.com/detail/9660000016950"], ["ThaiValueInvest", "https://thaivalueinvest.blogspot.com/2012/08/8.html"], ["Lucid Trader", "https://www.lucid-trader.com/540564056-2/"], ["Posttoday", "https://www.posttoday.com/business/507636"], ["Berkshire Hathaway", "https://www.berkshirehathaway.com/dec0126.pdf"], ["TIME", "https://time.com/article/2026/12/02/warren-buffett-dies/"], ["ABC News", "https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758"], ["ไทยรัฐ: เสี่ยป๋อง", "https://www.thairath.co.th/newspaper/2691741"], ["ไทยรัฐ: TT&T", "https://www.thairath.co.th/money/investment/stocks/2708114"], ["ประชาชาติ: พอร์ตเสี่ยป๋อง", "https://www.prachachat.net/?p=1281968"], ["ฐานเศรษฐกิจ: เสี่ยปู่", "https://www.thansettakij.com/finance/stockmarket/544006"], ["Share2Trade: เสี่ยปู่", "https://www.share2trade.com/news/50363"], ["The Standard: นพ.พงศ์ศักดิ์", "https://thestandard.co/doctor-pongsak-advice-on-hodl/"], ["กรุงเทพธุรกิจ: พอร์ตนพ.พงศ์ศักดิ์", "https://www.bangkokbiznews.com/finance/stock/1162526"], ["Pantip: ดร.ไพบูลย์", "https://pantip.com/topic/36019911"], ["กรุงเทพธุรกิจ: นพ.ประมุข", "https://www.bangkokbiznews.com/business/586839"], ["Bloomberg: Bill Hwang", "https://www.bloomberg.com/news/articles/2026-01-21/bill-hwang-seeks-pardon-for-fraud-that-cost-banks-10-billion"], ["Wikipedia: Niederhoffer", "https://en.wikipedia.org/wiki/Victor_Niederhoffer"], ["Positioning: เบิร์ท มานิตย์", "https://positioningmag.com/1388015"], ["Sanook: เบิร์ท มานิตย์", "https://www.sanook.com/men/79657/"], ["Thairath Money: เบิร์ท มานิตย์", "https://www.thairath.co.th/money/personal_finance/wealth_management/2393870"], ["Siam Blockchain: เบียร์ วนนท์", "https://siamblockchain.com/2023/10/27/beer-vanon-office-worker-who-make-100-million-baht-from-trading/"], ["โพสต์ทูเดย์: วนนท์", "https://www.posttoday.com/business/485139"], ["ผู้จัดการ: รักษาเงินยากกว่าหาเงิน", "https://mgronline.com/stockmarket/detail/9580000101338"], ["กรุงเทพธุรกิจ: Daytrade Gaming", "https://www.bangkokbiznews.com/lifestyle/922193"]];
 var G=[["th","เซียนหุ้นไทย"],["v","สาย VI"],["gr","สายเติบโตและคุณภาพ"],["m","มหภาคและเฮดจ์ฟันด์"],["q","สาย Quant และระบบ"],["t","เทรดเดอร์ระดับตำนาน"],["ac","Activist และสถานการณ์พิเศษ"],["pa","Passive และจัดสรรสินทรัพย์"],["x","บทเรียนจากความพังครั้งใหญ่"]];
 var $=function(i){return document.getElementById(i)};
 function ph(p){return p.img?'<img class="ph" src="'+p.img+'" alt="'+p.n+'">':'<span class="ph" aria-hidden="true">'+p.ini+'</span>'}
@@ -4181,13 +4361,17 @@ function sec(t,c,body){return '<section class="box" style="--c:'+c+'"><h3>'+t+'<
 function tl(a){return '<ol class="tl">'+a.map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("")+'</ol>'}
 function stories(a){return a.map(function(x){return '<div class="st"><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>'}).join("")}
 function list(a){return '<ul>'+a.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'}
+var HUE={th:8,v:212,gr:150,m:262,q:188,t:32,ac:340,pa:96,x:0};
+function cv(p){var n=0;for(var i=0;i<p.id.length;i++)n=(n*31+p.id.charCodeAt(i))%997;var h=HUE[p.g]+n%34-17,g=G.filter(function(x){return x[0]===p.g})[0][1];
+  return '<span class="cv" style="--h:'+h+';--h2:'+(h+40+n%50)+'"><small>'+g+'</small><b>'+p.ini+'</b>'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'')+'</span>'}
+function side(tag,title,c,items){var k=0;return '<section class="side" style="--c:'+c+'"><h3><i>'+tag+'</i>'+title+'</h3><ol class="trk">'+items.map(function(x){k++;return '<li><em>'+k+'</em><div>'+(x[0]?'<h4>'+x[0]+'</h4>':'')+'<p>'+x[1]+'</p></div></li>'}).join("")+'</ol></section>'}
 var cur="";
 function has(g){return P.filter(function(p){return p.g===g})}
 function chips(){$("cats").innerHTML=G.filter(function(g){return has(g[0]).length}).map(function(g){return '<button type="button" class="cat" data-g="'+g[0]+'" aria-pressed="'+(g[0]===cur)+'">'+g[1]+' <i>'+has(g[0]).length+'</i></button>'}).join("")}
 function grid(){
   var q=$("q").value.trim().toLowerCase();
   var a=q?P.filter(function(p){return p.n.toLowerCase().indexOf(q)>=0}):has(cur);
-  $("list").innerHTML=a.length?a.map(function(p){return '<button type="button" class="pk" data-id="'+p.id+'">'+ph(p)+'<span>'+p.n+'</span></button>'}).join(""):'<p>ไม่เจอชื่อนี้ ลองพิมพ์สั้นลง</p>';
+  $("list").innerHTML=a.length?a.map(function(p){return '<button type="button" class="pk al" data-id="'+p.id+'">'+cv(p)+'<span class="t">'+p.n+'</span><span class="m">'+(p.win.length+p.fail.length)+' แทร็ก</span></button>'}).join(""):'<p>ไม่เจอชื่อนี้ ลองพิมพ์สั้นลง</p>';
   mark();
 }
 var sel="";
@@ -4198,8 +4382,10 @@ $("cats").addEventListener("click",function(e){var b=e.target.closest("[data-g]"
 function show(id,go){
   var p=P.filter(function(x){return x.id===id})[0]||P[0];
   sel=p.id;if(cur!==p.g&&!$("q").value){cur=p.g;chips();grid()}mark();
-  $("one").innerHTML='<div class="big" id="top">'+ph(p)+'<div><h2>'+p.n+'</h2><p>'+p.sub+'</p></div></div>'+
-    sec("🧭 เส้นทาง","var(--accent)",tl(p.tl))+(p.win.length?sec(p.g==="x"?"📈 ช่วงรุ่ง":"🏆 ตัวที่สร้างชื่อ","var(--new)",stories(p.win)):"")+(p.fail.length?sec("💥 ตัวที่ทำพัง และที่พลาด","var(--out)",stories(p.fail)):"")+sec("📌 บทเรียน","var(--gold)",list(p.les));
+  var n=0,h=HUE[p.g],letters=["A","B","C","D"];
+  function sd(t,c,items){return items.length?side("หน้า "+letters[n++],t,c,items):""}
+  $("one").innerHTML='<div class="sleeve" id="top" style="--h:'+h+'"><div class="art"><span class="disc" aria-hidden="true"></span>'+cv(p)+'</div><div class="inf"><h2>'+p.n+'</h2><p>'+p.sub+'</p><p class="n">'+(p.win.length+p.fail.length)+' แทร็ก · '+p.les.length+' บทเรียน</p></div></div>'+
+    sd("เส้นทาง","var(--accent)",p.tl)+sd(p.g==="x"?"ช่วงรุ่ง":"ตัวที่สร้างชื่อ","var(--new)",p.win)+sd("ตัวที่ทำพัง และที่พลาด","var(--out)",p.fail)+sd("บทเรียน","var(--down)",p.les.map(function(t){return ["",t]}));
   if(go)$("top").scrollIntoView({behavior:"smooth"});
 }
 $("pick").addEventListener("click",function(e){var b=e.target.closest("[data-id]");if(!b)return;var id=b.getAttribute("data-id");history.replaceState(null,"","#"+id);show(id,true)});
