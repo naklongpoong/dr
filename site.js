@@ -606,12 +606,49 @@ document.addEventListener("click", function (e) {
       return d;
     });
   }
+  // การ์ดอวยพรปีใหม่ 2027: เด้ง 1–7 ม.ค. 2027 (เวลาไทย) วันละครั้งต่อเครื่อง ดูตัวอย่างด้วย ?ny=1 หมดช่วงแล้วหายเอง
+  var NY_SEEN = "nlp_ny2027_seen", NY_FROM = Date.parse("2027-01-01T00:00:00+07:00"), NY_TO = Date.parse("2027-01-08T00:00:00+07:00");
+  function showNY() {
+    var test = /[?&]ny=1\b/.test(location.search), now = Date.now(), day = bkkDay();
+    if (!test && (now < NY_FROM || now >= NY_TO)) return false;
+    try { if (!test && localStorage.getItem(NY_SEEN) === day) return false; } catch (e) {}
+    var b = build(), pig = document.querySelector(".brand img, .logo"), fx = "", col = ["#f5b301", "#ff6b81", "#5ec8ff", "#7be08f", "#fff"];
+    for (var i = 0; i < 36; i++) fx += '<i style="left:' + ((i * 37) % 100) + "%;background:" + col[i % 5] + ";animation-delay:-" + ((i * 0.41) % 5).toFixed(2) + "s;animation-duration:" + (4 + (i % 4)) + 's"></i>';
+    if (!document.getElementById("nlpNyCss")) {
+      var st = document.createElement("style"); st.id = "nlpNyCss";
+      st.textContent = "#nlpPu .pu.ny{position:relative;background:radial-gradient(circle at 50% 0,#2b4592,#0f1e46 55%,#08112b);color:#fff;border:2px solid #f5b301;border-radius:22px;text-align:center}" +
+        "#nlpPu .nyfx{position:absolute;inset:0;overflow:hidden;pointer-events:none}#nlpPu .nyfx i{position:absolute;top:-12px;width:6px;height:11px;border-radius:2px;opacity:.5;animation:nyfall linear infinite}@keyframes nyfall{to{transform:translateY(92vh) rotate(540deg)}}" +
+        "#nlpPu .nym{position:relative;overflow:auto;padding:18px 22px 8px;text-shadow:0 1px 6px rgba(0,0,0,.6)}#nlpPu .nym img{display:block;width:96px;height:auto;margin:0 auto 4px}#nlpPu .nyp{font-size:3.2rem;line-height:1.2}" +
+        "#nlpPu .ny h2{font-size:1.15rem;color:#fff}#nlpPu .nyy{display:block;font-size:3.6rem;font-weight:800;line-height:1.05;letter-spacing:.04em;color:#ffd54a;margin-bottom:8px}#nlpPu .nym p{text-wrap:balance;margin:.65em 0;font-size:.98rem;line-height:1.75}" +
+        "#nlpPu .ny .pua{position:relative;justify-content:center;border-top:0;padding-top:6px;padding-bottom:18px}#nlpPu .ny .pua button{padding:9px 44px}" +
+        "@media (prefers-reduced-motion:reduce){#nlpPu .nyfx{display:none}}";
+      document.head.appendChild(st);
+    }
+    preview = true; curVer = null; curKind = "";
+    b.innerHTML = '<div class="pu ny" tabindex="-1"><div class="nyfx" aria-hidden="true">' + fx + '</div><div class="nym">' +
+      (pig ? '<img src="' + pig.src + '" alt="">' : '<div class="nyp">🐷</div>') +
+      '<h2 id="nlpPuT">🎉 Happy New Year<span class="nyy">2027</span></h2>' +
+      "<p>ขอให้ปีนี้เป็นปีแห่งโอกาสและความสำเร็จของนักลงทุนทุกคน ขอให้พอร์ตเติบโต</p>" +
+      "<p>ไม่ว่าปีที่ผ่านมาจะกำไรหรือขาดทุน ขอให้ทุกบทเรียนกลายเป็นต้นทุนแห่งความสำเร็จในอนาคต</p>" +
+      "<p>ขอให้ทุกคนสุขภาพแข็งแรง มีความสุข และมั่งคั่งไปด้วยกันนะครับ 🐷💰</p></div>" +
+      '<div class="pua"><button type="button" class="pur" data-pu="close">ขอให้พอร์ตเขียว</button></div></div>';
+    try { if (!test) localStorage.setItem(NY_SEEN, day); } catch (e) {}
+    prevFocus = document.activeElement; b.hidden = false; document.documentElement.style.overflow = "hidden";
+    b.querySelector(".pur").focus();
+    return true;
+  }
   document.addEventListener("DOMContentLoaded", function () {
     if (window.NLP_NO_GATE || !window.NLP || !NLP.ready) return;
     NLP.ready.then(function (N) {
+      var ny = showNY();   // ถ้าการ์ดปีใหม่เด้งแล้ว การ์ดอื่นรอรอบเปิดหน้าถัดไป
       var a = getDocCached(N, "popup", "popup", norm).catch(function () { return null; });   // อ่านไม่ได้ (เช่น ยังไม่ได้วางกฎใหม่) ก็แค่ไม่เด้ง ไม่กระทบหน้าอื่น
       var w = getDocCached(N, "popupWk", "popupWeekly", normWk).catch(function () { return null; });
       return Promise.all([a, w]).then(function (r) {
+        if (ny) {   // เก็บไว้ให้กดเปิดจากปุ่มบนเมนูได้
+          if (r[0] && r[0].on && (!r[0].until || Date.now() <= r[0].until) && (r[0].events || r[0].body)) last = r[0];
+          if (r[1] && r[1].on && (!r[1].until || Date.now() <= r[1].until) && (r[1].images.length || r[1].body)) lastWk = r[1];
+          window.nlpPopupBtn(); return;
+        }
         var shown = pick(r[0]);
         pickWk(r[1]);
         if (show_wk_later && !shown) showWk(show_wk_later);
