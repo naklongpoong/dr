@@ -201,7 +201,7 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 .shelf{position:relative;display:flex;gap:calc(var(--s)*.42);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px calc(50% - var(--s)/2) 18px;scrollbar-width:none}
 .shelf::-webkit-scrollbar{display:none}
 .rec{all:unset;cursor:pointer;flex:none;width:var(--s);scroll-snap-align:center;text-align:center;box-sizing:border-box;color:#fff}
-.rec .jk{display:block;position:relative;width:var(--s);height:var(--s);transform:scale(.82);transition:transform .35s}
+.rec .jk{display:block;position:relative;width:var(--s);height:var(--s);transform:perspective(900px) rotateY(var(--ry,0deg)) scale(.82);transition:transform .35s}
 .rec[aria-pressed="true"] .jk{transform:translateX(-20%)}
 .rec:focus-visible .cv{outline:3px solid var(--gold);outline-offset:3px}
 .cv{display:flex;flex-direction:column;justify-content:space-between;position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:4px;padding:12px;text-align:left;color:#1d1d22;
@@ -232,6 +232,45 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 .trk h4{margin:0 0 4px;font-size:1rem;line-height:1.4}
 .trk p{margin:0;line-height:1.75}
 @media (max-width:560px){.nav2{display:none}.side{padding:4px 12px 8px}.trk li{grid-template-columns:24px 1fr}}
+/* ปกที่มีรูป: ชื่อทับบนรูป */
+.cv.pic img{z-index:0}
+.cv.pic b{display:none}
+.cv.pic small,.cv.pic span{position:relative;z-index:1;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+.cv.pic span{margin:auto -12px -12px;padding:34px 12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+/* เครื่องเล่น */
+.disc i{position:absolute;inset:33%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h),55%,38%);color:#fff;font-style:normal;font-weight:700;font-size:calc(var(--s)*.08);z-index:1}
+.disc i img,.vin i img{width:100%;height:100%;object-fit:cover}
+.deck{position:relative;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;align-items:center;padding:20px 24px 22px;color:#fff;background:linear-gradient(180deg,#23232a,#121216);border-top:4px solid hsl(var(--h),62%,50%)}
+.tt{position:relative;width:200px;height:190px}
+.vin{position:absolute;left:0;top:5px;width:180px;height:180px;border-radius:50%;border:0;padding:0;cursor:pointer;background:repeating-radial-gradient(circle,#0b0b0d 0 2px,#1d1d22 2px 3px);box-shadow:0 10px 24px rgba(0,0,0,.6);animation:spin 3s linear infinite;animation-play-state:paused}
+.vin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 30deg,rgba(255,255,255,.14) 50deg,transparent 75deg 205deg,rgba(255,255,255,.1) 230deg,transparent 260deg)}
+.vin i{position:absolute;inset:27%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h),55%,38%);color:#fff;font:700 1.5rem/1 inherit;font-style:normal;z-index:1}
+.vin u{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#ddd;z-index:2}
+.arm{position:absolute;right:8px;top:4px;width:7px;height:118px;border-radius:6px;background:linear-gradient(90deg,#f2f2f4,#8e8e96);transform-origin:50% 8px;transform:rotate(-8deg);transition:transform .7s;z-index:3;pointer-events:none}
+.arm::before{content:"";position:absolute;left:-9px;top:-5px;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle,#eee,#77777e)}
+.arm::after{content:"";position:absolute;left:-4px;bottom:-10px;width:15px;height:24px;border-radius:3px;background:hsl(var(--h),62%,50%)}
+.deck.on .vin{animation-play-state:running}
+.deck.on .arm{transform:rotate(28deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck h2{margin:0;font-size:clamp(1.3rem,4.5vw,1.9rem);line-height:1.3}
+.deck p{margin:4px 0 0;font-size:.9rem;color:#c9c9d2}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-right:8px}
+.eq b{width:4px;height:4px;border-radius:2px;background:hsl(var(--h),70%,60%)}
+.deck.on .eq b{animation:eq .8s ease-in-out infinite alternate}
+.deck.on .eq b:nth-child(2){animation-delay:.3s}.deck.on .eq b:nth-child(3){animation-delay:.55s}.deck.on .eq b:nth-child(4){animation-delay:.15s}
+@keyframes eq{to{height:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.ctl button,.trks button{font:inherit;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.ctl button{min-width:46px;height:46px;border-radius:999px;font-size:1.05rem;padding:0 12px}
+.ctl .pl{width:56px;height:56px;border:0;background:hsl(var(--h),62%,48%);font-size:1.2rem}
+.trks{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.trks button{display:flex;gap:10px;align-items:center;text-align:left;border-radius:12px;padding:10px 12px;line-height:1.35;font-size:.9rem}
+.trks button em{font-style:normal;font-weight:700;color:hsl(var(--h),75%,68%)}
+.trks button small{margin-left:auto;color:#a9a9b4;white-space:nowrap}
+@media (hover:hover){.ctl button:hover,.trks button:hover{border-color:var(--gold)}.rec:hover .jk{filter:brightness(1.07)}.rec[aria-pressed="true"]:hover .disc{transform:translateX(54%) rotate(200deg)}}
+.side{scroll-margin-top:12px}
+@media (max-width:560px){.deck{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px 14px}.ctl{justify-content:center}.trks{justify-self:stretch;grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.vin,.eq b{animation:none!important}}
 </style>
 </head>
 <body>
@@ -315,7 +354,7 @@ var P=[
    "จดผลเทรดทุกสัปดาห์หรือทุกเดือน แล้วหาว่าได้หรือเสียเพราะอะไร",
    "เริ่มจากทำเป็นรายได้เสริมก่อน อย่าเพิ่งหวังเป็นรายได้หลัก"
   ],
-  "img": ""
+  "img": "legends/bert.jpg"
  },
  {
   "id": "beer",
@@ -393,7 +432,7 @@ var P=[
    "อย่าเทรดเกินตัว มี 1 ล้านแต่เทรด 5 ล้านคืออันตราย",
    "ใช้เครื่องมือน้อยตัว แต่ต้องอธิบายได้ว่าทำไมมันออกมาแบบนั้น"
   ],
-  "img": ""
+  "img": "legends/beer.jpg"
  },
  {
   "id": "buf",
@@ -1248,7 +1287,8 @@ var P=[
    "หุ้นสภาพคล่องต่ำ ตอนซื้อง่ายกว่าตอนขายมาก",
    "จะแนะนำหุ้นให้ใคร ต้องคิดว่าถ้าพลาด คนที่ตามจะเจ็บไปด้วย",
    "ตลาดแย่ที่สุดคือช่วงที่ของถูกที่สุด คนที่ยังมีเงินและทำการบ้านไว้คือคนที่ได้เปรียบ"
-  ]
+  ],
+  "img": "legends/tiwa.jpg"
  },
  {
   "id": "yak",
@@ -5956,15 +5996,16 @@ function list(a){return '<ul>'+a.map(function(x){return "<li>"+x+"</li>"}).join(
 var HUE={th:8,v:212,gr:150,m:262,q:188,t:32,ac:340,pa:96,x:0};
 function hue(p){var n=0;for(var i=0;i<p.id.length;i++)n=(n*31+p.id.charCodeAt(i))%997;return HUE[p.g]+n%34-17}
 function cv(p){var g=G.filter(function(x){return x[0]===p.g})[0][1];
-  return '<span class="cv"><small>'+g+'</small><b>'+p.ini+'</b><span>'+p.n+'</span>'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'')+'</span>'}
-function side(title,c,items){var k=0;return '<section class="side" style="--c:'+c+'"><h3>'+title+'</h3><ol class="trk">'+items.map(function(x){k++;return '<li><em>'+k+'</em><div>'+(x[0]?'<h4>'+x[0]+'</h4>':'')+'<p>'+x[1]+'</p></div></li>'}).join("")+'</ol></section>'}
+  return '<span class="cv'+(p.img?' pic':'')+'"><small>'+g+'</small><b>'+p.ini+'</b><span>'+p.n+'</span>'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'')+'</span>'}
+function face(p){return p.img?'<img src="'+p.img+'" alt="">':p.ini}
+function side(title,c,items,n){var k=0;return '<section class="side" id="s'+n+'" style="--c:'+c+'"><h3>'+title+'</h3><ol class="trk">'+items.map(function(x){k++;return '<li><em>'+k+'</em><div>'+(x[0]?'<h4>'+x[0]+'</h4>':'')+'<p>'+x[1]+'</p></div></li>'}).join("")+'</ol></section>'}
 var cur="";
 function has(g){return P.filter(function(p){return p.g===g})}
 function chips(){$("cats").innerHTML=G.filter(function(g){return has(g[0]).length}).map(function(g){return '<button type="button" class="cat" data-g="'+g[0]+'" aria-pressed="'+(g[0]===cur)+'">'+g[1]+' <i>'+has(g[0]).length+'</i></button>'}).join("")}
 function grid(){
   var q=$("q").value.trim().toLowerCase();
   var a=q?P.filter(function(p){return p.n.toLowerCase().indexOf(q)>=0}):has(cur);
-  $("list").innerHTML=a.length?a.map(function(p){return '<button type="button" class="rec" data-id="'+p.id+'" style="--h:'+hue(p)+'" aria-label="'+p.n+'"><span class="jk"><span class="disc" aria-hidden="true"></span>'+cv(p)+'</span></button>'}).join(""):'<p style="color:#fff">ไม่เจอชื่อนี้ ลองพิมพ์สั้นลง</p>';
+  $("list").innerHTML=a.length?a.map(function(p){return '<button type="button" class="rec" data-id="'+p.id+'" style="--h:'+hue(p)+'" aria-label="'+p.n+'"><span class="jk"><span class="disc" aria-hidden="true"><i>'+face(p)+'</i></span>'+cv(p)+'</span></button>'}).join(""):'<p style="color:#fff">ไม่เจอชื่อนี้ ลองพิมพ์สั้นลง</p>';
   mark();
 }
 var sel="",lock=0,timer=0;
@@ -5972,29 +6013,40 @@ function recs(){return [].slice.call(document.querySelectorAll(".rec"))}
 function mark(){recs().forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-id")===sel)})}
 function center(smooth){var b=recs().filter(function(x){return x.getAttribute("data-id")===sel})[0];if(!b)return;var sh=$("list");lock=Date.now()+700;
   sh.scrollTo({left:b.offsetLeft-(sh.clientWidth-b.offsetWidth)/2,behavior:smooth?"smooth":"auto"})}
-$("pick").innerHTML='<input id="q" type="search" placeholder="พิมพ์ชื่อคนที่อยากอ่าน" aria-label="ค้นหาชื่อ"><div id="cats" class="cats"></div><div class="crate"><button type="button" class="nav2 pv" data-d="-1" aria-label="แผ่นก่อนหน้า">‹</button><button type="button" class="nav2 nx" data-d="1" aria-label="แผ่นถัดไป">›</button><div id="list" class="shelf"></div><div id="now" class="now" aria-live="polite"></div></div>';
+$("pick").innerHTML='<input id="q" type="search" placeholder="พิมพ์ชื่อคนที่อยากอ่าน" aria-label="ค้นหาชื่อ"><div id="cats" class="cats"></div><div class="crate"><button type="button" class="nav2 pv" data-d="-1" aria-label="แผ่นก่อนหน้า">‹</button><button type="button" class="nav2 nx" data-d="1" aria-label="แผ่นถัดไป">›</button><div id="list" class="shelf"></div><div id="now" class="deck" aria-live="polite"></div></div>';
 function show(id){
   var p=P.filter(function(x){return x.id===id})[0]||P[0];
   sel=p.id;if(cur!==p.g&&!$("q").value){cur=p.g;chips();grid()}mark();
-  function sd(t,c,items){return items.length?side(t,c,items):""}
-  $("now").innerHTML='<h2>'+p.n+'</h2><p>'+p.sub+'</p><p class="n">'+(p.win.length+p.fail.length)+' แทร็ก · '+p.les.length+' บทเรียน</p>';
-  $("one").innerHTML=sd("เส้นทาง","var(--accent)",p.tl)+sd(p.g==="x"?"ช่วงรุ่ง":"ตัวที่สร้างชื่อ","var(--new)",p.win)+sd("ตัวที่ทำพัง และที่พลาด","var(--out)",p.fail)+sd("บทเรียน","var(--down)",p.les.map(function(t){return ["",t]}));
+  var secs=[["เส้นทาง","var(--accent)",p.tl],[p.g==="x"?"ช่วงรุ่ง":"ตัวที่สร้างชื่อ","var(--new)",p.win],["ตัวที่ทำพัง และที่พลาด","var(--out)",p.fail],["บทเรียน","var(--down)",p.les.map(function(t){return ["",t]})]].filter(function(x){return x[2].length});
+  $("now").style.setProperty("--h",hue(p));
+  $("now").innerHTML='<div class="tt"><button type="button" class="vin" data-a="play" aria-label="เล่นหรือหยุดแผ่น"><i>'+face(p)+'</i><u></u></button><span class="arm" aria-hidden="true"></span></div>'
+    +'<div><h2><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>'+p.n+'</h2><p>'+p.sub+'</p><div class="ctl"><button type="button" data-d="-1" aria-label="แผ่นก่อนหน้า">⏮</button><button type="button" class="pl" data-a="play"></button><button type="button" data-d="1" aria-label="แผ่นถัดไป">⏭</button><button type="button" data-a="mix">🔀 สุ่มแผ่น</button></div></div>'
+    +'<div class="trks">'+secs.map(function(x,n){return '<button type="button" data-t="'+n+'"><em>'+(n+1)+'</em>'+x[0]+'<small>'+x[2].length+' ข้อ</small></button>'}).join("")+'</div>';
+  spin(playing);
+  $("one").innerHTML=secs.map(function(x,n){return side(x[0],x[1],x[2],n)}).join("");
 }
+var playing=true;
+function spin(v){playing=v;var d=$("now");d.classList.toggle("on",v);var b=d.querySelector(".pl");if(b){b.textContent=v?"⏸":"▶";b.setAttribute("aria-label",v?"หยุดแผ่น":"เล่นแผ่น")}}
+function tilt(){var sh=$("list"),m=sh.scrollLeft+sh.clientWidth/2;recs().forEach(function(b){var k=Math.max(-1,Math.min(1,(b.offsetLeft+b.offsetWidth/2-m)/(b.offsetWidth*1.4)));b.style.setProperty("--ry",(-34*k)+"deg")})}
 function choose(id){history.replaceState(null,"","#"+id);show(id)}
-function fresh(){grid();var r=recs();if(!r.length)return;if(!r.some(function(b){return b.getAttribute("data-id")===sel}))choose(r[0].getAttribute("data-id"));center(false)}
+function fresh(){grid();var r=recs();if(!r.length)return;if(!r.some(function(b){return b.getAttribute("data-id")===sel}))choose(r[0].getAttribute("data-id"));center(false);tilt()}
 $("q").addEventListener("input",function(){if(!this.value.trim()){var p=P.filter(function(x){return x.id===sel})[0];if(p){cur=p.g;chips()}}fresh()});
 $("cats").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;cur=b.getAttribute("data-g");$("q").value="";chips();fresh()});
 $("pick").addEventListener("click",function(e){
+  var a=e.target.closest("[data-a]"),t=e.target.closest("[data-t]");
+  if(a&&a.getAttribute("data-a")==="play"){spin(!playing);return}
+  if(a){var m=recs().filter(function(b){return b.getAttribute("data-id")!==sel});if(!$("q").value){var all=P.filter(function(p){return p.id!==sel}),p=all[Math.floor(Math.random()*all.length)];playing=true;choose(p.id)}else if(m.length){playing=true;choose(m[Math.floor(Math.random()*m.length)].getAttribute("data-id"))}center(false);tilt();return}
+  if(t){var el=$("s"+t.getAttribute("data-t"));if(el)el.scrollIntoView({behavior:"smooth"});return}
   var d=e.target.closest("[data-d]");
   if(d){var r=recs(),i=r.map(function(b){return b.getAttribute("data-id")}).indexOf(sel),n=r[i+Number(d.getAttribute("data-d"))];if(n){choose(n.getAttribute("data-id"));center(true)}return}
   var b=e.target.closest(".rec");if(b){choose(b.getAttribute("data-id"));center(true)}});
-$("list").addEventListener("scroll",function(){clearTimeout(timer);timer=setTimeout(function(){
+$("list").addEventListener("scroll",function(){requestAnimationFrame(tilt);clearTimeout(timer);timer=setTimeout(function(){
   if(Date.now()<lock)return;var sh=$("list"),m=sh.scrollLeft+sh.clientWidth/2,best=null,dist=1e9;
   recs().forEach(function(b){var x=Math.abs(b.offsetLeft+b.offsetWidth/2-m);if(x<dist){dist=x;best=b}});
   if(best&&best.getAttribute("data-id")!==sel)choose(best.getAttribute("data-id"))},140)},{passive:true});
-show(location.hash.slice(1));center(false);
-window.addEventListener("load",function(){center(false)});
-window.addEventListener("resize",function(){center(false)});
+show(location.hash.slice(1));center(false);tilt();
+window.addEventListener("load",function(){center(false);tilt()});
+window.addEventListener("resize",function(){center(false);tilt()});
 if(window.buildNav)buildNav("legends");
 })();
 </script>
