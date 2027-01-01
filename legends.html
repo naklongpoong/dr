@@ -177,7 +177,6 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
 .pk{font:inherit;display:flex;gap:9px;align-items:center;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 10px;line-height:1.25;font-size:.88rem}
 .pk[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);font-weight:700}
 .ph{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--navy);color:#ffd45e;font-weight:700;font-size:.85rem;object-fit:cover}
@@ -197,38 +196,42 @@ h1{font-size:clamp(1.55rem,4.6vw,2.2rem);font-weight:700;line-height:1.2;margin:
 .cat[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);font-weight:700}
 .src{margin-top:24px;color:var(--muted);font-size:.8rem;line-height:1.9}
 
-/* อัลบั้ม */
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:14px}
-.pk.al{all:unset;cursor:pointer;display:block;min-width:0;box-sizing:border-box}
-.pk.al:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
-.cv{display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;aspect-ratio:1;border-radius:12px;padding:10px 12px;color:#fff;
- background:radial-gradient(circle at 80% 18%,hsla(var(--h2),95%,68%,.95),transparent 46%),linear-gradient(145deg,hsl(var(--h),70%,42%),hsl(var(--h2),62%,14%));box-shadow:0 10px 22px -10px rgba(5,10,30,.6);transition:transform .2s,box-shadow .2s}
-.cv::before{content:"";position:absolute;width:130%;aspect-ratio:1;right:-55%;bottom:-60%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.16) 0 1px,transparent 1px 9px)}
-.cv>*{position:relative}
-.cv small{font-size:.68rem;font-weight:600;letter-spacing:.04em;opacity:.85;line-height:1.3}
-.cv b{font-size:2.6rem;line-height:1.1;font-weight:700;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+/* ชั้นแผ่นเสียง: เลื่อนเลือกแผ่น */
+.crate{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#b9b9bd,#8d8d92);box-shadow:var(--shadow);--s:min(230px,56vw)}
+.shelf{position:relative;display:flex;gap:calc(var(--s)*.42);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px calc(50% - var(--s)/2) 18px;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.rec{all:unset;cursor:pointer;flex:none;width:var(--s);scroll-snap-align:center;text-align:center;box-sizing:border-box;color:#fff}
+.rec .jk{display:block;position:relative;width:var(--s);height:var(--s);transform:scale(.82);transition:transform .35s}
+.rec[aria-pressed="true"] .jk{transform:translateX(-20%)}
+.rec:focus-visible .cv{outline:3px solid var(--gold);outline-offset:3px}
+.cv{display:flex;flex-direction:column;justify-content:space-between;position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:4px;padding:12px;text-align:left;color:#1d1d22;
+ background:linear-gradient(115deg,rgba(255,255,255,.55),transparent 40%),repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 3px),#ece9e2;box-shadow:0 14px 28px -10px rgba(0,0,0,.6)}
+.cv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:hsl(var(--h),62%,46%)}
+.cv small{font-size:.68rem;font-weight:700;letter-spacing:.06em;color:#6c6b70;line-height:1.3}
+.cv b{align-self:center;font-size:calc(var(--s)*.3);line-height:1.1;color:hsl(var(--h),55%,34%)}
+.cv span{font-size:.78rem;font-weight:700;line-height:1.35;padding-bottom:6px}
 .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.al .t{display:block;margin-top:8px;font-weight:700;font-size:.92rem;line-height:1.35;color:var(--ink)}
-.al .m{display:block;color:var(--muted);font-size:.76rem}
-.al[aria-pressed="true"] .cv{box-shadow:0 0 0 3px var(--gold),0 12px 26px -10px rgba(245,179,1,.7)}
-@media (hover:hover){.al:hover .cv{transform:translateY(-4px)}}
-.sleeve{margin-top:28px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;padding:24px;border-radius:20px;color:#fff;background:linear-gradient(160deg,hsl(var(--h),55%,30%),#0b1023 85%);scroll-margin-top:12px}
-.art{position:relative;width:200px;flex:none;margin-right:64px}
-.art .cv{z-index:1}
-.disc{position:absolute;top:4%;left:36%;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b1023 0 3%,hsl(var(--h),75%,55%) 3% 17%,transparent 17%),repeating-radial-gradient(circle,#111 0 2px,#262626 2px 4px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.sleeve .inf{flex:1 1 240px;min-width:0}
-.sleeve h2{margin:0 0 6px;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.2}
-.sleeve p{margin:0;opacity:.85;font-size:.92rem}
-.sleeve .n{margin-top:10px;font-size:.8rem;font-weight:700;color:#ffd45e}
+.disc{position:absolute;top:3%;left:3%;width:94%;height:94%;border-radius:50%;transition:transform .55s cubic-bezier(.2,.8,.3,1);
+ background:radial-gradient(circle,#55555a 0 1.6%,#f4f3ef 1.6% 17%,transparent 17.3%),repeating-radial-gradient(circle,transparent 0 3px,rgba(0,0,0,.05) 3px 4px),
+ radial-gradient(ellipse 30% 12% at 28% 30%,rgba(50,50,56,.65),transparent 70%),radial-gradient(ellipse 10% 34% at 74% 62%,rgba(50,50,56,.55),transparent 70%),radial-gradient(ellipse 36% 9% at 55% 82%,hsla(var(--h),55%,40%,.6),transparent 70%),
+ conic-gradient(from 20deg,#e9e8e4,#c9c8c6,#efeeea,#d6d4d0,#f2f1ee,#bdbcbb,#e9e8e4);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.disc::after{content:"";position:absolute;left:39%;top:39%;width:22%;height:22%;border-radius:50%;border-top:6px solid hsl(var(--h),62%,46%);box-sizing:border-box}
+.rec[aria-pressed="true"] .disc{transform:translateX(48%) rotate(150deg)}
+.nav2{position:absolute;top:calc(30px + var(--s)/2 - 20px);z-index:3;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.92);color:#1d1d22;font-size:1.4rem;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.nav2.pv{left:10px}.nav2.nx{right:10px}
+.now{text-align:center;color:#fff;padding:0 16px 20px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.now h2{margin:0;font-size:clamp(1.35rem,5vw,2rem);line-height:1.25}
+.now p{margin:4px auto 0;max-width:62ch;font-size:.9rem}
+.now .n{margin-top:6px;font-size:.78rem;font-weight:700;letter-spacing:.05em}
+#one{scroll-margin-top:12px}
 .side{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 18px 10px;box-shadow:var(--shadow)}
-.side h3{display:flex;gap:10px;align-items:center;margin:12px 0 4px;font-size:1.08rem}
-.side h3 i{font-style:normal;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;background:var(--c)}
+.side h3{margin:12px 0 4px;font-size:1.08rem;padding-left:12px;border-left:5px solid var(--c);line-height:1.35}
 .trk{list-style:none;margin:0;padding:0}
 .trk li{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
 .trk li>em{font-style:normal;font-weight:700;font-size:1.05rem;color:var(--c);text-align:center}
 .trk h4{margin:0 0 4px;font-size:1rem;line-height:1.4}
 .trk p{margin:0;line-height:1.75}
-@media (max-width:560px){.pick{grid-template-columns:repeat(2,1fr)}.art{width:170px;margin:0 auto;left:-28px}.sleeve{padding:18px}.side{padding:4px 12px 8px}.trk li{grid-template-columns:24px 1fr}}
+@media (max-width:560px){.nav2{display:none}.side{padding:4px 12px 8px}.trk li{grid-template-columns:24px 1fr}}
 </style>
 </head>
 <body>
@@ -1153,6 +1156,99 @@ var P=[
    "ความรู้ วินัย ความอดทน และโชค"
   ],
   "img": ""
+ },
+ {
+  "id": "tiwa",
+  "g": "th",
+  "ini": "มี่",
+  "n": "พี่มี่ ทิวา ชินธาดาพงศ์",
+  "sub": "จบ ม.3 เคยขี่วินมอเตอร์ไซค์ เคยเหลือเงินติดตัว 100 บาท ก่อนเป็นนักลงทุน VI ที่พอร์ตแตะหลักร้อยล้าน",
+  "tl": [
+   [
+    "วัยเรียน",
+    "จบ ม.3 จากโรงเรียนพร้อมพรรณวิทยา ย่านประชาสงเคราะห์ แล้วออกมาหาเงินเอง"
+   ],
+   [
+    "ช่วงดิ้นรน",
+    "ทำมาแล้วหลายอย่าง ทั้งขี่วินมอเตอร์ไซค์และขายของสารพัด เคยแทงบอลจนหมดตัว ช่วงแย่ที่สุดเหลือเงินอยู่ 100 บาท"
+   ],
+   [
+    "เริ่มใหม่",
+    "ยืมเงินญาติหลักหมื่นบาทมาทำธุรกิจระบายสีตุ๊กตาปูนปลาสเตอร์"
+   ],
+   [
+    "ราว 9 ปี",
+    "ต่อยอดเป็นร้านเกมอินเทอร์เน็ต ขยายได้ 5–6 สาขา ก่อนปิดกิจการโดยมีเงินเก็บหลายล้านบาท"
+   ],
+   [
+    "ราว 2551",
+    "วันหนึ่งไปเดินที่เอสพลานาด รัชดา กับภรรยาและลูกสาววัย 3 ขวบ แล้วได้กลับเข้าตลาดหุ้นแบบไม่ได้ตั้งใจ ทั้งที่เคยเจ็บกับหุ้นจนขยาดมาก่อน"
+   ],
+   [
+    "2551",
+    "ได้แรงบันดาลใจจาก ดร.นิเวศน์ เริ่มด้วยเงิน 500,000 บาท แล้วเติมเป็นหลายล้านภายในไม่กี่เดือน จากนั้นเจอวิกฤตซับไพรม์"
+   ],
+   [
+    "ปลายปี 2551",
+    "ดัชนีเหลือแถว 300–400 จุด แทนที่จะถอย กลับเติมเงินเพิ่มอีก 2–3 ล้านบาท"
+   ],
+   [
+    "หลังวิกฤต",
+    "พอร์ตโตขึ้นจนแตะหลักเก้าตัวเลข หรือหลักร้อยล้านบาท"
+   ],
+   [
+    "26 มี.ค. 2568",
+    "ขึ้นเวทีสัมมนาของ Definit by Finnomena พูดเรื่องมุมมองตลาดหุ้นไทย วิธีเลือกหุ้น และการจัดพอร์ตแบบกระจาย"
+   ],
+   [
+    "มี.ค. 2569",
+    "อยู่ในตำแหน่งนายกสมาคมนักลงทุนประเทศไทย"
+   ]
+  ],
+  "win": [
+   [
+    "HMPRO",
+    "ครั้งหนึ่งยอมขายหุ้นทุกตัวในพอร์ตแบบขาดทุน เพื่อรวมเงินไปซื้อ HMPRO ให้ได้ 1,000,000 หุ้น เป็นการตัดสินใจที่บอกชัดว่า ถ้าเจอตัวที่ดีกว่ามาก ก็ไม่ยึดติดกับต้นทุนของตัวเก่า"
+   ],
+   [
+    "QLT และ HTECH",
+    "เก็บตอนที่ยังถูก QLT ต้นทุนราว 3 บาท ส่วน HTECH ต้นทุน 1.7 บาท ซื้อตอน P/E ต่ำ"
+   ],
+   [
+    "SNC และ PTL",
+    "สองตัวที่ซื้อในช่วงแรกๆ หลังจากเข้าไปหาความรู้ในเว็บ ThaiVI"
+   ],
+   [
+    "พอร์ต 10 ตัว ราวปี 2554",
+    "ถือหุ้น 10 ตัว ตั้งเกณฑ์ว่า ROE ต้องเกิน 15% และราคายังมีช่องขึ้นอีกเกิน 30% ปีนั้นผลตอบแทนตั้งแต่ต้นปีอยู่ราว +60% หนึ่งในชื่อที่พูดถึงคือ JAS"
+   ]
+  ],
+  "fail": [
+   [
+    "แทงบอล",
+    "เสียจนหมดตัว ต้องกลับมาตั้งต้นใหม่ด้วยเงินยืม"
+   ],
+   [
+    "เจ็บกับหุ้นรอบแรก",
+    "ประสบการณ์แย่ๆ กับหุ้นก่อนหน้า ทำให้ระแวงตลาดอยู่นานกว่าจะกล้ากลับเข้าไป"
+   ],
+   [
+    "หุ้นอสังหาฯ ที่ขายไม่ออก",
+    "เคยถือหุ้นอสังหาริมทรัพย์ตัวหนึ่งไว้จำนวนมากที่ต้นทุน 0.30 บาท พอราคาลงก็ขายแทบไม่ได้ เพราะคำเสนอซื้อเสนอขายบางมาก เรื่องยังลามไปถึงเพื่อนที่เคยแนะนำให้ซื้อตาม"
+   ],
+   [
+    "ซับไพรม์ 2551",
+    "เพิ่งใส่เงินหลายล้านเข้าไปก็เจอวิกฤต ขาดทุนหลักล้านบาท"
+   ]
+  ],
+  "les": [
+   "จบวุฒิไหนก็เรียนงบการเงินได้ ต้องยอมนั่งอ่านเองจนเข้าใจ",
+   "ดูงบย้อนหลัง 4–5 ปี โดยเฉพาะงบกำไรขาดทุน แล้วลองคาดการณ์ล่วงหน้า 1–2 ปีแบบนักวิเคราะห์",
+   "เน้นหุ้นที่โตแรง และซื้อในราคาที่ยังเหลือช่องให้ขึ้น",
+   "หุ้นสภาพคล่องต่ำ ตอนซื้อง่ายกว่าตอนขายมาก",
+   "จะแนะนำหุ้นให้ใคร ต้องคิดว่าถ้าพลาด คนที่ตามจะเจ็บไปด้วย",
+   "ตลาดแย่ที่สุดคือช่วงที่ของถูกที่สุด คนที่ยังมีเงินและทำการบ้านไว้คือคนที่ได้เปรียบ"
+  ]
  },
  {
   "id": "yak",
@@ -5504,34 +5600,47 @@ function tl(a){return '<ol class="tl">'+a.map(function(x){return '<li><b>'+x[0]+
 function stories(a){return a.map(function(x){return '<div class="st"><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>'}).join("")}
 function list(a){return '<ul>'+a.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'}
 var HUE={th:8,v:212,gr:150,m:262,q:188,t:32,ac:340,pa:96,x:0};
-function cv(p){var n=0;for(var i=0;i<p.id.length;i++)n=(n*31+p.id.charCodeAt(i))%997;var h=HUE[p.g]+n%34-17,g=G.filter(function(x){return x[0]===p.g})[0][1];
-  return '<span class="cv" style="--h:'+h+';--h2:'+(h+40+n%50)+'"><small>'+g+'</small><b>'+p.ini+'</b>'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'')+'</span>'}
-function side(tag,title,c,items){var k=0;return '<section class="side" style="--c:'+c+'"><h3><i>'+tag+'</i>'+title+'</h3><ol class="trk">'+items.map(function(x){k++;return '<li><em>'+k+'</em><div>'+(x[0]?'<h4>'+x[0]+'</h4>':'')+'<p>'+x[1]+'</p></div></li>'}).join("")+'</ol></section>'}
+function hue(p){var n=0;for(var i=0;i<p.id.length;i++)n=(n*31+p.id.charCodeAt(i))%997;return HUE[p.g]+n%34-17}
+function cv(p){var g=G.filter(function(x){return x[0]===p.g})[0][1];
+  return '<span class="cv"><small>'+g+'</small><b>'+p.ini+'</b><span>'+p.n+'</span>'+(p.img?'<img src="'+p.img+'" alt="'+p.n+'">':'')+'</span>'}
+function side(title,c,items){var k=0;return '<section class="side" style="--c:'+c+'"><h3>'+title+'</h3><ol class="trk">'+items.map(function(x){k++;return '<li><em>'+k+'</em><div>'+(x[0]?'<h4>'+x[0]+'</h4>':'')+'<p>'+x[1]+'</p></div></li>'}).join("")+'</ol></section>'}
 var cur="";
 function has(g){return P.filter(function(p){return p.g===g})}
 function chips(){$("cats").innerHTML=G.filter(function(g){return has(g[0]).length}).map(function(g){return '<button type="button" class="cat" data-g="'+g[0]+'" aria-pressed="'+(g[0]===cur)+'">'+g[1]+' <i>'+has(g[0]).length+'</i></button>'}).join("")}
 function grid(){
   var q=$("q").value.trim().toLowerCase();
   var a=q?P.filter(function(p){return p.n.toLowerCase().indexOf(q)>=0}):has(cur);
-  $("list").innerHTML=a.length?a.map(function(p){return '<button type="button" class="pk al" data-id="'+p.id+'">'+cv(p)+'<span class="t">'+p.n+'</span><span class="m">'+(p.win.length+p.fail.length)+' แทร็ก</span></button>'}).join(""):'<p>ไม่เจอชื่อนี้ ลองพิมพ์สั้นลง</p>';
+  $("list").innerHTML=a.length?a.map(function(p){return '<button type="button" class="rec" data-id="'+p.id+'" style="--h:'+hue(p)+'" aria-label="'+p.n+'"><span class="jk"><span class="disc" aria-hidden="true"></span>'+cv(p)+'</span></button>'}).join(""):'<p style="color:#fff">ไม่เจอชื่อนี้ ลองพิมพ์สั้นลง</p>';
   mark();
 }
-var sel="";
-function mark(){[].forEach.call(document.querySelectorAll(".pk"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-id")===sel)})}
-$("pick").innerHTML='<input id="q" type="search" placeholder="พิมพ์ชื่อคนที่อยากอ่าน" aria-label="ค้นหาชื่อ"><div id="cats" class="cats"></div><div id="list" class="pick"></div>';
-$("q").addEventListener("input",grid);
-$("cats").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;cur=b.getAttribute("data-g");$("q").value="";chips();grid()});
-function show(id,go){
+var sel="",lock=0,timer=0;
+function recs(){return [].slice.call(document.querySelectorAll(".rec"))}
+function mark(){recs().forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-id")===sel)})}
+function center(smooth){var b=recs().filter(function(x){return x.getAttribute("data-id")===sel})[0];if(!b)return;var sh=$("list");lock=Date.now()+700;
+  sh.scrollTo({left:b.offsetLeft-(sh.clientWidth-b.offsetWidth)/2,behavior:smooth?"smooth":"auto"})}
+$("pick").innerHTML='<input id="q" type="search" placeholder="พิมพ์ชื่อคนที่อยากอ่าน" aria-label="ค้นหาชื่อ"><div id="cats" class="cats"></div><div class="crate"><button type="button" class="nav2 pv" data-d="-1" aria-label="แผ่นก่อนหน้า">‹</button><button type="button" class="nav2 nx" data-d="1" aria-label="แผ่นถัดไป">›</button><div id="list" class="shelf"></div><div id="now" class="now" aria-live="polite"></div></div>';
+function show(id){
   var p=P.filter(function(x){return x.id===id})[0]||P[0];
   sel=p.id;if(cur!==p.g&&!$("q").value){cur=p.g;chips();grid()}mark();
-  var n=0,h=HUE[p.g],letters=["A","B","C","D"];
-  function sd(t,c,items){return items.length?side("หน้า "+letters[n++],t,c,items):""}
-  $("one").innerHTML='<div class="sleeve" id="top" style="--h:'+h+'"><div class="art"><span class="disc" aria-hidden="true"></span>'+cv(p)+'</div><div class="inf"><h2>'+p.n+'</h2><p>'+p.sub+'</p><p class="n">'+(p.win.length+p.fail.length)+' แทร็ก · '+p.les.length+' บทเรียน</p></div></div>'+
-    sd("เส้นทาง","var(--accent)",p.tl)+sd(p.g==="x"?"ช่วงรุ่ง":"ตัวที่สร้างชื่อ","var(--new)",p.win)+sd("ตัวที่ทำพัง และที่พลาด","var(--out)",p.fail)+sd("บทเรียน","var(--down)",p.les.map(function(t){return ["",t]}));
-  if(go)$("top").scrollIntoView({behavior:"smooth"});
+  function sd(t,c,items){return items.length?side(t,c,items):""}
+  $("now").innerHTML='<h2>'+p.n+'</h2><p>'+p.sub+'</p><p class="n">'+(p.win.length+p.fail.length)+' แทร็ก · '+p.les.length+' บทเรียน</p>';
+  $("one").innerHTML=sd("เส้นทาง","var(--accent)",p.tl)+sd(p.g==="x"?"ช่วงรุ่ง":"ตัวที่สร้างชื่อ","var(--new)",p.win)+sd("ตัวที่ทำพัง และที่พลาด","var(--out)",p.fail)+sd("บทเรียน","var(--down)",p.les.map(function(t){return ["",t]}));
 }
-$("pick").addEventListener("click",function(e){var b=e.target.closest("[data-id]");if(!b)return;var id=b.getAttribute("data-id");history.replaceState(null,"","#"+id);show(id,true)});
-show(location.hash.slice(1),false);
+function choose(id){history.replaceState(null,"","#"+id);show(id)}
+function fresh(){grid();var r=recs();if(!r.length)return;if(!r.some(function(b){return b.getAttribute("data-id")===sel}))choose(r[0].getAttribute("data-id"));center(false)}
+$("q").addEventListener("input",function(){if(!this.value.trim()){var p=P.filter(function(x){return x.id===sel})[0];if(p){cur=p.g;chips()}}fresh()});
+$("cats").addEventListener("click",function(e){var b=e.target.closest("[data-g]");if(!b)return;cur=b.getAttribute("data-g");$("q").value="";chips();fresh()});
+$("pick").addEventListener("click",function(e){
+  var d=e.target.closest("[data-d]");
+  if(d){var r=recs(),i=r.map(function(b){return b.getAttribute("data-id")}).indexOf(sel),n=r[i+Number(d.getAttribute("data-d"))];if(n){choose(n.getAttribute("data-id"));center(true)}return}
+  var b=e.target.closest(".rec");if(b){choose(b.getAttribute("data-id"));center(true)}});
+$("list").addEventListener("scroll",function(){clearTimeout(timer);timer=setTimeout(function(){
+  if(Date.now()<lock)return;var sh=$("list"),m=sh.scrollLeft+sh.clientWidth/2,best=null,dist=1e9;
+  recs().forEach(function(b){var x=Math.abs(b.offsetLeft+b.offsetWidth/2-m);if(x<dist){dist=x;best=b}});
+  if(best&&best.getAttribute("data-id")!==sel)choose(best.getAttribute("data-id"))},140)},{passive:true});
+show(location.hash.slice(1));center(false);
+window.addEventListener("load",function(){center(false)});
+window.addEventListener("resize",function(){center(false)});
 if(window.buildNav)buildNav("legends");
 })();
 </script>
