@@ -1194,3 +1194,59 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+// ---- แจ้งเตือนกระดาน: ตัวเลขแดงที่เมนู "กระดาน" = กระทู้ใหม่ของคนอื่น + คำตอบใหม่ในกระทู้ที่ตั้งหรือเคยตอบ
+// จำรายเครื่องใน localStorage ดูเฉพาะ 20 กระทู้ล่าสุด (เท่ากับหน้าแรกของกระดาน)
+window.NLP_BOARD = {
+  get: function () { try { var s = JSON.parse(localStorage.getItem("nlp_board_seen")); return s && s.n ? s : null; } catch (e) { return null; } },
+  save: function (s) {
+    var k = Object.keys(s.n); k.slice(0, Math.max(0, k.length - 100)).forEach(function (x) { delete s.n[x]; });
+    try { localStorage.setItem("nlp_board_seen", JSON.stringify(s)); } catch (e) {}
+  },
+  // จำนวนเรื่องใหม่ของกระทู้หนึ่ง เทียบกับที่เคยเห็น
+  fresh: function (s, id, d, me) {
+    var at = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0;
+    var seen = s.n[id], mine = d.uid === me;
+    if (!mine && at > s.at && seen === undefined) return { post: true, replies: 0 };
+    if (seen === undefined) seen = mine ? 0 : null;
+    return { post: false, replies: seen === null ? 0 : Math.max(0, (d.n || 0) - seen) };
+  },
+  paint: function (c) {
+    // จอเล็ก: เมนูกระดานอยู่ลึก เลยมีปุ่มลอยมุมขวาล่างด้วย
+    var f = document.getElementById("nlp-bell");
+    if (!c) { if (f) f.remove(); }
+    else {
+      if (!f) { f = document.createElement("a"); f.id = "nlp-bell"; f.href = "board.html"; document.body.appendChild(f); }
+      f.textContent = "💬 กระดานมีเรื่องใหม่ " + (c > 9 ? "9+" : c);
+    }
+    var a = document.querySelectorAll('a[href="board.html"]:not(#nlp-bell)');
+    for (var i = 0; i < a.length; i++) {
+      var b = a[i].querySelector(".nlp-badge");
+      if (!c) { if (b) b.remove(); continue; }
+      if (!b) { b = document.createElement("span"); b.className = "nlp-badge"; a[i].appendChild(b); }
+      b.textContent = c > 9 ? "9+" : c; b.setAttribute("aria-label", "มีเรื่องใหม่ " + c);
+    }
+  }
+};
+document.addEventListener("DOMContentLoaded", function () {
+  if (!SITE.board || !window.NLP || !NLP.ready || /\/board\.html$/.test(location.pathname)) return;
+  var st = document.createElement("style");
+  st.textContent = ".nlp-badge{display:inline-block;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:999px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;vertical-align:1px}#nlp-bell{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;padding:10px 16px;border-radius:999px;background:#e53935;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}@media (min-width:1000px){#nlp-bell{display:none}}";
+  document.head.appendChild(st);
+  NLP.ready.then(function () {
+    var B = window.NLP_BOARD, F = NLP.F, me = NLP.auth.currentUser.uid;
+    function show(c) { B.paint(c); setTimeout(function () { B.paint(c); }, 1500); }
+    // เก็บผลไว้ 3 นาที เปลี่ยนหน้าไปมาจะได้ไม่อ่านฐานข้อมูลซ้ำ
+    try { var k = JSON.parse(sessionStorage.getItem("nlp_board_c")); if (k && Date.now() - k.t < 180000) { show(k.c); return; } } catch (e) {}
+    F.getDocs(F.query(F.collection(NLP.db, "board"), F.orderBy("createdAt", "desc"), F.limit(20))).then(function (q) {
+      var s = B.get(), c = 0;
+      if (!s) {   // ครั้งแรกของเครื่องนี้ เริ่มนับจากตอนนี้
+        s = { at: Date.now(), n: {} };
+        q.docs.forEach(function (x) { var d = x.data(); if (d.uid === me) s.n[x.id] = d.n || 0; });
+        B.save(s);
+      } else q.docs.forEach(function (x) { var r = B.fresh(s, x.id, x.data(), me); c += (r.post ? 1 : 0) + r.replies; });
+      try { sessionStorage.setItem("nlp_board_c", JSON.stringify({ t: Date.now(), c: c })); } catch (e) {}
+      show(c);
+    }).catch(function () {});   // ยังไม่วางกฎกระดาน หรือเน็ตหลุด: ไม่ขึ้นตัวเลข
+  });
+});

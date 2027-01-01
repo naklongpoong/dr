@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="site.js?v=202701010607"></script>
-<script src="gate.js?v=202701010607"></script>
+<script src="site.js?v=202701020527"></script>
+<script src="gate.js?v=202701020527"></script>
 <style>
 :root {
   --navy:#0f1e46; --gold:#f5b301; --bg:#f2f5fb; --surface:#fff; --soft:#f6f8fd; --ink:#14213d; --muted:#5b6982; --line:#dde3ef;
@@ -63,6 +63,7 @@ input{max-width:320px}
 .reps{margin:8px 0 0;padding-left:14px;border-left:3px solid var(--line)}
 .rep{padding:8px 0;border-top:1px solid var(--line)}.rep:first-child{border-top:0}
 .center{text-align:center;margin-top:16px}
+.who i{font-style:normal;font-size:.72rem;font-weight:700;padding:0 8px;border-radius:999px;background:#e53935;color:#fff}
 @media (max-width:640px){.wrap{padding:16px 14px 48px}.hero{padding:16px 16px 20px}.brand img{width:64px}input{max-width:none}}
 </style>
 </head>
@@ -100,6 +101,7 @@ input{max-width:320px}
 "use strict";
 var PAGE=20, $=function(id){return document.getElementById(id)};
 var F, db, me, admin=false, last=null, posts={};
+var B=window.NLP_BOARD, before=null;   // before = ที่เคยเห็นก่อนเปิดหน้านี้ ใช้ติดป้ายใหม่
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function link(t){return t.replace(/https?:\/\/(?:[^\s<&]|&amp;)+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer nofollow">'+u+'</a>'})}
 function when(t){return t&&t.toDate?t.toDate().toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}):""}
@@ -111,6 +113,25 @@ function item(d,id,pid){
     (mine||admin?'<button type="button" class="lk dng" data-a="del">ลบ</button>':'')+
     (!mine&&!d.admin?'<button type="button" class="lk" data-a="report">แจ้งลบ</button>':'')+
     (admin&&!mine?'<button type="button" class="lk dng" data-a="ban" data-u="'+esc(d.uid)+'">บล็อกคนนี้</button>':'')+'</div>';
+}
+/* ติดป้าย "ใหม่" แล้วจดว่าเห็นแล้ว */
+function seen(docs){
+  var s=B.get()||{at:Date.now(),n:{}};
+  if(!before) before={at:s.at,n:JSON.parse(JSON.stringify(s.n))};
+  docs.forEach(function(x){
+    var d=x.data(), r=B.fresh(before,x.id,d,me), who=document.querySelector("#p-"+CSS.escape(x.id)+" .who");
+    var tag=r.post?"ใหม่":r.replies?"ตอบใหม่ "+r.replies:"";
+    if(tag&&who) who.insertAdjacentHTML("beforeend","<i>"+tag+"</i>");
+    if(d.uid===me||x.id in s.n) s.n[x.id]=d.n||0;
+  });
+  s.at=Date.now(); B.save(s); B.paint(0);
+  try{sessionStorage.removeItem("nlp_board_c")}catch(e){}
+}
+/* ตอบกระทู้ไหน ติดตามกระทู้นั้น */
+function follow(pid){
+  var s=B.get()||{at:Date.now(),n:{}}, n=(posts[pid]&&posts[pid].n||0)+1;
+  if(posts[pid]) posts[pid].n=n;
+  s.n[pid]=n; B.save(s);
 }
 /* รหัสหมดอายุ = ขอรหัสใหม่ ไม่งั้นคืนข้อความอธิบาย */
 function fail(e,other){
@@ -131,6 +152,7 @@ function load(reset){
       el.innerHTML=item(d,x.id)+'<div class="reps" hidden></div>'; $("list").appendChild(el);
     });
     if(s.docs.length) last=s.docs[s.docs.length-1];
+    seen(s.docs);
     if(!$("list").children.length) $("list").innerHTML='<div class="card msg">ยังไม่มีโพสต์ เริ่มคุยเป็นคนแรกได้เลย</div>';
     $("more").hidden=s.docs.length<PAGE; $("more").disabled=false;
     $("main").hidden=false; $("off").hidden=true;
@@ -159,7 +181,7 @@ function write(text,pid){
 function send(btn,area,out,pid,done){
   var text=area.value.trim(); if(!text) return;
   btn.disabled=true; out.textContent="";
-  write(text,pid).then(function(){area.value="";done()},function(e){
+  write(text,pid).then(function(){area.value="";if(pid) follow(pid);done()},function(e){
     return (e&&e.msg?Promise.resolve(e.msg):fail(e,"โพสต์ไม่ได้ ถ้าเพิ่งโพสต์ไป รอ 20 วินาทีแล้วลองใหม่")).then(function(m){out.textContent=m});
   }).then(function(){btn.disabled=false});
 }
